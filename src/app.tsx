@@ -1,7 +1,76 @@
+import { useEffect, useState } from 'preact/hooks'
+import { Now } from './ui/Now'
+import { PlaceSearch } from './ui/PlaceSearch'
+import { locale, refreshForecast, settings, storageProblem, t } from './ui/state'
+
+const REFRESH_EVERY = 5 * 60_000
+
+function useTheme() {
+  const theme = settings.value.theme
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const apply = () =>
+      document.documentElement.classList.toggle(
+        'dark',
+        theme === 'dark' || (theme === 'system' && media.matches),
+      )
+    apply()
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
+  }, [theme])
+}
+
 export function App() {
+  const [changingPlace, setChangingPlace] = useState(false)
+  const { place, provider } = settings.value
+  useTheme()
+
+  useEffect(() => {
+    document.documentElement.lang = locale.value
+    document.title = t('app.name')
+  }, [locale.value])
+
+  useEffect(() => {
+    void refreshForecast()
+    const timer = setInterval(() => void refreshForecast(), REFRESH_EVERY)
+    const onVisible = () => document.visibilityState === 'visible' && void refreshForecast()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [place?.lat, place?.lon, provider])
+
   return (
-    <main class="mx-auto max-w-xl p-4">
-      <h1 class="text-2xl font-semibold">Taupunkt</h1>
-    </main>
+    <div class="mx-auto max-w-xl px-4 pt-4 pb-12">
+      <header class="mb-6 flex items-baseline justify-between gap-4">
+        <h1 class="text-xl font-bold tracking-tight">{t('app.name')}</h1>
+        {place && !changingPlace && (
+          <button
+            type="button"
+            class="text-mute decoration-line hover:text-ink truncate text-right underline underline-offset-4"
+            onClick={() => setChangingPlace(true)}
+            aria-label={`${t('place.change')}: ${place.name}`}
+          >
+            {place.name}
+          </button>
+        )}
+      </header>
+      <main class="space-y-8">
+        {storageProblem.value && (
+          <p class="border-warn text-warn rounded-md border px-3 py-2" role="alert">
+            {t(storageProblem.value === 'full' ? 'storage.full' : 'storage.invalid')}
+          </p>
+        )}
+        {changingPlace ? (
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold">{t('place.change')}</h2>
+            <PlaceSearch onDone={() => setChangingPlace(false)} />
+          </section>
+        ) : (
+          <Now />
+        )}
+      </main>
+    </div>
   )
 }

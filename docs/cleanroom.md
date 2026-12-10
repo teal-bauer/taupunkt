@@ -94,3 +94,5 @@ section 4), **own** (our design decision).
   stopped, because two earlier instructions had not been applied: `best`/`alsoGood` split with the
   daytime rule, night hours counted without the boundary filter, spec sections 6 and 13 settled, and
   the artefact inventory copied in as `docs/cleanroom-artifacts.md`.
+- 2026-12-10: M4 Now screen, i18n (de/en, newly written), app state and E2E tests. UI design and
+  colour scheme are our own (cool mineral palette, window-sash verdict icon).

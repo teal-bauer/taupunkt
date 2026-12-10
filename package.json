@@ -17,7 +17,8 @@
     "format:check": "prettier . --check",
     "test": "vitest run --coverage",
     "cleanroom": "node scripts/check-cleanroom.mjs",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm cleanroom"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm cleanroom",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@preact/signals": "^2.12.0",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.2",
     "@preact/preset-vite": "^2.10.6",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",

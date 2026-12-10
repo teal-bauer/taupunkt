@@ -210,6 +210,17 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
 
 - **Now**: verdict, explanation, recommended minutes, indoor/outdoor dew point and absolute
   humidity, rain note, wall card, night-risk card, indoor entry, first-run place setup.
+  - First run (no place): place search plus "use current location" (device geolocation, named
+    "my location", device time zone). The place can be changed from the header.
+  - Indoor values are entered by hand; browsers expose no humidity sensor. Saving a reading stores
+    it as the active room's last measurement and adds a `measurement` log entry. Without any room, the
+    first reading creates one ("Wohnung" / "Home", 20 m², 2.5 m, standard wall).
+  - Outdoor values come from the forecast hour containing the current time. The verdict, minutes,
+    water estimate (room volume and calibration) and wall check use them; the night card uses the
+    plan's night risk (section 6). Rain shows the hour's precipitation probability.
+  - The forecast is refreshed on start, every 5 minutes while open, and when the tab becomes
+    visible again; the weather service decides whether a request is needed (section 9). Stale or
+    missing data shows a notice with the data age and a reload button.
 - **Plan**: 24 h dRho chart with rain markers, best hours, night risk.
 - **Log**: entries with 24 h / all filter, weekly summary (litres, airings, hours above a humidity
   threshold), JSON/CSV export, print stylesheet.
