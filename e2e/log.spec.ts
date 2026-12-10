@@ -65,7 +65,7 @@ test('log shows the weekly summary, filters and entries', async ({ page }) => {
   const stats = page.getByRole('definition')
   await expect(stats.nth(0)).toHaveText('≈ 0,42 l')
   await expect(stats.nth(1)).toHaveText('2')
-  await expect(stats.nth(2)).toHaveText('2')
+  await expect(stats.nth(2)).toHaveText('3')
   await expect(page.getByText('Stunden über 60\u00a0%')).toBeVisible()
 
   const items = page.getByRole('listitem').filter({ hasText: 'Schlafzimmer' })

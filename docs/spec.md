@@ -240,12 +240,13 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
   - Entries newest first. Measurement: time, room, indoor T and RH. Airing: time, room, actual and
     planned minutes, estimated litres, indoor and outdoor T and RH. Filter "last 24 h" (default) or
     "all".
-  - Weekly summary over the last 7 days, computed from stored entries only
-    (`src/domain/summary.ts`): litres aired out (sum of airing litres), number of airings, and
-    hours above the humidity threshold (`settings.humidThreshold`, default 60 %), counted as the
-    number of distinct clock hours with at least one stored indoor reading (measurement or airing)
-    at or above the threshold. _(Hour counting and the rolling 7-day window are our choice,
-    reported for review.)_
+  - Weekly summary over the window `now - 7 d <= time <= now` (an entry exactly 7 days old is
+    included), computed from stored entries only (`src/domain/summary.ts`): litres aired out (sum of
+    airing litres), number of airings, and hours above the humidity threshold
+    (`settings.humidThreshold`, default 60 %). Hours are time-weighted **(derived)**: entries of
+    both kinds are grouped by room and sorted by time; each entry with indoor RH strictly above the
+    threshold accrues the time until the next entry of the same room (or `now` for the room's last
+    entry), at most 12 h; the total is floored to whole hours. The card is labelled "last 7 days".
   - Share line: "about N litres aired out in the last 7 days", via the Web Share API where
     available, otherwise copied to the clipboard.
   - Export: JSON backup (section 8) and CSV of the log (RFC 4180, comma separated, dot decimals,

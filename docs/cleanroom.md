@@ -77,6 +77,8 @@ section 4), **own** (our design decision).
 | 6            | plan window, candidate rule, daytime preference, night risk                                                                                              | derived                                                   | 2026-12-10 |
 | 6            | best = driest daytime candidate (any hour only as fallback); also-good = up to 2 further daytime candidates; night risk = every night hour of the window | derived (answered by the analysis side)                   | 2026-12-10 |
 | 7-12         | data model, storage, weather client, places, screens, reminders                                                                                          | own, within `PLAN.md` sections 5-7                        | 2026-12-10 |
+| 7            | first-run room 40 m³ (16 m² × 2.5 m)                                                                                                                     | derived                                                   | 2026-12-10 |
+| 11           | weekly summary: 7-day inclusive window, humid hours time-weighted per room, 12 h cap, strict `>`, floored                                                | derived (answered by the analysis side)                   | 2026-12-10 |
 
 ## Log
 
@@ -102,3 +104,5 @@ section 4), **own** (our design decision).
   `docs/spec.md` section 6. Chart design and colours are our own.
 - 2026-12-10: M7 log screen, weekly summary (`src/domain/summary.ts`), CSV export, print view and
   share line, following the parity list from the analysis side; wording and layout are our own.
+- 2026-12-10: weekly humid-hours rule corrected to the derived time-weighted per-room rule (12 h
+  cap, strict comparison, floored), as specified by the analysis side.
