@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { absoluteHumidity, dewPoint, saturationVapourPressure, vapourPressure } from './psychro'
+import {
+  absoluteHumidity,
+  dewPoint,
+  relativeHumidityFromDewPoint,
+  saturationVapourPressure,
+  vapourPressure,
+} from './psychro'
 
 describe('saturationVapourPressure', () => {
   // Psychrometric table values over water (0-30 °C) and over ice (-10 °C), within 0.5 %.
@@ -62,5 +68,21 @@ describe('dewPoint and absoluteHumidity', () => {
 
   it('absolute humidity grows with temperature at constant RH', () => {
     expect(absoluteHumidity({ t: 25, rh: 50 })).toBeGreaterThan(absoluteHumidity({ t: 20, rh: 50 }))
+  })
+})
+
+describe('relativeHumidityFromDewPoint', () => {
+  it('inverts dewPoint', () => {
+    for (const [t, rh] of [
+      [20, 50],
+      [-5, 80],
+      [7.5, 95],
+    ] as const) {
+      expect(relativeHumidityFromDewPoint(t, dewPoint({ t, rh }))).toBeCloseTo(rh, 6)
+    }
+  })
+
+  it('caps at 100 % when the dew point exceeds the temperature', () => {
+    expect(relativeHumidityFromDewPoint(5, 6)).toBe(100)
   })
 })

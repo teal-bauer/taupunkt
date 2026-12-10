@@ -17,6 +17,8 @@ export const placeSchema = z.object({
   country: z.string(),
   lat: finite().check(z.gte(-90), z.lte(90)),
   lon: finite().check(z.gte(-180), z.lte(180)),
+  /** IANA time zone, when known. */
+  timezone: z.optional(z.string()),
 })
 export type Place = z.infer<typeof placeSchema>
 

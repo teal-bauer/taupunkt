@@ -169,24 +169,38 @@ Our own design. Every stored value is validated with a zod schema on read.
 
 ## 9. Weather (M3, `src/data/weather/`)
 
-`WeatherProvider.fetchHourly(lat, lon)` returns `{ time, temperature, humidity, dewPoint,
-precipitationProbability }[]` with `time` as place-local ISO hour, plus the place's UTC offset.
+`WeatherProvider.fetchHourly(place, now)` returns hourly entries `{ time, localHour, outdoor: { t,
+rh }, precipitationProbability? }` covering the last hour and the next 24 hours. Hours without a
+temperature or humidity are skipped. `localHour` is the hour of day in the place's time zone.
 
-- Default provider Open-Meteo (`/v1/forecast`, `hourly=temperature_2m,relative_humidity_2m,
-dew_point_2m,precipitation_probability`, `timezone=auto`, `past_hours=1`, `forecast_hours=25`).
-- Coordinates are rounded to two decimals before sending. No custom request headers.
-- Cache: the last good snapshot per place in storage, fresh for 30 minutes (or the response
-  `Expires`, if readable). Stale or failed fetches show the cached snapshot with its age.
-- Backoff: on HTTP 429 or 5xx wait `Retry-After` or 10 minutes, whichever is longer, before the
-  next attempt; network errors back off exponentially from 1 minute to 30 minutes.
-- Second provider: Bright Sky (DWD), same interface, selectable in settings.
+- Open-Meteo (default): `/v1/forecast` with `hourly=temperature_2m,relative_humidity_2m,
+precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=1`,
+  `forecast_hours=25`. Local hours use the time zone in the response.
+- Bright Sky (DWD): `/weather` with `date` = now - 1 h and `last_date` = now + 25 h. Forecast hours
+  usually carry a dew point but no relative humidity; RH is then derived from temperature and dew
+  point (inverse of section 1). Local hours use the place's time zone, or the device's when the
+  place has none.
+- Coordinates are rounded to two decimals before sending and form the cache key. No custom request
+  headers, so requests stay CORS-simple.
+- Cache: the last good snapshot is stored (section 8) and served without a request for 30 minutes.
+  After that a request is made; if it fails the stored snapshot is shown as stale with its age.
+- Backoff: HTTP 429 or 5xx waits `Retry-After` or 10 minutes, whichever is longer. Network errors
+  wait 1, 2, 4, ... minutes, capped at 30, reset by the next success. Other failures (4xx, malformed
+  responses) are reported without backoff.
 
-## 10. Places (M3/M4, `scripts/fetch-towns.mjs`, `src/data/towns.ts`)
+## 10. Places (M3, `scripts/fetch-towns.mjs`, `src/data/towns.ts`)
 
-GeoNames `cities15000` (CC BY 4.0), downloaded at build time from a pinned URL and verified by
-SHA-256, reduced to name, ASCII name, a few alternate names, country, latitude, longitude and
-population, and shipped as a static asset loaded on demand. Search is prefix and substring match on
-normalised names, ranked by population. Device geolocation is offered as an alternative.
+- `scripts/fetch-towns.mjs` downloads GeoNames `cities15000` and the alternate-name tables of DE,
+  AT, CH, LI and LU from pinned URLs, verifies each against a pinned SHA-256, and writes
+  `public/places.json`. GeoNames republishes daily, so a refresh means reviewing the new files and
+  updating the pins; the generated file is committed.
+- Kept places: everything in DE, AT, CH, LI, LU, plus places elsewhere with at least 50 000
+  inhabitants. Each place has name, German and English alternate names (home countries only; not
+  colloquial or historic), country, coordinates (4 decimals) and time zone. Sorted by population.
+- Search folds case and diacritics (ß as ss). Places whose name or alternate name starts with the
+  query come first, then those containing it, each in population order; 10 results.
+- The file is fetched from the app's own origin when the place search is first opened. Device
+  geolocation is offered as an alternative.
 
 ## 11. Screens (M4-M8, `src/ui/`)
 

@@ -5,8 +5,9 @@
 - Weather data: [Open-Meteo](https://open-meteo.com/), licensed under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Optional provider:
   [Bright Sky](https://brightsky.dev/) with data from Deutscher Wetterdienst (DWD), CC BY 4.0.
-- Place names and coordinates: [GeoNames](https://www.geonames.org/), licensed under
-  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Place names, alternate names, coordinates and time zones: [GeoNames](https://www.geonames.org/),
+  licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `public/places.json` is
+  derived from the `cities15000` and per-country alternate-name dumps (filtered and reduced).
 
 ## Formulas and guidance
 

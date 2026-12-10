@@ -1,0 +1,21 @@
+{
+  "latitude": 52.512604,
+  "longitude": 13.419517,
+  "generationtime_ms": 0.0978,
+  "utc_offset_seconds": 3600,
+  "timezone": "Europe/Berlin",
+  "timezone_abbreviation": "GMT+1",
+  "elevation": 38.0,
+  "hourly_units": {
+    "time": "unixtime",
+    "temperature_2m": "°C",
+    "relative_humidity_2m": "%",
+    "precipitation_probability": "%"
+  },
+  "hourly": {
+    "time": [1796904000, 1796907600, 1796911200, 1796914800],
+    "temperature_2m": [7.5, 7.6, null, 7.5],
+    "relative_humidity_2m": [88, 88, 91, 91],
+    "precipitation_probability": [80, null, 60, 45]
+  }
+}

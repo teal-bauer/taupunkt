@@ -37,3 +37,9 @@ export function dewPoint(air: Air): number {
   const g = Math.log(vapourPressure(air) / 6.112)
   return (243.12 * g) / (17.62 - g)
 }
+
+/** Relative humidity in % from temperature and dew point (inverse of `dewPoint`), capped at 100. */
+export function relativeHumidityFromDewPoint(t: number, td: number): number {
+  const e = 6.112 * Math.exp((17.62 * td) / (243.12 + td))
+  return Math.min(100, (100 * e) / saturationVapourPressure(t))
+}

@@ -1,0 +1,41 @@
+{
+  "weather": [
+    {
+      "timestamp": "2026-12-10T13:00:00+00:00",
+      "source_id": 6150,
+      "temperature": 7.5,
+      "dew_point": 6.8,
+      "relative_humidity": 95,
+      "precipitation_probability": 76,
+      "condition": "rain"
+    },
+    {
+      "timestamp": "2026-12-10T14:00:00+00:00",
+      "source_id": 2382,
+      "temperature": 7.2,
+      "dew_point": 7.0,
+      "relative_humidity": null,
+      "precipitation_probability": null,
+      "condition": "rain"
+    },
+    {
+      "timestamp": "2026-12-10T15:00:00+00:00",
+      "source_id": 2382,
+      "temperature": null,
+      "dew_point": 7.1,
+      "relative_humidity": null,
+      "precipitation_probability": 77,
+      "condition": "rain"
+    },
+    {
+      "timestamp": "2026-12-10T16:00:00+00:00",
+      "source_id": 2382,
+      "temperature": 7.1,
+      "dew_point": null,
+      "relative_humidity": null,
+      "precipitation_probability": 70,
+      "condition": "rain"
+    }
+  ],
+  "sources": []
+}

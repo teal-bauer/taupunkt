@@ -81,3 +81,7 @@ section 4), **own** (our design decision).
   tests against public reference values and the spec's decision tables; 100 % coverage enforced.
 - 2026-12-10: M2 storage (`src/data/model.ts`, `storage.ts`, `backup.ts`) from `docs/spec.md`
   sections 7-8; own design, no input from the original.
+- 2026-12-10: M3 weather providers and cache (`src/data/weather/`), place list
+  (`scripts/fetch-towns.mjs`, `public/places.json`, `src/data/towns.ts`). Place data is downloaded
+  from GeoNames by our script; no place data from the original. Fixtures were captured from the
+  public Open-Meteo and Bright Sky APIs and trimmed.
