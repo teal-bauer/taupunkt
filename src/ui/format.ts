@@ -32,3 +32,22 @@ export function dateTime(locale: Locale, time: number, timeZone?: string): strin
     timeZone,
   }).format(time)
 }
+
+/** Date and time, e.g. for log entries. */
+export function stamp(locale: Locale, time: number, timeZone?: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone,
+  }).format(time)
+}
+
+/** YYYY-MM-DD in local time, for file names. */
+export const isoDay = (time: number) => {
+  const d = new Date(time)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}

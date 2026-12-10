@@ -237,6 +237,24 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
   - Night risk card as on the Now screen.
 - **Log**: entries with 24 h / all filter, weekly summary (litres, airings, hours above a humidity
   threshold), JSON/CSV export, print stylesheet.
+  - Entries newest first. Measurement: time, room, indoor T and RH. Airing: time, room, actual and
+    planned minutes, estimated litres, indoor and outdoor T and RH. Filter "last 24 h" (default) or
+    "all".
+  - Weekly summary over the last 7 days, computed from stored entries only
+    (`src/domain/summary.ts`): litres aired out (sum of airing litres), number of airings, and
+    hours above the humidity threshold (`settings.humidThreshold`, default 60 %), counted as the
+    number of distinct clock hours with at least one stored indoor reading (measurement or airing)
+    at or above the threshold. _(Hour counting and the rolling 7-day window are our choice,
+    reported for review.)_
+  - Share line: "about N litres aired out in the last 7 days", via the Web Share API where
+    available, otherwise copied to the clipboard.
+  - Export: JSON backup (section 8) and CSV of the log (RFC 4180, comma separated, dot decimals,
+    ISO 8601 times; columns time, room, type, indoor T, indoor RH, outdoor T, outdoor RH, verdict,
+    planned minutes, actual minutes, litres). Files are named `taupunkt-YYYY-MM-DD.json|csv`.
+  - Print / PDF: the browser's print dialog with a print stylesheet that hides the app chrome and
+    shows a title, creation date and place, a table of the filtered entries (date, room, type,
+    indoor and outdoor T/RH, airing minutes and litres) and a footer saying that quantities are
+    estimates and naming the weather source.
 - **Calculator**: T + RH to dew point, absolute humidity, vapour pressure, plus the surface
   condensation and 80 % mould lines for a given surface temperature.
   - Inputs: air temperature and RH (prefilled from the active room's last reading, else 20 °C and

@@ -100,3 +100,5 @@ section 4), **own** (our design decision).
   Magnus formulas (section 5 criterion); no input from the original.
 - 2026-12-10: M6 plan screen (summary, 24 h chart, hour table, night risk) on the plan API of
   `docs/spec.md` section 6. Chart design and colours are our own.
+- 2026-12-10: M7 log screen, weekly summary (`src/domain/summary.ts`), CSV export, print view and
+  share line, following the parity list from the analysis side; wording and layout are our own.

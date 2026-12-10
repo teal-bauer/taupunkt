@@ -6,7 +6,7 @@ import { brightSky } from '../data/weather/brightSky'
 import { openMeteo } from '../data/weather/openMeteo'
 import { WeatherService, type ForecastResult } from '../data/weather/service'
 
-const repos = createRepositories(window.localStorage)
+export const repos = createRepositories(window.localStorage)
 const fetchFn = (url: string) => fetch(url)
 const weather = new WeatherService(repos.forecast, {
   openMeteo: openMeteo(fetchFn),

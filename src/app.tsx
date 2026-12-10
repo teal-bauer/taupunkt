@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Calculator } from './ui/Calculator'
+import { Log } from './ui/Log'
 import { Nav } from './ui/Nav'
 import { Now } from './ui/Now'
 import { PlaceSearch } from './ui/PlaceSearch'
@@ -46,8 +47,8 @@ export function App() {
   }, [place?.lat, place?.lon, provider])
 
   return (
-    <div class="mx-auto max-w-xl px-4 pt-4 pb-24">
-      <header class="mb-6 flex items-baseline justify-between gap-4">
+    <div class="mx-auto max-w-xl px-4 pt-4 pb-24 print:max-w-none print:p-0">
+      <header class="mb-6 flex items-baseline justify-between gap-4 print:hidden">
         <h1 class="text-xl font-bold tracking-tight">{t('app.name')}</h1>
         {place && !changingPlace && (
           <button
@@ -73,6 +74,8 @@ export function App() {
           </section>
         ) : screen.value === 'plan' ? (
           <PlanScreen />
+        ) : screen.value === 'log' ? (
+          <Log />
         ) : screen.value === 'calculator' ? (
           <Calculator />
         ) : (

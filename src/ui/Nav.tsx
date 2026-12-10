@@ -5,6 +5,7 @@ import { t } from './state'
 const LABEL: Record<Screen, MessageKey> = {
   now: 'nav.now',
   plan: 'nav.plan',
+  log: 'nav.log',
   calculator: 'nav.calculator',
 }
 
@@ -12,7 +13,7 @@ export function Nav() {
   return (
     <nav
       aria-label={t('nav.label')}
-      class="border-line bg-pane fixed inset-x-0 bottom-0 border-t pb-[env(safe-area-inset-bottom)]"
+      class="border-line bg-pane fixed inset-x-0 bottom-0 border-t pb-[env(safe-area-inset-bottom)] print:hidden"
     >
       <ul class="mx-auto flex max-w-xl">
         {SCREENS.map((s) => (
