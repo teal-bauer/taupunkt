@@ -7,5 +7,10 @@ export default defineConfig({
   plugins: [preact(), tailwindcss()],
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/main.tsx'],
+      thresholds: { 'src/domain/**': { 100: true } },
+    },
   },
 })

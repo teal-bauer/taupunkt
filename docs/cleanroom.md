@@ -77,3 +77,5 @@ section 4), **own** (our design decision).
 
 - 2026-12-10: repository started (M0). Spec, this record, credits and the automated check added.
   Scaffold reviewed and kept from the previous implementation thread.
+- 2026-12-10: M1 domain layer (`src/domain/`) implemented from `docs/spec.md` sections 1-6 with unit
+  tests against public reference values and the spec's decision tables; 100 % coverage enforced.

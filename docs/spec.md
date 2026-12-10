@@ -89,17 +89,20 @@ exchange model are **(derived)**; the UI always presents the result as an approx
 
 Calibration: `f` starts at 1.0 and stays in [0.2, 1.2]. After a post-airing measurement gives an
 observed removal, `f <- clamp(0.5 * f + 0.5 * observed / expected, 0.2, 1.2)`, where `expected` is
-the uncalibrated estimate for that airing (`f = 1`). If `expected` is 0 the factor is unchanged.
+the uncalibrated estimate for that airing (`f = 1`) and `observed` is the drop in indoor absolute
+humidity between the measurements before and after airing, times the volume. If `expected` is 0
+the factor is unchanged.
 
 Timer completion: when an airing ends early or late, the logged litres are the full estimate times
-`clamp(elapsed / planned, 0, 1)`.
+`clamp(elapsed / planned, 0, 1)` (the full estimate when nothing was planned).
 
 ## 5. Wall surface check (M1, `src/domain/wall.ts`)
 
 Inner surface temperature of the coldest wall from the temperature factor concept of DIN 4108-2
 (fRsi = (θsi - θe) / (θi - θe)):
 
-`θsi = T_out + fRsi * (T_in - T_out)`, or a measured surface temperature when the room has one.
+`θsi = T_out + fRsi * (T_in - T_out)`, or the room's measured surface temperature when its wall
+class is `measured`.
 
 Surface relative humidity: `RH_si = min(100, 100 * e(T_in, RH_in) / es(θsi))`.
 
@@ -129,9 +132,10 @@ the hourly outdoor forecast, and `now`.
 - Daytime: place-local hour 07:00-21:59; night is 22:00-06:59.
 - Best hours: up to 3 candidates, daytime before night, then by dRho descending; ties keep the
   earlier hour. _(Count of 3 is our choice pending confirmation, see section 13.)_
-- Night risk: the lowest outdoor temperature among the night hours from `now` to the end of the
-  window, run through the wall check of section 5 with the current indoor values. No night hours
-  means no night risk card. _(Hour set is our choice pending confirmation, see section 13.)_
+- Night risk: the lowest outdoor temperature among the night hours from the current hour (the one
+  containing `now`) to the end of the window; ties keep the earlier hour. That hour is run through
+  the wall check of section 5 with the current indoor values. No night hours means no night risk
+  card. _(Hour set is our choice pending confirmation, see section 13.)_
 - An empty forecast gives an empty plan with no best hours and no night risk.
 
 ## 7. Data model (M2, `src/data/model.ts`)

@@ -1,0 +1,39 @@
+export const T_MIN = -30
+export const T_MAX = 50
+export const RH_MIN = 1
+export const RH_MAX = 100
+
+/** Air state: temperature in °C, relative humidity in %. */
+export interface Air {
+  t: number
+  rh: number
+}
+
+export const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x))
+
+const clampT = (t: number) => clamp(t, T_MIN, T_MAX)
+const clampRh = (rh: number) => clamp(rh, RH_MIN, RH_MAX)
+
+/** Saturation vapour pressure in hPa: Sonntag 1990 over water, WMO over ice below 0 °C. */
+export function saturationVapourPressure(t: number): number {
+  const tc = clampT(t)
+  return tc < 0
+    ? 6.112 * Math.exp((22.46 * tc) / (272.62 + tc))
+    : 6.112 * Math.exp((17.62 * tc) / (243.12 + tc))
+}
+
+/** Actual vapour pressure in hPa. */
+export function vapourPressure({ t, rh }: Air): number {
+  return (saturationVapourPressure(t) * clampRh(rh)) / 100
+}
+
+/** Absolute humidity in g/m³. */
+export function absoluteHumidity(air: Air): number {
+  return (216.7 * vapourPressure(air)) / (273.15 + clampT(air.t))
+}
+
+/** Dew point in °C, Magnus inversion over water. */
+export function dewPoint(air: Air): number {
+  const g = Math.log(vapourPressure(air) / 6.112)
+  return (243.12 * g) / (17.62 - g)
+}
