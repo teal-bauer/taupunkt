@@ -4,7 +4,7 @@ export function RoomPicker() {
   if (rooms.value.length < 2) return null
   return (
     <label class="flex items-center gap-3">
-      <span class="text-mute">{t('room.label')}</span>
+      <span class="label">{t('room.label')}</span>
       <select
         class="field flex-1"
         value={activeRoom.value?.id}

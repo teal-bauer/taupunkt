@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import { T_MAX, T_MIN } from '../domain/psychro'
 import { clock, fromUnit, number, temperature, toUnit } from './format'
+import { caps } from './parts'
 import {
   activeRoom,
   CALIBRATION_WINDOW,
@@ -38,33 +39,31 @@ export function IndoorForm() {
   return (
     <form onSubmit={submit} class="space-y-3" noValidate>
       {!last && <p>{t('indoor.prompt')}</p>}
-      {calibrating && <p class="text-sm">{t('indoor.calibrate')}</p>}
+      {calibrating && <p class="note tone-open">{t('indoor.calibrate')}</p>}
       <div class="grid grid-cols-2 gap-3">
         <label class="block">
-          <span class="text-mute mb-1 block text-sm">
-            {t('indoor.temperature', { unit: `°${unit}` })}
-          </span>
+          <span class="label mb-1">{caps(t('indoor.temperature', { unit: `°${unit}` }))}</span>
           <input
             inputMode="decimal"
             value={temp}
             onInput={(e) => setTemp(e.currentTarget.value)}
-            class="field w-full tabular-nums"
+            class="field field-reading w-full"
             required
           />
         </label>
         <label class="block">
-          <span class="text-mute mb-1 block text-sm">{t('indoor.humidity')}</span>
+          <span class="label mb-1">{caps(t('indoor.humidity'))}</span>
           <input
             inputMode="decimal"
             value={rh}
             onInput={(e) => setRh(e.currentTarget.value)}
-            class="field w-full tabular-nums"
+            class="field field-reading w-full"
             required
           />
         </label>
       </div>
       {invalid && (
-        <p class="text-warn" role="alert">
+        <p class="text-warn font-semibold" role="alert">
           {t('indoor.invalid', {
             min: temperature(locale.value, T_MIN, unit),
             max: temperature(locale.value, T_MAX, unit),
@@ -76,7 +75,7 @@ export function IndoorForm() {
           {t('indoor.save')}
         </button>
         {last && (
-          <span class="text-mute text-sm">
+          <span class="text-mute reading text-sm">
             {t('indoor.measuredAt', { time: clock(locale.value, last.time) })}
           </span>
         )}

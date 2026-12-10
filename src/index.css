@@ -2,83 +2,419 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Taupunkt design system. Tokens first, then base rules, then the component classes the screens
+ * share. docs/design.md explains the direction and lists the tokens with their light and dark values.
+ */
+
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/fira-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/fira-sans-600.woff2') format('woff2');
+}
+
 @theme {
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --color-fog: #e8eef0;
-  --color-pane: #f8fbfc;
-  --color-ink: #1b2830;
-  --color-mute: #52626c;
-  --color-line: #c5d1d6;
-  --color-open: #2b6a49;
-  --color-short: #8f5a12;
-  --color-shut: #39536e;
-  --color-warn: #a3361f;
-  --color-drier: #2a6fb0;
-  --color-wetter: #c0600e;
+  --font-sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Neutrals: grey recycled paper and iron-gall ink. */
+  --color-paper: #ebe9e2;
+  --color-sheet: #f7f6f2;
+  --color-ink: #22201b;
+  --color-mute: #5c584f;
+  --color-line: #cdc9bd;
+  --color-rule: #8a857a;
+  --color-night: #dedbd2;
+
+  /* The one accent: blue-black writing ink. Focus, links, current place in the navigation. */
+  --color-accent: #1f4f86;
+
+  /* Verdict and risk tones, each with a tint for the surface it sits on. */
+  --color-open: #2c6636;
+  --color-open-tint: #dce3d6;
+  --color-short: #875608;
+  --color-short-tint: #e6dfcf;
+  --color-shut: #46546a;
+  --color-shut-tint: #dedfdc;
+  --color-warn: #a2351f;
+  --color-warn-tint: #ecdcd3;
+
+  /* Chart: outside drier (bars up) and outside wetter (bars down). */
+  --color-drier: #3f73ad;
+  --color-wetter: #bf6418;
+
+  /* Type scale on a 16 px body: 13 / 14 / 16 / 18 / 21 / 28 / 36 / 48. */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+  --text-title: 1.3125rem;
+  --text-title--line-height: 1.25;
+  --text-figure: 1.75rem;
+  --text-figure--line-height: 1.1;
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.05;
+  --text-reading: 3rem;
+  --text-reading--line-height: 1;
+
+  --radius-control: 3px;
+  --radius-sheet: 4px;
 }
 
 .dark {
-  --color-fog: #131b20;
-  --color-pane: #1b252c;
-  --color-ink: #e2e9ed;
-  --color-mute: #9aaab4;
-  --color-line: #2f3d46;
-  --color-open: #7cc49c;
-  --color-short: #e2a95c;
-  --color-shut: #a3bad1;
-  --color-warn: #f08f78;
-  --color-drier: #5b9be0;
-  --color-wetter: #e07a2e;
+  /* Warm charcoal, not black: the same paper and ink, inverted. */
+  --color-paper: #1c1a17;
+  --color-sheet: #25231f;
+  --color-ink: #ebe6db;
+  --color-mute: #a59e90;
+  --color-line: #3b3731;
+  --color-rule: #7a7468;
+  --color-night: #2a2723;
+  --color-accent: #94b8e3;
+  --color-open: #8ccb98;
+  --color-open-tint: #232a22;
+  --color-short: #e1b062;
+  --color-short-tint: #2e281d;
+  --color-shut: #adbacb;
+  --color-shut-tint: #262729;
+  --color-warn: #f1947b;
+  --color-warn-tint: #33231e;
+  --color-drier: #6f9fd8;
+  --color-wetter: #df8a3f;
 }
 
 @layer base {
   html {
-    background: var(--color-fog);
+    background: var(--color-paper);
     color: var(--color-ink);
     color-scheme: light;
+    font-family: var(--font-sans);
+    font-kerning: normal;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
   html.dark {
     color-scheme: dark;
   }
-  @media print {
-    html {
-      background: white;
-      color: black;
-    }
+  body {
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-shut);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+  /* Screen headings receive focus after navigation so screen readers land there; they are not
+     controls, so no ring. Every interactive element keeps the ring above. */
+  h2[tabindex='-1']:focus {
+    outline: none;
+  }
+  input[type='checkbox'] {
+    accent-color: var(--color-accent);
+  }
+  @media print {
+    html,
+    html.dark {
+      background: white;
+      color: black;
+      color-scheme: light;
+    }
   }
 }
 
 @layer components {
-  .field {
-    border: 1px solid var(--color-line);
-    border-radius: 0.375rem;
-    background: var(--color-pane);
-    padding: 0.5rem 0.75rem;
+  /* Figures in every reading line up in columns. */
+  .reading {
+    font-variant-numeric: tabular-nums lining-nums;
   }
-  .button {
-    border-radius: 0.375rem;
-    background: var(--color-ink);
-    color: var(--color-fog);
-    padding: 0.5rem 1rem;
+  /* The unit after a value: same baseline, lighter and a step smaller. */
+  .unit {
+    color: var(--color-mute);
+    font-size: 0.85em;
+    font-weight: 400;
+  }
+
+  /* Labels for fields, columns and readings: real small capitals from Fira Sans. */
+  .label {
+    display: block;
+    color: var(--color-mute);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-variant-caps: all-small-caps;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: 0.05em;
     font-weight: 600;
   }
+
+  /* Units keep their case inside small-cap labels: m is not M, and °C is not °c. */
+  .unit-case {
+    font-variant-caps: normal;
+    letter-spacing: 0;
+  }
+
+  /* Sections are separated by a hairline, not boxed. */
+  .section {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1rem;
+  }
+  main > .section:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .section > * + * {
+    margin-top: 0.75rem;
+  }
+  .section-title {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .screen-title {
+    font-size: var(--text-figure);
+    line-height: var(--text-figure--line-height);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .field {
+    min-height: 2.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background: var(--color-sheet);
+    padding: 0.5rem 0.75rem;
+  }
+  .field:hover {
+    border-color: var(--color-ink);
+  }
+  .field::placeholder {
+    color: var(--color-mute);
+    opacity: 1;
+  }
+  .field-reading {
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2322201b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 0.75rem;
+  }
+  .dark select.field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ebe6db' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .field-file::file-selector-button {
+    margin-right: 0.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-ink);
+    padding: 0.5rem 0.875rem;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .button,
   .button-quiet {
-    border: 1px solid var(--color-line);
-    border-radius: 0.375rem;
-    padding: 0.375rem 0.75rem;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .button {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .button:hover {
+    background: color-mix(in oklab, var(--color-ink) 86%, var(--color-paper));
+  }
+  .button-quiet {
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink);
+  }
+  .button-quiet:hover {
+    border-color: var(--color-ink);
+    background: var(--color-sheet);
   }
   .button-quiet:disabled {
-    opacity: 0.6;
+    border-style: dashed;
+    color: var(--color-mute);
   }
-  /* The verdict sits on a pane of "window glass": the one strong surface on the screen. */
-  .verdict-panel {
-    border-radius: 0.75rem;
-    background: var(--color-pane);
-    padding: 1.25rem;
-    box-shadow: inset 0 0 0 1px var(--color-line);
+  .button-small {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+  }
+  .link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Two or three mutually exclusive buttons in one outline. */
+  .segmented {
+    display: inline-flex;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+  .segmented > button {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.875rem;
+  }
+  .segmented > button + button {
+    border-left: 1px solid var(--color-rule);
+  }
+  .segmented > button[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 600;
+  }
+
+  /*
+   * A readout is the one strong surface on a screen: the verdict, the running timer, the best hour.
+   * Its tone colours the top rule and the headline; the sheet itself stays neutral.
+   */
+  .readout {
+    --tone: var(--color-ink);
+    border-top: 3px solid var(--tone);
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    background: var(--color-sheet);
+    padding: 1rem 1rem 1.25rem;
+  }
+  /* Notices: a tinted strip in the tone, text stays in ink for legibility. Before the tones. */
+  .note {
+    --tone: var(--color-shut);
+    --tone-tint: var(--color-shut-tint);
+    border: 1px solid color-mix(in oklab, var(--tone) 45%, transparent);
+    border-radius: var(--radius-sheet);
+    background: var(--tone-tint);
+    padding: 0.625rem 0.875rem;
+  }
+
+  .tone-open {
+    --tone: var(--color-open);
+    --tone-tint: var(--color-open-tint);
+  }
+  .tone-short {
+    --tone: var(--color-short);
+    --tone-tint: var(--color-short-tint);
+  }
+  .tone-shut {
+    --tone: var(--color-shut);
+    --tone-tint: var(--color-shut-tint);
+  }
+  .tone-warn {
+    --tone: var(--color-warn);
+    --tone-tint: var(--color-warn-tint);
+  }
+  .text-tone {
+    color: var(--tone);
+  }
+
+  /* An empty or not-yet-possible state: a dashed outline where content will appear. */
+  .empty {
+    border: 1px dashed var(--color-rule);
+    border-radius: var(--radius-sheet);
+    padding: 1rem;
+  }
+  .empty > * + * {
+    margin-top: 0.75rem;
+  }
+
+  /* Compact data table: small-caps column heads, hairline rows, numbers right-aligned. */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .data-table thead th {
+    padding: 0 0 0.375rem;
+    text-align: left;
+    vertical-align: bottom;
+    color: var(--color-mute);
+    font-size: var(--text-label);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .data-table tbody th,
+  .data-table td {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 400;
+    text-align: left;
+  }
+  .data-table th + th,
+  .data-table th + td,
+  .data-table td + td {
+    padding-left: 0.75rem;
+  }
+  .data-table .num {
+    text-align: right;
+  }
+  .data-table td.num {
+    white-space: nowrap;
+  }
+  .data-table-compact tbody th,
+  .data-table-compact td {
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+
+  /* Definition rows: label left, value right, an optional note under both. */
+  .reading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 1rem;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.625rem 0;
+  }
+
+  /*
+   * Surface humidity scale (0-100 %) with marks at the mould (80 %) and condensation (100 %)
+   * limits. Decorative twin of the sentence next to it, so hidden from assistive technology.
+   */
+  .scale {
+    position: relative;
+    height: 0.5rem;
+    border-radius: 1px;
+    background: linear-gradient(
+      to right,
+      var(--color-line) 0 var(--mould),
+      color-mix(in oklab, var(--color-warn) 35%, var(--color-line)) var(--mould) 100%
+    );
+  }
+  .scale-mark {
+    position: absolute;
+    top: -0.3rem;
+    bottom: -0.3rem;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--color-ink);
   }
 }

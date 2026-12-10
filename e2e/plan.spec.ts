@@ -26,7 +26,7 @@ test('plan shows best and also-good hours, skips rain, reports night risk', asyn
   await page.getByRole('button', { name: 'Werte übernehmen' }).click()
   await page.getByRole('navigation').getByRole('link', { name: 'Plan' }).click()
 
-  const summary = page.locator('.verdict-panel')
+  const summary = page.locator('.readout')
   await expect(summary).toContainText('Beste Zeit zum Lüften')
   await expect(summary).toContainText('13:00 Lüften, 5 Minuten')
   await expect(summary).toContainText('Auch gut: 12:00, 15:00')

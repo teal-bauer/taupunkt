@@ -18,7 +18,7 @@ export default defineConfig({
       injectRegister: false,
       injectManifest: {
         // App shell only; the place list is fetched on demand and not precached.
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
       },
       // The glob below already covers the icons.
       includeManifestIcons: false,
@@ -31,8 +31,8 @@ export default defineConfig({
         start_url: './#now',
         scope: './',
         display: 'standalone',
-        background_color: '#e8eef0',
-        theme_color: '#39536e',
+        background_color: '#ebe9e2',
+        theme_color: '#ebe9e2',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

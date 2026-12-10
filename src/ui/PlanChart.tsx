@@ -13,14 +13,21 @@ const RAIN_Y = 144
 const LABEL_Y = 162
 const H = 170
 
-/** Bar between y0 (baseline) and y1 with 4 px rounding at the data end only. */
-function barPath(x: number, w: number, y0: number, y1: number): string {
-  const r = Math.min(4, w / 2, Math.abs(y1 - y0))
-  if (y1 < y0) {
-    return `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 + r}V${y0}Z`
-  }
-  return `M${x},${y0}V${y1 - r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 - r}V${y0}Z`
+/** The best-hour triangle: filled for the best hour, outlined for the also-good ones. */
+export function Marker({ filled, class: className }: { filled: boolean; class?: string }) {
+  return (
+    <svg viewBox="0 0 10 8" class={className} aria-hidden="true">
+      <path
+        d="M1 1h8L5 7z"
+        class={filled ? 'fill-ink stroke-ink' : 'stroke-ink fill-none'}
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      />
+    </svg>
+  )
 }
+
+const DROP = 'q3.5,4.5 0,8q-3.5,-3.5 0,-8z'
 
 /** Index ranges [from, to) of consecutive night hours, drawn as one band each. */
 function nightRuns(hours: PlanHour[]): [number, number][] {
@@ -84,7 +91,7 @@ export function PlanChart({ plan }: { plan: Plan }) {
             y={TOP - 8}
             width={(to - from) * band}
             height={PLOT_BOTTOM - TOP + 8}
-            class="fill-line opacity-40"
+            class="fill-night"
           />
         ))}
         {ticks.map((v) => (
@@ -97,7 +104,7 @@ export function PlanChart({ plan }: { plan: Plan }) {
               class="stroke-line"
               stroke-width="1"
             />
-            <text x={LEFT - 4} y={y(v) + 3} text-anchor="end" class="fill-mute text-[9px]">
+            <text x={LEFT - 5} y={y(v) + 3} text-anchor="end" class="fill-mute reading text-[9px]">
               {number(loc, v, 0)}
             </text>
           </g>
@@ -111,6 +118,19 @@ export function PlanChart({ plan }: { plan: Plan }) {
           stroke-width="1"
           stroke-dasharray="3 3"
         />
+        <text x={LEFT - 5} y={TOP - 10} text-anchor="end" class="fill-mute text-[9px]">
+          g/m³
+        </text>
+        {selected && (
+          <rect
+            x={LEFT + hours.indexOf(selected) * band}
+            y={TOP - 8}
+            width={band}
+            height={PLOT_BOTTOM - TOP + 8}
+            class="stroke-accent fill-none"
+            stroke-width="1.25"
+          />
+        )}
         <line x1={LEFT} x2={W - RIGHT} y1={y(0)} y2={y(0)} class="stroke-ink" stroke-width="1" />
         {hours.map((h, i) => {
           const x = LEFT + i * band
@@ -119,10 +139,13 @@ export function PlanChart({ plan }: { plan: Plan }) {
           const top = y(Math.max(d, 0))
           return (
             <g key={h.time}>
-              <path
-                d={barPath(x + 1, band - 2, y(0), y(d))}
+              <rect
+                x={x + 1.5}
+                width={band - 3}
+                y={Math.min(y(0), y(d))}
+                height={Math.abs(y(d) - y(0))}
                 class={d >= 0 ? 'fill-drier' : 'fill-wetter'}
-                opacity={selected && selected.time !== h.time ? 0.5 : 1}
+                opacity={selected && selected.time !== h.time ? 0.45 : 1}
               />
               {(h === plan.best || also.has(h)) && (
                 <path
@@ -132,10 +155,10 @@ export function PlanChart({ plan }: { plan: Plan }) {
                 />
               )}
               {(h.precipitationProbability ?? 0) >= 50 && (
-                <path d={`M${cx},${RAIN_Y - 5}q3.5,4.5 0,8q-3.5,-3.5 0,-8z`} class="fill-mute" />
+                <path d={`M${cx},${RAIN_Y - 5}${DROP}`} class="fill-mute" />
               )}
               {h.localHour % 3 === 0 && (
-                <text x={cx} y={LABEL_Y} text-anchor="middle" class="fill-mute text-[9px]">
+                <text x={cx} y={LABEL_Y} text-anchor="middle" class="fill-mute reading text-[9px]">
                   {String(h.localHour).padStart(2, '0')}
                 </text>
               )}
@@ -152,31 +175,40 @@ export function PlanChart({ plan }: { plan: Plan }) {
           )
         })}
       </svg>
-      <p class="min-h-12 text-sm" aria-live="polite">
-        {selected ? <HourLine hour={selected} tz={tz} /> : t('plan.chartHint')}
+      <p class="reading border-line min-h-12 border-b pb-2 text-sm" aria-live="polite">
+        {selected ? (
+          <HourLine hour={selected} tz={tz} />
+        ) : (
+          <span class="text-mute">{t('plan.chartHint')}</span>
+        )}
       </p>
       <figcaption>
-        <ul class="text-mute flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <li class="flex items-center gap-1.5">
-            <span class="bg-drier inline-block size-3 rounded-sm" /> {t('plan.legendDrier')}
+        <ul class="text-mute grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+          <li class="flex items-center gap-2">
+            <span class="bg-drier inline-block h-3 w-2.5" /> {t('plan.legendDrier')}
           </li>
-          <li class="flex items-center gap-1.5">
-            <span class="bg-wetter inline-block size-3 rounded-sm" /> {t('plan.legendWetter')}
+          <li class="flex items-center gap-2">
+            <span class="bg-wetter inline-block h-3 w-2.5" /> {t('plan.legendWetter')}
           </li>
-          <li class="flex items-center gap-1.5">
-            <svg viewBox="0 0 12 4" class="w-4" aria-hidden="true">
+          <li class="flex items-center gap-2">
+            <svg viewBox="0 0 12 4" class="w-3 shrink-0" aria-hidden="true">
               <line x1="0" x2="12" y1="2" y2="2" class="stroke-mute" stroke-dasharray="3 2" />
             </svg>
             {t('plan.legendThreshold')}
           </li>
-          <li class="flex items-center gap-1.5">
-            <span class="bg-line inline-block h-3 w-4" /> {t('plan.legendNight')}
+          <li class="flex items-center gap-2">
+            <span class="bg-night border-line inline-block h-3 w-3 border" />{' '}
+            {t('plan.legendNight')}
           </li>
-          <li>▼ {t('plan.legendBest')}</li>
-          <li>▽ {t('plan.legendAlsoGood')}</li>
-          <li class="flex items-center gap-1.5">
-            <svg viewBox="0 0 8 10" class="h-3" aria-hidden="true">
-              <path d="M4,1q3.5,4.5 0,8q-3.5,-3.5 0,-8z" class="fill-mute" />
+          <li class="flex items-center gap-2">
+            <Marker filled class="w-3" /> {t('plan.legendBest')}
+          </li>
+          <li class="flex items-center gap-2">
+            <Marker filled={false} class="w-3" /> {t('plan.legendAlsoGood')}
+          </li>
+          <li class="flex items-center gap-2">
+            <svg viewBox="0 0 8 10" class="h-3 w-3 shrink-0" aria-hidden="true">
+              <path d={`M4,1${DROP}`} class="fill-mute" />
             </svg>
             {t('plan.legendRain')}
           </li>

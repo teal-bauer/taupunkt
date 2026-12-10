@@ -9,6 +9,7 @@ import { PlanScreen } from './ui/PlanScreen'
 import { notice, startBackgroundChecks } from './ui/background'
 import { screen } from './ui/router'
 import { Settings } from './ui/Settings'
+import { GearIcon } from './ui/WindowIcon'
 import { locale, refreshForecast, settings, storageProblem, t } from './ui/state'
 
 const REFRESH_EVERY = 5 * 60_000
@@ -67,14 +68,16 @@ export function App() {
   }, [place?.lat, place?.lon, provider])
 
   return (
-    <div class="mx-auto max-w-xl px-4 pt-4 pb-24 print:max-w-none print:p-0">
-      <header class="mb-6 flex items-baseline justify-between gap-4 print:hidden">
-        <h1 class="text-xl font-bold tracking-tight">{t('app.name')}</h1>
-        <div class="flex min-w-0 items-baseline gap-4">
+    <div class="mx-auto max-w-xl px-4 pt-3 pb-28 print:max-w-none print:p-0">
+      <header class="border-ink mb-5 flex items-center justify-between gap-4 border-b-[1.5px] pb-2 print:hidden">
+        <h1 class="text-title font-semibold tracking-[0.08em] [font-variant-caps:all-small-caps]">
+          {t('app.name')}
+        </h1>
+        <div class="flex min-w-0 items-center gap-1">
           {place && !changingPlace && (
             <button
               type="button"
-              class="text-mute decoration-line hover:text-ink truncate text-right underline underline-offset-4"
+              class="text-mute hover:text-ink decoration-rule min-h-11 truncate px-2 text-right underline decoration-dotted underline-offset-4"
               onClick={() => setChangingPlace(true)}
               aria-label={`${t('place.change')}: ${place.name}`}
             >
@@ -83,18 +86,18 @@ export function App() {
           )}
           <a
             href="#settings"
-            class="text-mute hover:text-ink self-center"
+            class="text-mute hover:text-ink aria-[current=page]:text-accent -mr-2 grid size-11 place-items-center"
             aria-label={t('nav.settings')}
             aria-current={screen.value === 'settings' ? 'page' : undefined}
           >
-            <GearIcon />
+            <GearIcon class="size-6" />
           </a>
         </div>
       </header>
       <div
         class={
           notice.value
-            ? 'border-open bg-pane sticky top-2 z-10 mb-6 flex items-start gap-3 rounded-md border-2 px-3 py-2 print:hidden'
+            ? 'note tone-open sticky top-2 z-10 mb-5 flex items-center gap-3 print:hidden'
             : undefined
         }
       >
@@ -102,20 +105,24 @@ export function App() {
           {notice.value && t(notice.value.key, notice.value.vars)}
         </p>
         {notice.value && (
-          <button type="button" class="button-quiet" onClick={() => (notice.value = null)}>
+          <button
+            type="button"
+            class="button-quiet button-small"
+            onClick={() => (notice.value = null)}
+          >
             {t('notice.dismiss')}
           </button>
         )}
       </div>
-      <main ref={main} class="space-y-8">
+      <main ref={main} class="space-y-7">
         {storageProblem.value && (
-          <p class="border-warn text-warn rounded-md border px-3 py-2" role="alert">
+          <p class="note tone-warn" role="alert">
             {t(storageProblem.value === 'full' ? 'storage.full' : 'storage.invalid')}
           </p>
         )}
         {changingPlace ? (
-          <section class="space-y-3">
-            <h2 class="text-lg font-semibold">{t('place.change')}</h2>
+          <section class="space-y-4">
+            <h2 class="screen-title">{t('place.change')}</h2>
             <PlaceSearch onDone={() => setChangingPlace(false)} />
           </section>
         ) : screen.value === 'plan' ? (
@@ -123,8 +130,8 @@ export function App() {
         ) : screen.value === 'log' ? (
           <Log />
         ) : screen.value === 'settings' ? (
-          <section class="space-y-8">
-            <h2 class="text-2xl font-bold tracking-tight">{t('settings.title')}</h2>
+          <section class="space-y-7">
+            <h2 class="screen-title">{t('settings.title')}</h2>
             <Settings />
           </section>
         ) : screen.value === 'calculator' ? (
@@ -138,27 +145,5 @@ export function App() {
       </main>
       <Nav />
     </div>
-  )
-}
-
-function GearIcon() {
-  return (
-    <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
-      <g fill="currentColor">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
-          <rect
-            key={angle}
-            x="10.25"
-            y="1.75"
-            width="3.5"
-            height="5"
-            rx="0.8"
-            transform={`rotate(${angle} 12 12)`}
-          />
-        ))}
-      </g>
-      <circle cx="12" cy="12" r="6.6" fill="currentColor" />
-      <circle cx="12" cy="12" r="2.6" class="fill-fog" />
-    </svg>
   )
 }

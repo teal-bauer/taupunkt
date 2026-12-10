@@ -51,3 +51,14 @@ export const isoDay = (time: number) => {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
+
+const UNIT_TOKEN = /(°[CF]|g\/m³|m[²³]|hPa|%|\(m\)|JSON|CSV|PDF)/
+
+/** Splits label text around units and abbreviations; odd indexes hold the units. */
+export const splitUnits = (text: string) => text.split(UNIT_TOKEN)
+
+/** Splits a formatted reading such as "20,5 °C" into number, separator and unit. */
+export function splitReading(value: string): [string, string, string] | null {
+  const m = /^(.*\d)(\s?)(°[CF]|%|g\/m³|hPa|l)$/.exec(value)
+  return m ? [m[1] ?? '', m[2] ?? '', m[3] ?? ''] : null
+}

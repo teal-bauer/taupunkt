@@ -57,28 +57,28 @@ export function PlaceSearch({ onDone }: { onDone?: () => void }) {
   return (
     <div class="space-y-3">
       <label class="block">
-        <span class="text-mute mb-1 block text-sm">{t('place.searchLabel')}</span>
+        <span class="label mb-1">{t('place.searchLabel')}</span>
         <input
           type="search"
           value={query}
           onInput={(e) => setQuery(e.currentTarget.value)}
           placeholder={t('place.searchPlaceholder')}
           autoComplete="off"
-          class="field w-full"
+          class="field field-reading w-full"
         />
       </label>
-      {failed && <p class="text-warn">{t('place.loadFailed')}</p>}
+      {failed && <p class="note tone-warn">{t('place.loadFailed')}</p>}
       {results.length > 0 && (
-        <ul class="divide-line border-line bg-pane divide-y rounded-md border">
+        <ul class="divide-line border-rule bg-sheet rounded-sheet divide-y border">
           {results.map((p) => (
             <li key={`${p.name}${p.lat}${p.lon}`}>
               <button
                 type="button"
                 onClick={() => pick(p)}
-                class="hover:bg-fog flex w-full justify-between gap-3 px-3 py-2 text-left"
+                class="hover:bg-paper flex min-h-11 w-full items-baseline justify-between gap-3 px-3 py-2.5 text-left"
               >
                 <span>{p.name}</span>
-                <span class="text-mute">{p.country}</span>
+                <span class="label">{p.country}</span>
               </button>
             </li>
           ))}
@@ -99,7 +99,7 @@ export function PlaceSearch({ onDone }: { onDone?: () => void }) {
           </button>
         )}
       </div>
-      {locationFailed && <p class="text-warn">{t('place.locationFailed')}</p>}
+      {locationFailed && <p class="note tone-warn">{t('place.locationFailed')}</p>}
     </div>
   )
 }

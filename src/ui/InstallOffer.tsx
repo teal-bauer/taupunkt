@@ -5,12 +5,15 @@ import { settings, t, updateSettings } from './state'
 export function InstallOffer() {
   if (!installPrompt.value || settings.value.installDismissed) return null
   return (
-    <aside class="border-line space-y-3 rounded-md border p-4" aria-labelledby="install-title">
-      <h2 id="install-title" class="font-semibold">
+    <aside
+      class="border-line bg-sheet rounded-sheet space-y-3 border p-4"
+      aria-labelledby="install-title"
+    >
+      <h2 id="install-title" class="section-title">
         {t('install.title')}
       </h2>
       <p class="text-mute">{t('install.body')}</p>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <button type="button" class="button" onClick={() => void install()}>
           {t('install.action')}
         </button>

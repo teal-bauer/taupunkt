@@ -3,12 +3,12 @@ import { buildPlan, type ForecastHour } from '../domain/plan'
 import { absoluteHumidity, dewPoint, type Air } from '../domain/psychro'
 import { recommendedMinutes } from '../domain/duration'
 import { decide, type VerdictResult } from '../domain/verdict'
-import { checkWall, type WallResult } from '../domain/wall'
+import { checkWall } from '../domain/wall'
 import { estimateLitres } from '../domain/water'
 import type { Room } from '../data/model'
 import { dateTime, number, temperature } from './format'
 import { IndoorForm } from './IndoorForm'
-import { NightRiskCard, Section, WallWarning } from './parts'
+import { NightRiskCard, Reading, Section, VERDICT_TONE, WallCard } from './parts'
 import { PlaceSearch } from './PlaceSearch'
 import { RoomPicker } from './RoomPicker'
 import { TimerPanel } from './TimerPanel'
@@ -26,12 +26,6 @@ import {
 } from './state'
 import { SOURCES } from './sources'
 import { WindowIcon } from './WindowIcon'
-
-const VERDICT_STYLE = {
-  open: 'text-open',
-  short: 'text-short',
-  keepShut: 'text-shut',
-}
 
 export function Now() {
   const { place, provider, temperatureUnit: unit } = settings.value
@@ -74,13 +68,15 @@ export function Now() {
       </Section>
       {outdoor && <AirTable indoor={indoor} outdoor={outdoor} />}
       {advice && (
-        <Section title={t('wall.title')}>
-          <WallText wall={advice.wall} fmtT={fmtT} />
-        </Section>
+        <WallCard title={t('wall.title')} wall={advice.wall}>
+          {t('wall.body', { t: fmtT(advice.wall.surfaceT), rh: Math.round(advice.wall.surfaceRh) })}
+        </WallCard>
       )}
       {advice?.nightRisk && <NightRiskCard risk={advice.nightRisk} />}
       {snapshot && (
-        <p class="text-mute text-sm">{t('weather.source', { source: SOURCES[provider] })}</p>
+        <p class="text-mute border-line border-t pt-3 text-sm">
+          {t('weather.source', { source: SOURCES[provider] })}
+        </p>
       )}
     </>
   )
@@ -113,7 +109,7 @@ function WeatherStatus() {
   if (!result || result.fresh) return null
   return (
     <div
-      class="border-line flex flex-wrap items-center gap-3 rounded-md border px-3 py-2"
+      class={`note ${snapshot ? 'tone-short' : 'tone-warn'} flex flex-wrap items-center gap-3`}
       role="status"
     >
       <p class="flex-1">
@@ -123,7 +119,7 @@ function WeatherStatus() {
       </p>
       <button
         type="button"
-        class="button-quiet"
+        class="button-quiet button-small"
         onClick={() => void refreshForecast()}
         disabled={forecastLoading.value}
       >
@@ -147,28 +143,29 @@ function VerdictPanel({
   onStart: () => void
 }) {
   const litres = estimateLitres(result.deltaRho, room.area * room.height, room.calibration)
+  const airing = result.verdict !== 'keepShut'
   return (
-    <section class="verdict-panel space-y-4" aria-live="polite">
-      <div class={`flex items-center gap-5 ${VERDICT_STYLE[result.verdict]}`}>
-        <WindowIcon verdict={result.verdict} class="size-20 shrink-0" />
-        <div>
-          <h2 class="text-3xl leading-tight font-bold tracking-tight">
+    <section class={`readout ${VERDICT_TONE[result.verdict]} space-y-4`} aria-live="polite">
+      <div class="flex items-center gap-4">
+        <WindowIcon verdict={result.verdict} class="text-tone size-[4.5rem] shrink-0" />
+        <div class="space-y-1">
+          <h2 class="text-tone text-display font-semibold tracking-tight">
             {t(`verdict.${result.verdict}`)}
           </h2>
-          {result.verdict !== 'keepShut' && (
-            <p class="text-xl font-semibold tabular-nums">{t('verdict.minutes', { n: minutes })}</p>
-          )}
+          {airing && <p class="reading text-title">{t('verdict.minutes', { n: minutes })}</p>}
         </div>
       </div>
-      <p>{t(`explain.${result.explanation}`, { n: minutes })}</p>
-      {result.verdict !== 'keepShut' && (
-        <p class="text-mute">{t('water.estimate', { l: number(locale.value, litres, 2) })}</p>
+      <p class="text-lg leading-snug">{t(`explain.${result.explanation}`, { n: minutes })}</p>
+      {airing && (
+        <p class="text-mute reading">
+          {t('water.estimate', { l: number(locale.value, litres, 2) })}
+        </p>
       )}
       {result.rain && (
-        <p class="text-warn font-medium">{t('rain.note', { p: Math.round(rainProbability) })}</p>
+        <p class="note tone-warn">{t('rain.note', { p: Math.round(rainProbability) })}</p>
       )}
-      {result.verdict !== 'keepShut' && (
-        <button type="button" class="button" onClick={onStart}>
+      {airing && (
+        <button type="button" class="button w-full sm:w-auto" onClick={onStart}>
           {t('timer.start', { n: minutes })}
         </button>
       )}
@@ -188,50 +185,45 @@ function AirTable({ indoor, outdoor }: { indoor: Air | null; outdoor: Air }) {
   const delta = indoor ? absoluteHumidity(indoor) - absoluteHumidity(outdoor) : null
   return (
     <Section title={t('air.title')}>
-      <table class="w-full tabular-nums">
+      <table class="data-table">
         <thead>
-          <tr class="text-mute text-left text-sm">
-            <th scope="col" class="py-1 font-normal">
+          <tr>
+            <th scope="col">
               <span class="sr-only">{t('air.title')}</span>
             </th>
             {indoor && (
-              <th scope="col" class="py-1 text-right font-normal">
+              <th scope="col" class="num">
                 {t('air.indoor')}
               </th>
             )}
-            <th scope="col" class="py-1 text-right font-normal">
+            <th scope="col" class="num">
               {t('air.outdoor')}
             </th>
           </tr>
         </thead>
-        <tbody class="divide-line divide-y">
+        <tbody>
           {rows.map(([label, value]) => (
             <tr key={label}>
-              <th scope="row" class="py-2 text-left font-normal">
-                {label}
-              </th>
-              {indoor && <td class="py-2 text-right">{value(indoor)}</td>}
-              <td class="py-2 text-right">{value(outdoor)}</td>
+              <th scope="row">{label}</th>
+              {indoor && (
+                <td class="num">
+                  <Reading value={value(indoor)} />
+                </td>
+              )}
+              <td class="num">
+                <Reading value={value(outdoor)} />
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
       {delta !== null && (
-        <p class="text-mute">
+        <p class="reading">
           {delta >= 0
             ? t('air.difference', { d: number(loc, delta) })
             : t('air.differenceWetter', { d: number(loc, -delta) })}
         </p>
       )}
     </Section>
-  )
-}
-
-function WallText({ wall, fmtT }: { wall: WallResult; fmtT: (c: number) => string }) {
-  return (
-    <>
-      <p>{t('wall.body', { t: fmtT(wall.surfaceT), rh: Math.round(wall.surfaceRh) })}</p>
-      <WallWarning wall={wall} />
-    </>
   )
 }

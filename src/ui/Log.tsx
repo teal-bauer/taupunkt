@@ -4,7 +4,7 @@ import { exportData } from '../data/backup'
 import { logToCsv } from '../data/csv'
 import type { LogEntry } from '../data/model'
 import { isoDay, number, stamp, temperature } from './format'
-import { Section } from './parts'
+import { caps, Reading, Section } from './parts'
 import { log, locale, now, repos, rooms, settings, t } from './state'
 import { SOURCES } from './sources'
 
@@ -45,46 +45,43 @@ export function Log() {
 
   return (
     <>
-      <div class="print:hidden">
-        <Section title={t('log.summaryTitle')}>
-          <dl class="grid grid-cols-3 gap-3 text-center tabular-nums print:hidden">
-            <Stat value={`≈ ${litres} l`} label={t('log.litres')} />
-            <Stat value={String(summary.airings)} label={t('log.airings')} />
-            <Stat
-              value={String(summary.humidHours)}
-              label={t('log.humidHours', { threshold: settings.value.humidThreshold })}
-            />
-          </dl>
-          <div class="flex flex-wrap items-center gap-3 print:hidden">
-            <button type="button" class="button-quiet" onClick={() => void share()}>
-              {t('log.share')}
-            </button>
-            {shared && <span class="text-mute text-sm">{t('log.copied')}</span>}
-          </div>
-        </Section>
-      </div>
+      <Section title={t('log.summaryTitle')} class="print:hidden">
+        <dl class="divide-line border-line grid grid-cols-3 divide-x border-y print:hidden">
+          <Stat value={`≈ ${litres} l`} label={t('log.litres')} />
+          <Stat value={String(summary.airings)} label={t('log.airings')} />
+          <Stat
+            value={String(summary.humidHours)}
+            label={t('log.humidHours', { threshold: settings.value.humidThreshold })}
+          />
+        </dl>
+        <div class="flex flex-wrap items-center gap-3 print:hidden">
+          <button type="button" class="button-quiet button-small" onClick={() => void share()}>
+            {t('log.share')}
+          </button>
+          {shared && <span class="text-mute text-sm">{t('log.copied')}</span>}
+        </div>
+      </Section>
 
-      <section class="space-y-3">
-        <div class="flex items-center justify-between gap-3 print:hidden">
-          <h2 class="text-lg font-semibold">{t('log.title')}</h2>
-          <div class="border-line flex overflow-hidden rounded-md border" role="group">
+      <section class="section space-y-3 print:border-0 print:p-0">
+        <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
+          <h2 class="section-title">{t('log.title')}</h2>
+          <div class="segmented" role="group">
             {(['day', 'all'] as const).map((r) => (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={range === r}
-                onClick={() => setRange(r)}
-                class="aria-pressed:bg-ink aria-pressed:text-fog px-3 py-1.5"
-              >
+              <button key={r} type="button" aria-pressed={range === r} onClick={() => setRange(r)}>
                 {t(r === 'day' ? 'log.last24h' : 'log.all')}
               </button>
             ))}
           </div>
         </div>
         {entries.length === 0 ? (
-          <p class="text-mute print:hidden">{t('log.empty')}</p>
+          <div class="empty print:hidden">
+            <p>{t('log.empty')}</p>
+            <a href="#now" class="link">
+              {t('plan.toNow')}
+            </a>
+          </div>
         ) : (
-          <ul class="divide-line divide-y print:hidden">
+          <ul class="divide-line border-line divide-y border-b print:hidden">
             {entries.map((e) => (
               <EntryItem key={e.id} entry={e} />
             ))}
@@ -93,50 +90,50 @@ export function Log() {
         <PrintView entries={entries} />
       </section>
 
-      <div class="print:hidden">
-        <Section title={t('log.exportTitle')}>
-          <div class="flex flex-wrap gap-2 print:hidden">
-            <button
-              type="button"
-              class="button-quiet"
-              onClick={() =>
-                download(
-                  `taupunkt-${isoDay(now.value)}.json`,
-                  'application/json',
-                  exportData(repos, Date.now()),
-                )
-              }
-            >
-              {t('log.exportJson')}
-            </button>
-            <button
-              type="button"
-              class="button-quiet"
-              onClick={() =>
-                download(
-                  `taupunkt-${isoDay(now.value)}.csv`,
-                  'text/csv',
-                  logToCsv(log.value, rooms.value),
-                )
-              }
-            >
-              {t('log.exportCsv')}
-            </button>
-            <button type="button" class="button-quiet" onClick={() => window.print()}>
-              {t('log.print')}
-            </button>
-          </div>
-        </Section>
-      </div>
+      <Section title={t('log.exportTitle')} class="print:hidden">
+        <div class="flex flex-wrap gap-2 print:hidden">
+          <button
+            type="button"
+            class="button-quiet"
+            onClick={() =>
+              download(
+                `taupunkt-${isoDay(now.value)}.json`,
+                'application/json',
+                exportData(repos, Date.now()),
+              )
+            }
+          >
+            {t('log.exportJson')}
+          </button>
+          <button
+            type="button"
+            class="button-quiet"
+            onClick={() =>
+              download(
+                `taupunkt-${isoDay(now.value)}.csv`,
+                'text/csv',
+                logToCsv(log.value, rooms.value),
+              )
+            }
+          >
+            {t('log.exportCsv')}
+          </button>
+          <button type="button" class="button-quiet" onClick={() => window.print()}>
+            {t('log.print')}
+          </button>
+        </div>
+      </Section>
     </>
   )
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div class="flex flex-col-reverse">
-      <dt class="text-mute text-sm">{label}</dt>
-      <dd class="text-xl font-semibold">{value}</dd>
+    <div class="flex flex-col-reverse justify-end gap-1 px-3 py-3 first:pl-0 last:pr-0">
+      <dt class="label">{caps(label)}</dt>
+      <dd class="text-figure font-semibold">
+        <Reading value={value} />
+      </dd>
     </div>
   )
 }
@@ -149,25 +146,26 @@ function EntryItem({ entry }: { entry: LogEntry }) {
   const air = (a: { t: number; rh: number }) =>
     `${temperature(loc, a.t, unit)}, ${Math.round(a.rh)} %`
   return (
-    <li class="space-y-0.5 py-2">
-      <div class="text-mute flex justify-between gap-3 text-sm">
-        <span>{stamp(loc, entry.time)}</span>
-        <span>{roomName(entry.roomId)}</span>
+    <li class="space-y-1 py-3">
+      <div class="flex items-baseline justify-between gap-3">
+        <span class="label">
+          {t(entry.kind === 'airing' ? 'log.airing' : 'log.measurement')}
+          <span class="text-mute font-normal">, {stamp(loc, entry.time)}</span>
+        </span>
+        <span class="text-mute text-sm">{roomName(entry.roomId)}</span>
       </div>
       {entry.kind === 'measurement' ? (
-        <p>
-          {t('log.measurement')}: {air(entry.indoor)}
-        </p>
+        <p class="reading">{air(entry.indoor)}</p>
       ) : (
         <>
-          <p>
+          <p class="reading">
             {t('log.airingLine', {
               actual: entry.actualMinutes,
               planned: entry.plannedMinutes,
               l: number(loc, entry.litres, 2),
             })}
           </p>
-          <p class="text-mute text-sm">
+          <p class="text-mute reading text-sm">
             {t('log.airingAir', { indoor: air(entry.indoor), outdoor: air(entry.outdoor) })}
           </p>
         </>
@@ -184,7 +182,7 @@ function PrintView({ entries }: { entries: LogEntry[] }) {
   return (
     <div class="hidden space-y-4 print:block">
       <header>
-        <h1 class="text-xl font-bold">{t('log.printTitle')}</h1>
+        <h1 class="screen-title">{t('log.printTitle')}</h1>
         <p>
           {t('log.printMeta', {
             date: stamp(loc, Date.now()),
@@ -192,16 +190,20 @@ function PrintView({ entries }: { entries: LogEntry[] }) {
           })}
         </p>
       </header>
-      <table class="w-full text-sm tabular-nums [&_td]:py-1 [&_td]:pr-3 [&_td]:align-top [&_th]:pr-3 [&_th]:pb-1">
+      <table class="data-table data-table-compact text-sm [&_td]:align-top">
         <thead>
-          <tr class="text-left">
-            <th scope="col">{t('log.colDate')}</th>
-            <th scope="col">{t('log.colRoom')}</th>
-            <th scope="col">{t('log.colType')}</th>
-            <th scope="col">{t('air.indoor')}</th>
-            <th scope="col">{t('air.outdoor')}</th>
-            <th scope="col">{t('log.colMinutes')}</th>
-            <th scope="col">{t('log.colLitres')}</th>
+          <tr>
+            <th scope="col">{caps(t('log.colDate'))}</th>
+            <th scope="col">{caps(t('log.colRoom'))}</th>
+            <th scope="col">{caps(t('log.colType'))}</th>
+            <th scope="col">{caps(t('air.indoor'))}</th>
+            <th scope="col">{caps(t('air.outdoor'))}</th>
+            <th scope="col" class="num">
+              {caps(t('log.colMinutes'))}
+            </th>
+            <th scope="col" class="num">
+              {t('log.colLitres')}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -216,8 +218,10 @@ function PrintView({ entries }: { entries: LogEntry[] }) {
               <td class="whitespace-nowrap">
                 {e.kind === 'airing' && `${fmtT(e.outdoor.t)}, ${Math.round(e.outdoor.rh)} %`}
               </td>
-              <td>{e.kind === 'airing' && `${e.actualMinutes} / ${e.plannedMinutes}`}</td>
-              <td>{e.kind === 'airing' && number(loc, e.litres, 2)}</td>
+              <td class="num">
+                {e.kind === 'airing' && `${e.actualMinutes} / ${e.plannedMinutes}`}
+              </td>
+              <td class="num">{e.kind === 'airing' && number(loc, e.litres, 2)}</td>
             </tr>
           ))}
         </tbody>

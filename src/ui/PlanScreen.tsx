@@ -1,7 +1,7 @@
-import { buildPlan, type PlanHour } from '../domain/plan'
+import { buildPlan, type Plan } from '../domain/plan'
 import { clock, number, temperature } from './format'
-import { NightRiskCard, Section } from './parts'
-import { PlanChart } from './PlanChart'
+import { caps, NightRiskCard, Reading, VERDICT_TONE } from './parts'
+import { Marker, PlanChart } from './PlanChart'
 import { activeRoom, forecast, locale, now, settings, t } from './state'
 
 export function PlanScreen() {
@@ -10,12 +10,15 @@ export function PlanScreen() {
   const hours = forecast.value?.snapshot?.hours
   if (!room || !indoor || !hours || hours.length === 0) {
     return (
-      <Section title={t('plan.title')}>
-        <p>{t('plan.needsData')}</p>
-        <a href="#now" class="button inline-block">
-          {t('plan.toNow')}
-        </a>
-      </Section>
+      <section class="space-y-4">
+        <h2 class="screen-title">{t('plan.title')}</h2>
+        <div class="empty">
+          <p>{t('plan.needsData')}</p>
+          <a href="#now" class="button">
+            {t('plan.toNow')}
+          </a>
+        </div>
+      </section>
     )
   }
 
@@ -28,22 +31,29 @@ export function PlanScreen() {
   const tz = settings.value.place?.timezone
   const loc = locale.value
 
+  const tone = plan.best ? VERDICT_TONE[plan.best.result.verdict] : 'tone-shut'
+
   return (
     <>
-      <Section title={t('plan.title')}>
+      <section class="space-y-4">
+        <h2 class="screen-title">{t('plan.title')}</h2>
         {plan.best ? (
-          <div class="verdict-panel space-y-2">
-            <p class="text-mute text-sm">{t('plan.bestLabel')}</p>
-            <p class="text-2xl font-bold tracking-tight">
-              {clock(loc, plan.best.time, tz)}{' '}
-              <span class="text-mute text-lg font-semibold">
+          <div class={`readout ${tone} space-y-2`}>
+            <p class="label">{t('plan.bestLabel')}</p>
+            <p class="flex flex-wrap items-baseline gap-x-3">
+              <span class="reading text-display text-tone font-semibold">
+                {clock(loc, plan.best.time, tz)}
+              </span>{' '}
+              <span class="text-title font-semibold">
                 {t(`plan.verdict.${plan.best.result.verdict}`)},{' '}
-                {t('verdict.minutes', { n: plan.best.minutes })}
+                <span class="reading">{t('verdict.minutes', { n: plan.best.minutes })}</span>
               </span>
             </p>
-            <p>{t('air.difference', { d: number(loc, plan.best.result.deltaRho) })}</p>
+            <p class="reading">
+              {t('air.difference', { d: number(loc, plan.best.result.deltaRho) })}
+            </p>
             {plan.alsoGood.length > 0 && (
-              <p class="text-mute">
+              <p class="text-mute reading">
                 {t('plan.alsoGood', {
                   times: plan.alsoGood.map((h) => clock(loc, h.time, tz)).join(', '),
                 })}
@@ -51,57 +61,90 @@ export function PlanScreen() {
             )}
           </div>
         ) : (
-          <p class="verdict-panel">{t('plan.noneGood')}</p>
+          <p class="readout tone-shut">{t('plan.noneGood')}</p>
         )}
         <PlanChart plan={plan} />
-      </Section>
+      </section>
       {plan.nightRisk && <NightRiskCard risk={plan.nightRisk} />}
-      <details class="space-y-3">
-        <summary class="cursor-pointer font-semibold">{t('plan.tableTitle')}</summary>
-        <HourTable hours={plan.hours} tz={tz} />
+      <details class="section group">
+        <summary class="section-title flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+          {t('plan.tableTitle')}
+          <svg
+            viewBox="0 0 12 8"
+            class="text-mute h-2 w-3 shrink-0 group-open:rotate-180 motion-safe:transition-transform"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 1.5l5 5 5-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </summary>
+        <HourTable plan={plan} tz={tz} />
       </details>
     </>
   )
 }
 
-function HourTable({ hours, tz }: { hours: PlanHour[]; tz?: string }) {
+function HourTable({ plan, tz }: { plan: Plan; tz?: string }) {
   const loc = locale.value
   const unit = settings.value.temperatureUnit
+  const also = new Set(plan.alsoGood)
   return (
-    <table class="w-full text-sm tabular-nums">
+    <table class="data-table data-table-compact text-sm">
       <thead>
-        <tr class="text-mute text-left">
-          <th scope="col" class="py-1 font-normal">
-            {t('plan.colTime')}
-          </th>
-          <th scope="col" class="py-1 text-right font-normal">
+        <tr>
+          <th scope="col">{t('plan.colTime')}</th>
+          <th scope="col" class="num">
             {t('air.outdoor')}
           </th>
-          <th scope="col" class="py-1 text-right font-normal">
-            {t('plan.colDelta')}
+          <th scope="col" class="num">
+            {caps(t('plan.colDelta'))}
           </th>
-          <th scope="col" class="py-1 text-right font-normal">
+          <th scope="col" class="num">
             {t('plan.colRain')}
           </th>
-          <th scope="col" class="py-1 pl-2 text-left font-normal">
-            {t('plan.colAdvice')}
-          </th>
+          <th scope="col">{t('plan.colAdvice')}</th>
         </tr>
       </thead>
-      <tbody class="divide-line divide-y">
-        {hours.map((h) => (
-          <tr key={h.time}>
-            <th scope="row" class="py-1.5 text-left font-normal">
-              {clock(loc, h.time, tz)}
-            </th>
-            <td class="py-1.5 text-right">
-              {temperature(loc, h.outdoor.t, unit)}, {Math.round(h.outdoor.rh)} %
-            </td>
-            <td class="py-1.5 text-right">{number(loc, h.result.deltaRho)}</td>
-            <td class="py-1.5 text-right">{Math.round(h.precipitationProbability ?? 0)} %</td>
-            <td class="py-1.5 pl-2">{t(`plan.verdict.${h.result.verdict}`)}</td>
-          </tr>
-        ))}
+      <tbody>
+        {plan.hours.map((h) => {
+          const mark = h === plan.best ? 'best' : also.has(h) ? 'also' : null
+          return (
+            <tr key={h.time} class={mark ? 'bg-sheet' : h.daytime ? undefined : 'text-mute'}>
+              <th scope="row" class="whitespace-nowrap">
+                {clock(loc, h.time, tz)}
+                {mark && (
+                  <>
+                    <Marker
+                      filled={mark === 'best'}
+                      class="ml-1.5 inline-block w-2.5 align-baseline"
+                    />
+                    <span class="sr-only">
+                      {' '}
+                      {t(mark === 'best' ? 'plan.legendBest' : 'plan.legendAlsoGood')}
+                    </span>
+                  </>
+                )}
+              </th>
+              <td class="num">
+                <Reading value={temperature(loc, h.outdoor.t, unit)} />,{' '}
+                <Reading value={`${Math.round(h.outdoor.rh)} %`} />
+              </td>
+              <td class="num">{number(loc, h.result.deltaRho)}</td>
+              <td class="num">
+                <Reading value={`${Math.round(h.precipitationProbability ?? 0)} %`} />
+              </td>
+              <td class={mark ? 'font-semibold' : undefined}>
+                {t(`plan.verdict.${h.result.verdict}`)}
+              </td>
+            </tr>
+          )
+        })}
       </tbody>
     </table>
   )

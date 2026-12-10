@@ -21,19 +21,29 @@ export function TimerPanel() {
   const room = rooms.value.find((r) => r.id === timer.roomId)
 
   return (
-    <section class="verdict-panel space-y-4" aria-labelledby="timer-title">
-      <div class="flex items-baseline justify-between gap-3">
-        <h2 id="timer-title" class="text-lg font-semibold">
+    <section
+      class={`readout ${done ? 'tone-short' : 'tone-open'} space-y-4`}
+      aria-labelledby="timer-title"
+    >
+      <div class="flex items-end justify-between gap-3">
+        <h2 id="timer-title" class="section-title text-tone pb-1">
           {done ? t('timer.doneTitle') : t('timer.running', { room: room?.name ?? '' })}
         </h2>
-        <p class="text-3xl font-bold tabular-nums" role="timer" aria-live="off">
+        <p class="reading text-reading font-semibold" role="timer" aria-live="off">
           {mmss(done ? elapsed - total : total - elapsed)}
         </p>
       </div>
-      <div class="bg-line h-1.5 overflow-hidden rounded-full">
+      {/* One segment per planned minute. */}
+      <div class="bg-line relative h-2 overflow-hidden">
         <div
-          class="bg-open h-full motion-safe:transition-[width]"
+          class="bg-open h-full motion-safe:transition-[width] motion-safe:duration-1000 motion-safe:ease-linear"
           style={{ width: `${Math.min(100, (elapsed / total) * 100)}%` }}
+        />
+        <div
+          class="absolute inset-0"
+          style={{
+            background: `repeating-linear-gradient(to right, transparent 0 calc(${100 / timer.plannedMinutes}% - 2px), var(--color-sheet) calc(${100 / timer.plannedMinutes}% - 2px) ${100 / timer.plannedMinutes}%)`,
+          }}
         />
       </div>
       <p>{done ? t('timer.done') : t('timer.hint', { n: timer.plannedMinutes })}</p>

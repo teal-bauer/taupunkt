@@ -6,7 +6,7 @@ import { applyImport, ImportError, parseImport, type BackupData } from '../data/
 import type { Room } from '../data/model'
 import { fromUnit, number, toUnit } from './format'
 import { install, installPrompt } from './install'
-import { Section } from './parts'
+import { caps, Section } from './parts'
 import { PlaceSearch } from './PlaceSearch'
 import {
   activeRoom,
@@ -52,7 +52,7 @@ export function Settings() {
               const v = Number(e.currentTarget.value)
               if (v >= 30 && v <= 90) updateSettings({ humidThreshold: v })
             }}
-            class="field w-24 tabular-nums"
+            class="field field-reading w-24"
           />
         </Field>
       </Section>
@@ -60,15 +60,17 @@ export function Settings() {
       {installPrompt.value && (
         <Section title={t('settings.appTitle')}>
           <p>{t('install.body')}</p>
-          <button type="button" class="button" onClick={() => void install()}>
-            {t('install.action')}
-          </button>
+          <div>
+            <button type="button" class="button" onClick={() => void install()}>
+              {t('install.action')}
+            </button>
+          </div>
         </Section>
       )}
       <Section title={t('settings.aboutTitle')}>
         <p>{t('settings.about')}</p>
-        <p class="text-mute tabular-nums">{t('settings.version', { v: __APP_VERSION__ })}</p>
-        <ul class="text-mute list-disc space-y-1 pl-5">
+        <p class="text-mute reading text-sm">{t('settings.version', { v: __APP_VERSION__ })}</p>
+        <ul class="text-mute divide-line border-line divide-y border-y text-sm [&>li]:py-2">
           <li>{t('settings.creditWeather')}</li>
           <li>{t('settings.creditPlaces')}</li>
           <li>{t('settings.creditFormulas')}</li>
@@ -81,7 +83,7 @@ export function Settings() {
 function Field({ label, children }: { label: string; children: ComponentChildren }) {
   return (
     <label class="block">
-      <span class="text-mute mb-1 block text-sm">{label}</span>
+      <span class="label mb-1">{caps(label)}</span>
       {children}
     </label>
   )
@@ -92,7 +94,7 @@ function RoomsSection() {
   const loc = locale.value
   return (
     <Section title={t('settings.roomsTitle')}>
-      <ul class="divide-line divide-y">
+      <ul class="divide-line border-line divide-y border-b">
         {rooms.value.map((room) =>
           editing?.id === room.id ? (
             <li key={room.id} class="py-3">
@@ -101,13 +103,13 @@ function RoomsSection() {
           ) : (
             <li key={room.id} class="flex items-center justify-between gap-3 py-3">
               <div>
-                <p class="font-medium">
+                <p class="font-semibold">
                   {room.name}
                   {room.id === activeRoom.value?.id && (
-                    <span class="text-mute ml-2 text-sm font-normal">{t('settings.active')}</span>
+                    <span class="label ml-2 inline">{t('settings.active')}</span>
                   )}
                 </p>
-                <p class="text-mute text-sm">
+                <p class="text-mute reading text-sm">
                   {t('settings.roomSummary', {
                     v: number(loc, volume(room), 0),
                     wall: t(`wallClass.${room.wallClass}`),
@@ -115,7 +117,11 @@ function RoomsSection() {
                   })}
                 </p>
               </div>
-              <button type="button" class="button-quiet" onClick={() => setEditing(room)}>
+              <button
+                type="button"
+                class="button-quiet button-small"
+                onClick={() => setEditing(room)}
+              >
                 {t('settings.edit')}
               </button>
             </li>
@@ -190,7 +196,7 @@ function RoomEditor({ room, onDone }: { room: Room; onDone: () => void }) {
             inputMode="decimal"
             value={area}
             onInput={(e) => setArea(e.currentTarget.value)}
-            class="field w-full tabular-nums"
+            class="field field-reading w-full"
           />
         </Field>
         <Field label={t('settings.height')}>
@@ -198,7 +204,7 @@ function RoomEditor({ room, onDone }: { room: Room; onDone: () => void }) {
             inputMode="decimal"
             value={height}
             onInput={(e) => setHeight(e.currentTarget.value)}
-            class="field w-full tabular-nums"
+            class="field field-reading w-full"
           />
         </Field>
       </div>
@@ -221,20 +227,20 @@ function RoomEditor({ room, onDone }: { room: Room; onDone: () => void }) {
             inputMode="decimal"
             value={surface}
             onInput={(e) => setSurface(e.currentTarget.value)}
-            class="field w-full tabular-nums"
+            class="field field-reading w-full"
           />
         </Field>
       )}
       <p class="text-mute text-sm">
         {t('settings.calibration', { f: number(loc, calibration, 2) })}{' '}
         {calibration !== 1 && (
-          <button type="button" class="underline" onClick={() => setCalibration(1)}>
+          <button type="button" class="link" onClick={() => setCalibration(1)}>
             {t('settings.calibrationReset')}
           </button>
         )}
       </p>
       {invalid && (
-        <p class="text-warn" role="alert">
+        <p class="text-warn font-semibold" role="alert">
           {t('settings.roomInvalid')}
         </p>
       )}
@@ -248,7 +254,7 @@ function RoomEditor({ room, onDone }: { room: Room; onDone: () => void }) {
         {!isNew && rooms.value.length > 1 && (
           <button
             type="button"
-            class="button-quiet text-warn"
+            class="button-quiet text-warn ml-auto"
             onClick={() => {
               if (!confirmDelete) return setConfirmDelete(true)
               deleteRoom(room.id)
@@ -272,8 +278,8 @@ function PlaceSection() {
         <PlaceSearch onDone={() => setChanging(false)} />
       ) : (
         <div class="flex items-center justify-between gap-3">
-          <p>{place ? place.name : t('settings.noPlace')}</p>
-          <button type="button" class="button-quiet" onClick={() => setChanging(true)}>
+          <p class="font-semibold">{place ? place.name : t('settings.noPlace')}</p>
+          <button type="button" class="button-quiet button-small" onClick={() => setChanging(true)}>
             {t('place.change')}
           </button>
         </div>
@@ -356,26 +362,26 @@ function NotificationSection() {
 
   return (
     <Section title={t('settings.notificationsTitle')}>
-      <label class="flex items-start gap-3">
+      <label class="flex min-h-11 items-start gap-3 py-1">
         <input
           type="checkbox"
-          class="mt-1 size-4"
+          class="mt-1 size-[1.125rem] shrink-0"
           checked={s.reminders}
           onChange={(e) => updateSettings({ reminders: e.currentTarget.checked })}
         />
         <span>{t('settings.reminders')}</span>
       </label>
-      <label class="flex items-start gap-3">
+      <label class="flex min-h-11 items-start gap-3 py-1">
         <input
           type="checkbox"
-          class="mt-1 size-4"
+          class="mt-1 size-[1.125rem] shrink-0"
           checked={s.notifications === 'inApp'}
           disabled={!supported}
           onChange={(e) => void toggleNotifications(e.currentTarget.checked)}
         />
         <span>{t('settings.systemNotifications')}</span>
       </label>
-      {denied && <p class="text-warn">{t('settings.notificationsDenied')}</p>}
+      {denied && <p class="note tone-warn">{t('settings.notificationsDenied')}</p>}
       <p class="text-mute text-sm">{t('settings.notificationsLimit')}</p>
     </Section>
   )
@@ -408,17 +414,17 @@ function ImportSection() {
           type="file"
           accept="application/json,.json"
           onChange={(e) => void read(e.currentTarget.files?.[0])}
-          class="block w-full text-sm"
+          class="field-file block w-full text-sm"
         />
       </Field>
       {error && (
-        <p class="text-warn" role="alert">
+        <p class="note tone-warn" role="alert">
           {error}
         </p>
       )}
       {pending && (
         <div
-          class="border-line space-y-2 rounded-md border p-3"
+          class="readout tone-warn space-y-3"
           role="alertdialog"
           aria-labelledby="import-confirm"
           onKeyDown={(e) => e.key === 'Escape' && setPending(null)}
@@ -429,7 +435,7 @@ function ImportSection() {
               entries: pending.log.length,
             })}
           </p>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button
               type="button"
               class="button"
@@ -449,7 +455,11 @@ function ImportSection() {
           </div>
         </div>
       )}
-      {done && <p role="status">{t('settings.importDone')}</p>}
+      {done && (
+        <p class="note tone-open" role="status">
+          {t('settings.importDone')}
+        </p>
+      )}
     </Section>
   )
 }
