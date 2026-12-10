@@ -1,4 +1,3 @@
-import type { ComponentChildren } from 'preact'
 import { currentHour } from '../domain/forecast'
 import { buildPlan, type NightRisk } from '../domain/plan'
 import { absoluteHumidity, dewPoint, type Air } from '../domain/psychro'
@@ -7,8 +6,9 @@ import { decide, type VerdictResult } from '../domain/verdict'
 import { checkWall, type WallResult } from '../domain/wall'
 import { estimateLitres } from '../domain/water'
 import type { Room } from '../data/model'
-import { clock, dateTime, number, temperature } from './format'
+import { dateTime, number, temperature } from './format'
 import { IndoorForm } from './IndoorForm'
+import { NightRiskCard, Section, WallWarning } from './parts'
 import { PlaceSearch } from './PlaceSearch'
 import {
   activeRoom,
@@ -94,32 +94,11 @@ export function Now() {
           <WallText wall={advice.wall} fmtT={fmtT} />
         </Section>
       )}
-      {advice?.nightRisk && (
-        <Section title={t('night.title')}>
-          <p>
-            {t('night.body', {
-              time: clock(locale.value, advice.nightRisk.hour.time, place.timezone),
-              t: fmtT(advice.nightRisk.hour.outdoor.t),
-              ts: fmtT(advice.nightRisk.wall.surfaceT),
-              rh: Math.round(advice.nightRisk.wall.surfaceRh),
-            })}
-          </p>
-          <WallWarning wall={advice.nightRisk.wall} />
-        </Section>
-      )}
+      {advice?.nightRisk && <NightRiskCard risk={advice.nightRisk} />}
       {snapshot && (
         <p class="text-mute text-sm">{t('weather.source', { source: SOURCES[provider] })}</p>
       )}
     </>
-  )
-}
-
-function Section({ title, children }: { title: string; children: ComponentChildren }) {
-  return (
-    <section class="space-y-3">
-      <h2 class="text-lg font-semibold">{title}</h2>
-      {children}
-    </section>
   )
 }
 
@@ -245,10 +224,4 @@ function WallText({ wall, fmtT }: { wall: WallResult; fmtT: (c: number) => strin
       <WallWarning wall={wall} />
     </>
   )
-}
-
-function WallWarning({ wall }: { wall: WallResult }) {
-  if (wall.condensation) return <p class="text-warn font-medium">{t('wall.condensation')}</p>
-  if (wall.mould) return <p class="text-warn font-medium">{t('wall.mould')}</p>
-  return <p class="text-mute">{t('wall.ok')}</p>
 }

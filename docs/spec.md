@@ -150,6 +150,8 @@ Our own design. Every stored value is validated with a zod schema on read.
   latitude, longitude), notification preference (off | in-app), reminders on/off.
 - `Room`: id, name, floor area m², ceiling height m (volume = area × height), wall class, measured
   surface temperature (optional), calibration factor f, last indoor measurement (T, RH, time).
+- First-run room **(derived)**: 40 m³ (16 m² × 2.5 m), standard wall, calibration factor 1.0, name
+  from the locale.
 - `LogEntry`: id, time, room id, kind (`airing` | `measurement`), indoor and outdoor T/RH, verdict,
   planned and actual minutes, estimated litres.
 - `ForecastSnapshot`: place key, fetchedAt, expiresAt, provider id, normalised hourly series.
@@ -222,6 +224,17 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
     visible again; the weather service decides whether a request is needed (section 9). Stale or
     missing data shows a notice with the data age and a reload button.
 - **Plan**: 24 h dRho chart with rain markers, best hours, night risk.
+  - Needs a place, a forecast and an indoor reading; otherwise it points to the Now screen.
+  - Summary: the best hour (time, verdict, minutes, how much drier outdoors) and the also-good
+    hours (section 6), or a note that no hour in the window dries the room.
+  - Chart: one bar per hour, height dRho; drier outdoors goes up in blue, more humid goes down in
+    orange (direction carries the sign as well as colour). A dashed line marks 0.3 g/m³, night
+    hours are shaded, rain hours (>= 50 %) get a drop below the axis, the best hour a filled and
+    also-good hours an outlined triangle above the bar. Hour labels every 3 hours. Hovering or
+    tapping an hour shows its values in a line below the chart. A legend explains all marks.
+  - Table: all hours with time, outdoor temperature and RH, dRho, rain probability and verdict, in
+    a collapsible section, so nothing depends on the chart alone.
+  - Night risk card as on the Now screen.
 - **Log**: entries with 24 h / all filter, weekly summary (litres, airings, hours above a humidity
   threshold), JSON/CSV export, print stylesheet.
 - **Calculator**: T + RH to dew point, absolute humidity, vapour pressure, plus the surface

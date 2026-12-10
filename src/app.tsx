@@ -3,6 +3,7 @@ import { Calculator } from './ui/Calculator'
 import { Nav } from './ui/Nav'
 import { Now } from './ui/Now'
 import { PlaceSearch } from './ui/PlaceSearch'
+import { PlanScreen } from './ui/PlanScreen'
 import { screen } from './ui/router'
 import { locale, refreshForecast, settings, storageProblem, t } from './ui/state'
 
@@ -70,6 +71,8 @@ export function App() {
             <h2 class="text-lg font-semibold">{t('place.change')}</h2>
             <PlaceSearch onDone={() => setChangingPlace(false)} />
           </section>
+        ) : screen.value === 'plan' ? (
+          <PlanScreen />
         ) : screen.value === 'calculator' ? (
           <Calculator />
         ) : (

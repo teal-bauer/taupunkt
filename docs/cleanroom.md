@@ -98,3 +98,5 @@ section 4), **own** (our design decision).
   colour scheme are our own (cool mineral palette, window-sash verdict icon).
 - 2026-12-10: M5 calculator and navigation. Mould-limit temperature is the inversion of the public
   Magnus formulas (section 5 criterion); no input from the original.
+- 2026-12-10: M6 plan screen (summary, 24 h chart, hour table, night risk) on the plan API of
+  `docs/spec.md` section 6. Chart design and colours are our own.

@@ -4,6 +4,7 @@ import { t } from './state'
 
 const LABEL: Record<Screen, MessageKey> = {
   now: 'nav.now',
+  plan: 'nav.plan',
   calculator: 'nav.calculator',
 }
 

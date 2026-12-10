@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals'
 
-export const SCREENS = ['now', 'calculator'] as const
+export const SCREENS = ['now', 'plan', 'calculator'] as const
 export type Screen = (typeof SCREENS)[number]
 
 const parse = (hash: string): Screen => SCREENS.find((s) => `#${s}` === hash) ?? 'now'

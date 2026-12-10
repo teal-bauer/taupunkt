@@ -13,6 +13,8 @@
   --color-short: #8f5a12;
   --color-shut: #39536e;
   --color-warn: #a3361f;
+  --color-drier: #2a6fb0;
+  --color-wetter: #c0600e;
 }
 
 .dark {
@@ -25,6 +27,8 @@
   --color-short: #e2a95c;
   --color-shut: #a3bad1;
   --color-warn: #f08f78;
+  --color-drier: #5b9be0;
+  --color-wetter: #e07a2e;
 }
 
 @layer base {
