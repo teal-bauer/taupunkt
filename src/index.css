@@ -89,6 +89,22 @@
   --color-wetter: #df8a3f;
 }
 
+/* Paper is white whatever the screen theme: print tokens override both palettes. */
+@media print {
+  :root,
+  .dark {
+    --color-paper: #fff;
+    --color-sheet: #fff;
+    --color-ink: #000;
+    --color-mute: #444;
+    --color-line: #bbb;
+    --color-rule: #555;
+  }
+  @page {
+    margin: 16mm 14mm;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-paper);
