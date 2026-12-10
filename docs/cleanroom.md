@@ -20,11 +20,16 @@ web for the original app or its code.
 Held and inventoried by the analysis side; the implementation side does not open them, so hashes
 are recorded here only as supplied by the analysis side.
 
-| Artifact                          | Location                       | SHA-256               |
-| --------------------------------- | ------------------------------ | --------------------- |
-| Original APK, XAPK and split APKs | `~/Downloads/fensto/`          | held by analysis side |
-| Reverse-engineering report        | `~/Downloads/fensto/REPORT.md` | held by analysis side |
-| Decompiled source tree            | `/tmp/fensto-jadx/`            | held by analysis side |
+| Artifact                           | Location                       | SHA-256                                                                          |
+| ---------------------------------- | ------------------------------ | -------------------------------------------------------------------------------- |
+| XAPK bundle and split APKs         | `~/Downloads/fensto/`          | `65275a3740c4851ef3a6fde314e2f636654720f5301d0f6e81224107f5540735`               |
+| Original APK (base, from the XAPK) | `~/Downloads/fensto/`          | `19b8cf77ed28df419b83bff015bbe43eccee61b8571cf5aeab775917a81cb311`               |
+| Reverse-engineering report         | `~/Downloads/fensto/REPORT.md` | `96761a1b25a7cecff2720c18c18ed137e17c3f8b81a0e8e67f528f69d0cb10f0`               |
+| Decompiled source tree             | `/tmp/fensto-jadx/`            | tree manifest `0223bfb86558f083fccb2d23821cc5e66114b1528723401684f7157bdb8bc2c4` |
+
+The complete inventory, with byte sizes, per-file hashes, directory manifest hashes and the
+reproduction commands, is `docs/cleanroom-artifacts.md`, prepared by the analysis side and copied
+here verbatim.
 
 ## Automated check
 
@@ -56,22 +61,22 @@ Every behavioural fact in `docs/spec.md`, where it came from and when it was wri
 **public** (citation), **derived** (observed behaviour of the original, received through `PLAN.md`
 section 4), **own** (our design decision).
 
-| Spec section | Fact                                                                          | Source                                                    | Written    |
-| ------------ | ----------------------------------------------------------------------------- | --------------------------------------------------------- | ---------- |
-| 1            | Magnus over water, 6.112 / 17.62 / 243.12                                     | public: Sonntag 1990; WMO CIMO Guide                      | 2026-12-10 |
-| 1            | Magnus over ice, 6.112 / 22.46 / 272.62                                       | public: WMO CIMO Guide annex 4.B                          | 2026-12-10 |
-| 1            | absolute humidity 216.7 · e / (273.15 + T)                                    | public: ideal gas law, R_v = 461.5 J/(kg K)               | 2026-12-10 |
-| 1            | dew point by Magnus inversion                                                 | public: Sonntag 1990                                      | 2026-12-10 |
-| 1            | input clamps T [-30, 50], RH [1, 100]                                         | derived                                                   | 2026-12-10 |
-| 2            | dRho thresholds 0.3 and 1.0 g/m³, RH 45 %, dehumidifier at 65 %, rain at 50 % | derived                                                   | 2026-12-10 |
-| 2            | explanation variants                                                          | derived (meaning only); wording own                       | 2026-12-10 |
-| 3            | minutes table and 0.8 correction at dew point >= 5 °C, floor 3                | derived; banding consistent with UBA / co2online guidance | 2026-12-10 |
-| 4            | water model, 0.8 effectiveness, calibration update and clamp, prorating       | derived                                                   | 2026-12-10 |
-| 5            | temperature factor fRsi, 0.70 minimum, 80 % mould criterion                   | public: DIN 4108-2, DIN EN ISO 13788                      | 2026-12-10 |
-| 5            | wall classes 0.55 / 0.65 / 0.80, measured mode                                | derived                                                   | 2026-12-10 |
-| 6            | plan window, candidate rule, daytime preference, night risk                   | derived                                                   | 2026-12-10 |
-| 6            | best-hour count 3, night-risk hour set                                        | own (pending confirmation)                                | 2026-12-10 |
-| 7-12         | data model, storage, weather client, places, screens, reminders               | own, within `PLAN.md` sections 5-7                        | 2026-12-10 |
+| Spec section | Fact                                                                                                                                                     | Source                                                    | Written    |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------- |
+| 1            | Magnus over water, 6.112 / 17.62 / 243.12                                                                                                                | public: Sonntag 1990; WMO CIMO Guide                      | 2026-12-10 |
+| 1            | Magnus over ice, 6.112 / 22.46 / 272.62                                                                                                                  | public: WMO CIMO Guide annex 4.B                          | 2026-12-10 |
+| 1            | absolute humidity 216.7 · e / (273.15 + T)                                                                                                               | public: ideal gas law, R_v = 461.5 J/(kg K)               | 2026-12-10 |
+| 1            | dew point by Magnus inversion                                                                                                                            | public: Sonntag 1990                                      | 2026-12-10 |
+| 1            | input clamps T [-30, 50], RH [1, 100]                                                                                                                    | derived                                                   | 2026-12-10 |
+| 2            | dRho thresholds 0.3 and 1.0 g/m³, RH 45 %, dehumidifier at 65 %, rain at 50 %                                                                            | derived                                                   | 2026-12-10 |
+| 2            | explanation variants                                                                                                                                     | derived (meaning only); wording own                       | 2026-12-10 |
+| 3            | minutes table and 0.8 correction at dew point >= 5 °C, floor 3                                                                                           | derived; banding consistent with UBA / co2online guidance | 2026-12-10 |
+| 4            | water model, 0.8 effectiveness, calibration update and clamp, prorating                                                                                  | derived                                                   | 2026-12-10 |
+| 5            | temperature factor fRsi, 0.70 minimum, 80 % mould criterion                                                                                              | public: DIN 4108-2, DIN EN ISO 13788                      | 2026-12-10 |
+| 5            | wall classes 0.55 / 0.65 / 0.80, measured mode                                                                                                           | derived                                                   | 2026-12-10 |
+| 6            | plan window, candidate rule, daytime preference, night risk                                                                                              | derived                                                   | 2026-12-10 |
+| 6            | best = driest daytime candidate (any hour only as fallback); also-good = up to 2 further daytime candidates; night risk = every night hour of the window | derived (answered by the analysis side)                   | 2026-12-10 |
+| 7-12         | data model, storage, weather client, places, screens, reminders                                                                                          | own, within `PLAN.md` sections 5-7                        | 2026-12-10 |
 
 ## Log
 
@@ -85,3 +90,7 @@ section 4), **own** (our design decision).
   (`scripts/fetch-towns.mjs`, `public/places.json`, `src/data/towns.ts`). Place data is downloaded
   from GeoNames by our script; no place data from the original. Fixtures were captured from the
   public Open-Meteo and Bright Sky APIs and trimmed.
+- 2026-12-10: plan parity fix applied by the analysis side while the implementation thread was
+  stopped, because two earlier instructions had not been applied: `best`/`alsoGood` split with the
+  daytime rule, night hours counted without the boundary filter, spec sections 6 and 13 settled, and
+  the artefact inventory copied in as `docs/cleanroom-artifacts.md`.

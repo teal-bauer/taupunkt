@@ -39,7 +39,7 @@ describe('buildPlan', () => {
     expect(plan.hours[0]?.result.rain).toBe(true)
   })
 
-  it('prefers daytime, then the largest dRho, then the earlier hour, up to 3', () => {
+  it('picks the driest daytime hour and up to two further daytime hours, never the night one', () => {
     const forecast = [
       hour(0, 10, 70), // 12:00 day
       hour(1, 5, 70), // 13:00 day, drier
@@ -48,16 +48,18 @@ describe('buildPlan', () => {
       hour(3, 15, 60), // 15:00 day, least dry
     ]
     const plan = buildPlan({ now: NOW, indoor, wall, forecast })
-    expect(plan.best.map((h) => h.localHour)).toEqual([13, 14, 12])
+    expect(plan.best?.localHour).toBe(13) // tie with 14:00, earlier hour wins
+    expect(plan.alsoGood.map((h) => h.localHour)).toEqual([14, 12]) // driest first, capped at 2
   })
 
-  it('falls back to night hours when no daytime hour qualifies', () => {
-    const forecast = [hour(0, 25, 90), hour(11, 0, 80)]
+  it('falls back to a single night hour when no daytime hour qualifies, with no also-good hours', () => {
+    const forecast = [hour(0, 25, 90), hour(11, 0, 80), hour(13, 2, 80)]
     const plan = buildPlan({ now: NOW, indoor, wall, forecast })
-    expect(plan.best.map((h) => h.localHour)).toEqual([23])
+    expect(plan.best?.localHour).toBe(23) // driest candidate, a night hour
+    expect(plan.alsoGood).toEqual([])
   })
 
-  it('reports night risk at the coldest night hour from the current hour on', () => {
+  it('reports night risk at the coldest night hour of the window', () => {
     const forecast = [
       hour(-1, -20, 80), // 11:00, past
       hour(11, -2, 80), // 23:00
@@ -75,10 +77,28 @@ describe('buildPlan', () => {
     expect(plan.nightRisk?.hour.localHour).toBe(22)
   })
 
+  it('keeps the night hour that ended exactly at now', () => {
+    const now = Date.UTC(2026, 0, 15, 23) // 23:00 sharp, so the 22:00 hour is one hour back
+    const at = (localHour: number, dayOffset: number, t: number): ForecastHour => ({
+      time: Date.UTC(2026, 0, 15 + dayOffset, localHour),
+      localHour,
+      outdoor: { t, rh: 80 },
+    })
+    const plan = buildPlan({
+      now,
+      indoor,
+      wall,
+      forecast: [at(22, 0, -14), at(23, 0, -3), at(1, 1, -5)],
+    })
+    expect(plan.hours.map((h) => h.localHour)).toEqual([22, 23, 1])
+    expect(plan.nightRisk?.hour.localHour).toBe(22)
+  })
+
   it('returns an empty plan for an empty forecast', () => {
     expect(buildPlan({ now: NOW, indoor, wall, forecast: [] })).toEqual({
       hours: [],
-      best: [],
+      best: null,
+      alsoGood: [],
       nightRisk: null,
     })
   })

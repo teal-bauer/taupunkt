@@ -130,12 +130,16 @@ the hourly outdoor forecast, and `now`.
 - For each hour compute dRho, the verdict and the minutes as in sections 2 and 3.
 - Candidate: precipitation probability < 50 % (missing probability counts as dry) and dRho >= 0.3.
 - Daytime: place-local hour 07:00-21:59; night is 22:00-06:59.
-- Best hours: up to 3 candidates, daytime before night, then by dRho descending; ties keep the
-  earlier hour. _(Count of 3 is our choice pending confirmation, see section 13.)_
-- Night risk: the lowest outdoor temperature among the night hours from the current hour (the one
-  containing `now`) to the end of the window; ties keep the earlier hour. That hour is run through
-  the wall check of section 5 with the current indoor values. No night hours means no night risk
-  card. _(Hour set is our choice pending confirmation, see section 13.)_
+- Best hour: the candidate with the highest dRho among the **daytime** candidates; ties keep the
+  earlier hour. Only when no daytime hour qualifies does the best hour fall back to the driest
+  candidate of any hour, night included. It is `null` when the window has no candidate at all.
+- Also good: up to two further **daytime** candidates, dRho descending, excluding the best hour;
+  ties keep the earlier hour. Derived from the daytime candidates alone, so the list is empty in the
+  night-fallback case.
+- Night risk: the lowest outdoor temperature among **every** night hour in the window, including the
+  hour that ended exactly at `now` when `now` falls on the hour; ties keep the earlier hour. That
+  hour is run through the wall check of section 5 with the current indoor values. No night hours
+  means no night risk card.
 - An empty forecast gives an empty plan with no best hours and no night risk.
 
 ## 7. Data model (M2, `src/data/model.ts`)
@@ -222,5 +226,6 @@ The UI states that closed-app reminders are not possible on the web.
 
 ## 13. Open questions
 
-- Plan best-hour count (section 6): asked; implementing up to 3 meanwhile.
-- Night-risk hour set (section 6): asked; implementing all night hours from now meanwhile.
+None. The two plan questions raised during M1 (best-hour shape, night-risk hour set) were answered
+by the analysis side and are settled in section 6; the answers are recorded as **derived** in the
+provenance log of `docs/cleanroom.md`.
