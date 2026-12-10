@@ -4,6 +4,8 @@ Ventilation advisor for the browser. It compares indoor air with the outdoor for
 whether airing now dries the room, for how long, and when the coming 24 hours offer better
 chances. It also checks the coldest wall for condensation and mould risk.
 
+Live at <https://teal-bauer.github.io/taupunkt/> (installable; works offline from the last forecast).
+
 Static single-page app: no account, no backend, no tracking. State stays in the browser's
 `localStorage`; the only network requests are the weather forecast and the place list. German and
 English, light and dark, installable and usable offline.
@@ -72,6 +74,10 @@ need a real device are listed in [docs/manual-matrix.md](docs/manual-matrix.md).
 - `docs/cleanroom.md`: clean-room process and provenance log
 - `PLAN.md`: project plan and milestones
 
-## Licences
+## Licence
+
+Copyright © 2026 Teal Bauer. Licensed under the **GNU Affero General Public License, version 3 or
+later** (`AGPL-3.0-or-later`, see [LICENSE](LICENSE)). If you run a modified version as a network
+service, you have to offer its source to your users.
 
 See [CREDITS.md](CREDITS.md) for data, formula and software attribution.

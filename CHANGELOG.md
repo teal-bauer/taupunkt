@@ -2,7 +2,7 @@
 
 ## 0.1.0 (2026-12-10)
 
-First complete version. Not yet published.
+First complete version. Published at <https://teal-bauer.github.io/taupunkt/>.
 
 - Airing verdict, recommended minutes and water estimate from indoor readings and the outdoor
   forecast (Open-Meteo by default, Deutscher Wetterdienst via Bright Sky as an option).
