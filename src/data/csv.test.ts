@@ -48,7 +48,7 @@ describe('logToCsv', () => {
       },
     ]
     expect(logToCsv(entries, [room]).split('\r\n')).toEqual([
-      'time,room,type,indoor_t_c,indoor_rh,outdoor_t_c,outdoor_rh,verdict,planned_min,actual_min,litres',
+      'time,room,type,indoor_t_c,indoor_rh,outdoor_t_c,outdoor_rh,verdict,planned_min,actual_min,liters',
       '2026-12-10T11:00:00.000Z,gone,measurement,20.5,70,,,,,,',
       '2026-12-10T12:00:00.000Z,"Bad, oben",airing,21,65,3,80,open,5,4,0.123',
       '',

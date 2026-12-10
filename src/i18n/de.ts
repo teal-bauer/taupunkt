@@ -8,7 +8,7 @@ export const de = {
 
   'log.title': 'Einträge',
   'log.summaryTitle': 'Letzte 7 Tage',
-  'log.litres': 'Liter hinausgelüftet',
+  'log.liters': 'Liter hinausgelüftet',
   'log.airings': 'Mal gelüftet',
   'log.humidHours': 'Stunden über {threshold}\u00a0%',
   'log.share': 'Teilen',
@@ -68,7 +68,7 @@ export const de = {
   'calc.moldLimit': 'Schimmelgrenze',
   'calc.moldLimitNote':
     'Unter dieser Oberflächentemperatur liegt die Feuchte an der Fläche bei 80 % oder mehr.',
-  'calc.vapourPressure': 'Dampfdruck',
+  'calc.vaporPressure': 'Dampfdruck',
   'calc.saturationPressure': 'Sättigungsdampfdruck',
   'calc.surfaceTitle': 'Oberfläche prüfen',
   'calc.surfaceTemperature': 'Oberflächentemperatur ({unit})',

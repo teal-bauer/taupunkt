@@ -1,27 +1,27 @@
-# Taupunkt behaviour specification
+# Taupunkt behavior specification
 
-This is the implementation's only behavioural input. It is written in our own words. Formulas cite
-public sources; numeric heuristics that reproduce observed behaviour of an existing app are marked
+This is the implementation's only behavioral input. It is written in our own words. Formulas cite
+public sources; numeric heuristics that reproduce observed behavior of an existing app are marked
 **(derived)** and logged in `docs/cleanroom.md`. Sections are written before the code for that
 area; each section notes the milestone that implements it.
 
-Conventions: temperatures in °C, relative humidity (RH) in %, vapour pressure in hPa, absolute
-humidity in g/m³, volume in m³, water in litres. All domain functions are pure; the current time is
+Conventions: temperatures in °C, relative humidity (RH) in %, vapor pressure in hPa, absolute
+humidity in g/m³, volume in m³, water in liters. All domain functions are pure; the current time is
 always passed in.
 
 ## 1. Psychrometrics (M1, `src/domain/psychro.ts`)
 
 Inputs are clamped before use: T to [-30, 50] °C, RH to [1, 100] %.
 
-Saturation vapour pressure, Magnus form with the Sonntag (1990) coefficients over water and the WMO
+Saturation vapor pressure, Magnus form with the Sonntag (1990) coefficients over water and the WMO
 (2008, CIMO Guide annex 4.B) coefficients over ice:
 
 - over water: `es(T) = 6.112 * exp(17.62 * T / (243.12 + T))`
 - over ice, used for T < 0: `es(T) = 6.112 * exp(22.46 * T / (272.62 + T))`
 
-Actual vapour pressure: `e(T, RH) = es(T) * RH / 100`.
+Actual vapor pressure: `e(T, RH) = es(T) * RH / 100`.
 
-Absolute humidity from the ideal gas law for water vapour (R_v = 461.5 J/(kg K)):
+Absolute humidity from the ideal gas law for water vapor (R_v = 461.5 J/(kg K)):
 `rho(T, RH) = 216.7 * e / (273.15 + T)` g/m³.
 
 Dew point, inverse of the over-water Magnus form (used for all temperatures, matching the WMO
@@ -36,7 +36,7 @@ gives Td ≈ 16.7 °C; es(0) = 6.112 hPa, es(10) ≈ 12.28 hPa, es(20) ≈ 23.33
 
 Inputs: indoor T and RH, outdoor T and RH, outdoor precipitation probability (%, optional).
 
-`dRho = rho_in - rho_out`; positive means the outdoor air carries less water per cubic metre, so
+`dRho = rho_in - rho_out`; positive means the outdoor air carries less water per cubic meter, so
 exchanging air dries the room.
 
 | Condition (evaluated top to bottom) | Verdict    |
@@ -82,7 +82,7 @@ winter, longer in summer; Umweltbundesamt, co2online); the exact table and the 0
 
 Estimate of the water carried out by one complete exchange of the room air:
 
-`litres = max(dRho, 0) * volume * 0.8 * f / 1000`
+`liters = max(dRho, 0) * volume * 0.8 * f / 1000`
 
 with `volume` in m³ and `f` the room's calibration factor. The 0.8 effectiveness and the single
 exchange model are **(derived)**; the UI always presents the result as an approximation.
@@ -93,7 +93,7 @@ the uncalibrated estimate for that airing (`f = 1`) and `observed` is the drop i
 humidity between the measurements before and after airing, times the volume. If `expected` is 0
 the factor is unchanged.
 
-Timer completion: when an airing ends early or late, the logged litres are the full estimate times
+Timer completion: when an airing ends early or late, the logged liters are the full estimate times
 `clamp(elapsed / planned, 0, 1)` (the full estimate when nothing was planned).
 
 ## 5. Wall surface check (M1, `src/domain/wall.ts`)
@@ -154,7 +154,7 @@ Our own design. Every stored value is validated with a zod schema on read.
 - First-run room **(derived)**: 40 m³ (16 m² × 2.5 m), standard wall, calibration factor 1.0, name
   from the locale.
 - `LogEntry`: id, time, room id, kind (`airing` | `measurement`), indoor and outdoor T/RH, verdict,
-  planned and actual minutes, estimated litres.
+  planned and actual minutes, estimated liters.
 - `ForecastSnapshot`: place key, fetchedAt, expiresAt, provider id, normalised hourly series.
 
 ## 8. Storage (M2, `src/data/storage.ts`, `src/data/backup.ts`)
@@ -232,7 +232,7 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
   - Summary: the best hour (time, verdict, minutes, how much drier outdoors) and the also-good
     hours (section 6), or a note that no hour in the window dries the room.
   - Chart: one bar per hour, height dRho; drier outdoors goes up in blue, more humid goes down in
-    orange (direction carries the sign as well as colour). A dashed line marks 0.3 g/m³, night
+    orange (direction carries the sign as well as color). A dashed line marks 0.3 g/m³, night
     hours are shaded, rain hours (>= 50 %) get a drop below the axis, the best hour a filled and
     also-good hours an outlined triangle above the bar. Hour labels every 3 hours. Hovering or
     tapping an hour shows its values in a line below the chart. A legend explains all marks.
@@ -241,35 +241,35 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
   - Night risk card as on the Now screen.
   - The table marks the best and also-good rows with the same triangles as the chart (with a text
     alternative), the chart labels its axis unit (g/m³) and outlines the selected hour.
-- **Log**: entries with 24 h / all filter, weekly summary (litres, airings, hours above a humidity
+- **Log**: entries with 24 h / all filter, weekly summary (liters, airings, hours above a humidity
   threshold), JSON/CSV export, print stylesheet.
   - Entries newest first. Measurement: time, room, indoor T and RH. Airing: time, room, actual and
-    planned minutes, estimated litres, indoor and outdoor T and RH. Filter "last 24 h" (default) or
+    planned minutes, estimated liters, indoor and outdoor T and RH. Filter "last 24 h" (default) or
     "all". Without entries in the filter, an empty state links to the Now screen.
   - Weekly summary over the window `now - 7 d <= time <= now` (an entry exactly 7 days old is
-    included), computed from stored entries only (`src/domain/summary.ts`): litres aired out (sum of
-    airing litres), number of airings, and hours above the humidity threshold
+    included), computed from stored entries only (`src/domain/summary.ts`): liters aired out (sum of
+    airing liters), number of airings, and hours above the humidity threshold
     (`settings.humidThreshold`, default 60 %). Hours are time-weighted **(derived)**: entries of
     both kinds are grouped by room and sorted by time; each entry with indoor RH strictly above the
     threshold accrues the time until the next entry of the same room (or `now` for the room's last
     entry), at most 12 h; the total is floored to whole hours. The card is labelled "last 7 days".
-  - Share line: "about N litres aired out in the last 7 days", via the Web Share API where
+  - Share line: "about N liters aired out in the last 7 days", via the Web Share API where
     available, otherwise copied to the clipboard.
   - Export: JSON backup (section 8) and CSV of the log (RFC 4180, comma separated, dot decimals,
     ISO 8601 times; columns time, room, type, indoor T, indoor RH, outdoor T, outdoor RH, verdict,
-    planned minutes, actual minutes, litres). Files are named `taupunkt-YYYY-MM-DD.json|csv`.
+    planned minutes, actual minutes, liters). Files are named `taupunkt-YYYY-MM-DD.json|csv`.
   - Print / PDF: the browser's print dialog with a print stylesheet that hides the app chrome and
     shows a title, creation date and place, a table of the filtered entries (date, room, type,
-    indoor and outdoor T/RH, airing minutes and litres) and a footer saying that quantities are
+    indoor and outdoor T/RH, airing minutes and liters) and a footer saying that quantities are
     estimates and naming the weather source.
-- **Calculator**: T + RH to dew point, absolute humidity, vapour pressure, plus the surface
+- **Calculator**: T + RH to dew point, absolute humidity, vapor pressure, plus the surface
   condensation and 80 % mold lines for a given surface temperature.
   - Inputs: air temperature and RH (prefilled from the active room's last reading, else 20 °C and
     50 %), optional surface temperature. Results update while typing; invalid input shows a hint.
   - Results: dew point ("surfaces colder than this get wet"), mold limit temperature (the surface
     temperature at which the air at the surface reaches 80 % RH: es(θ80) = e / 0.8, inverted over
-    water at or above 0 °C and over ice below, matching section 5), absolute humidity, vapour
-    pressure and saturation vapour pressure.
+    water at or above 0 °C and over ice below, matching section 5), absolute humidity, vapor
+    pressure and saturation vapor pressure.
   - With a surface temperature: RH at that surface (section 5, capped at 100 %) and the mold or
     condensation warning.
 - Navigation: a bottom bar with the screens built so far; the screen is kept in the URL hash
@@ -282,7 +282,7 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
     than one room, the Now screen shows a room picker; the choice is `settings.activeRoomId`.
   - Also: place (opens the place search), weather source, theme, language, temperature unit,
     notifications and reminders, humidity threshold for the log summary, JSON import (validated,
-    replaces data after confirmation), credits and licences.
+    replaces data after confirmation), credits and licenses.
 
 ## 12. Timer, calibration and reminders (M8)
 
@@ -294,12 +294,12 @@ calibration and the reminder counter.
   air at the start, so it survives a reload. The panel shows a countdown. At the planned time it
   notifies once (system notification when enabled and permitted, otherwise an in-app message) and
   asks to close the window. "Fenster geschlossen" ends it at any time and logs an `airing` entry:
-  actual minutes = elapsed time rounded to whole minutes; litres = estimate (section 4, room volume
+  actual minutes = elapsed time rounded to whole minutes; liters = estimate (section 4, room volume
   and calibration factor, dRho from the stored start air) prorated by elapsed / planned; verdict
   and both airs from the start. "Abbrechen" discards it without a log entry.
 - Calibration: ending an airing stores a pending calibration with the room, end time, indoor air at
-  the start and the uncalibrated expected litres (same proration). The next indoor reading of that
-  room within 2 hours of the end is the post-airing measurement: observed litres = drop in absolute
+  the start and the uncalibrated expected liters (same proration). The next indoor reading of that
+  room within 2 hours of the end is the post-airing measurement: observed liters = drop in absolute
   humidity from the start reading to this reading times the volume, and the room's factor is
   updated by section 4. The pending calibration is then cleared; later readings do not count.
   _(Improvement over the original, which kept the calibration pending until the next saved reading
@@ -338,7 +338,7 @@ calibration and the reminder counter.
   plan chart is focusable; arrow keys, Home and End select hours, and the selected hour is read from
   a polite live region. Timer completion and reminders appear in an always-present `role="alert"`
   region. The only transition (timer bar) is off with reduced motion. Automated axe checks run on
-  every screen in light and dark (`e2e/a11y.spec.ts`), which covers colour contrast.
+  every screen in light and dark (`e2e/a11y.spec.ts`), which covers color contrast.
 
 ## 14. Open questions
 

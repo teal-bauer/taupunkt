@@ -70,7 +70,7 @@ On any device:
 1. Enter an indoor reading that yields "Jetzt lüften" or "Kurz lüften".
 2. Start the timer, actually open the window, and close it when the time is up; tap "Fenster
    geschlossen". Expected: the Log shows an airing entry with the planned and actual minutes and
-   the litres estimate, indoor and outdoor air at the start.
+   the liters estimate, indoor and outdoor air at the start.
 3. Within two hours, measure again and enter the reading. Expected: Settings > Räume shows the
    room's factor changed from 1,00 (unless the measured drop matched the estimate exactly).
 4. Export JSON and CSV from the Log. Expected: both files download; the CSV opens in a

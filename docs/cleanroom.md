@@ -1,7 +1,7 @@
 # Clean-room record
 
-Taupunkt reimplements the behaviour of the Android app Fensto (`de.infinityakhi.fensto` 1.1.0), a
-ventilation advisor. No code, strings, identifiers, assets, data files or colour scheme from it are
+Taupunkt reimplements the behavior of the Android app Fensto (`de.infinityakhi.fensto` 1.1.0), a
+ventilation advisor. No code, strings, identifiers, assets, data files or color scheme from it are
 in this repository. This file is out of scope for the clean-room check because it has to name the
 original.
 
@@ -57,8 +57,8 @@ even as a blocklist pattern.
 
 ## Provenance log
 
-Every behavioural fact in `docs/spec.md`, where it came from and when it was written. Sources:
-**public** (citation), **derived** (observed behaviour of the original, received through `PLAN.md`
+Every behavioral fact in `docs/spec.md`, where it came from and when it was written. Sources:
+**public** (citation), **derived** (observed behavior of the original, received through `PLAN.md`
 section 4), **own** (our design decision).
 
 | Spec section | Fact                                                                                                                                                     | Source                                                    | Written    |
@@ -97,11 +97,11 @@ section 4), **own** (our design decision).
   daytime rule, night hours counted without the boundary filter, spec sections 6 and 13 settled, and
   the artefact inventory copied in as `docs/cleanroom-artifacts.md`.
 - 2026-12-10: M4 Now screen, i18n (de/en, newly written), app state and E2E tests. UI design and
-  colour scheme are our own (cool mineral palette, window-sash verdict icon).
+  color scheme are our own (cool mineral palette, window-sash verdict icon).
 - 2026-12-10: M5 calculator and navigation. Mold-limit temperature is the inversion of the public
   Magnus formulas (section 5 criterion); no input from the original.
 - 2026-12-10: M6 plan screen (summary, 24 h chart, hour table, night risk) on the plan API of
-  `docs/spec.md` section 6. Chart design and colours are our own.
+  `docs/spec.md` section 6. Chart design and colors are our own.
 - 2026-12-10: M7 log screen, weekly summary (`src/domain/summary.ts`), CSV export, print view and
   share line, following the parity list from the analysis side; wording and layout are our own.
 - 2026-12-10: weekly humid-hours rule corrected to the derived time-weighted per-room rule (12 h

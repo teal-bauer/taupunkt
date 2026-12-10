@@ -31,7 +31,7 @@ English, light and dark, installable and usable offline.
 - **Timer:** airing countdown with a notification when time is up; the airing is logged and the
   next reading calibrates the room's water estimate.
 - **Log:** readings and airings, a 7-day summary, JSON and CSV export, print view, JSON import.
-- **Calculator:** dew point, mold limit, absolute humidity and vapour pressures for any air.
+- **Calculator:** dew point, mold limit, absolute humidity and vapor pressures for any air.
 - **Rooms:** several rooms with their own volume, wall class and calibration.
 - **Reminders:** at most three a day, during good daytime hours, while the app is open.
 
@@ -75,12 +75,12 @@ need a real device are listed in [docs/manual-matrix.md](docs/manual-matrix.md).
 - `src/ui/`: Preact screens
 - `src/i18n/`: German and English strings
 - `src/sw.ts`: service worker (app shell only)
-- `docs/spec.md`: behaviour specification
+- `docs/spec.md`: behavior specification
 - `docs/cleanroom.md`: clean-room process and provenance log
 - `docs/design.md`: visual design, tokens and alternative palettes
 - `PLAN.md`: project plan and milestones
 
-## Licence
+## License
 
 Copyright © 2026 Teal Bauer. Licensed under the **GNU Affero General Public License, version 3 or
 later** (`AGPL-3.0-or-later`, see [LICENSE](LICENSE)). If you run a modified version as a network

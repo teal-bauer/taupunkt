@@ -2,11 +2,11 @@ import { useState } from 'preact/hooks'
 import {
   absoluteHumidity,
   dewPoint,
-  saturationVapourPressure,
+  saturationVaporPressure,
   surfaceLimitTemperature,
   T_MAX,
   T_MIN,
-  vapourPressure,
+  vaporPressure,
 } from '../domain/psychro'
 import { checkWall } from '../domain/wall'
 import { fromUnit, number, temperature, toUnit } from './format'
@@ -70,10 +70,10 @@ export function Calculator() {
             note={t('calc.moldLimitNote')}
           />
           <Row label={t('air.absolute')} value={`${number(loc, absoluteHumidity(air))} g/m³`} />
-          <Row label={t('calc.vapourPressure')} value={`${number(loc, vapourPressure(air))} hPa`} />
+          <Row label={t('calc.vaporPressure')} value={`${number(loc, vaporPressure(air))} hPa`} />
           <Row
             label={t('calc.saturationPressure')}
-            value={`${number(loc, saturationVapourPressure(air.t))} hPa`}
+            value={`${number(loc, saturationVaporPressure(air.t))} hPa`}
           />
         </dl>
       )}

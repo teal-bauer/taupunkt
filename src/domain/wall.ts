@@ -1,4 +1,4 @@
-import { saturationVapourPressure, vapourPressure, type Air } from './psychro'
+import { saturationVaporPressure, vaporPressure, type Air } from './psychro'
 
 export type WallClass = 'uninsulatedCorner' | 'oldBuilding' | 'standard' | 'insulated' | 'measured'
 
@@ -35,7 +35,7 @@ export function surfaceTemperature({ indoor, outdoorT, wallClass, measuredSurfac
 
 export function checkWall(input: WallInput): WallResult {
   const surfaceT = surfaceTemperature(input)
-  const rawRh = (100 * vapourPressure(input.indoor)) / saturationVapourPressure(surfaceT)
+  const rawRh = (100 * vaporPressure(input.indoor)) / saturationVaporPressure(surfaceT)
   return {
     surfaceT,
     surfaceRh: Math.min(100, rawRh),

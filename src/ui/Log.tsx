@@ -47,7 +47,7 @@ export function Log() {
     <>
       <Section title={t('log.summaryTitle')} class="print:hidden">
         <dl class="divide-line border-line grid grid-cols-3 divide-x border-y print:hidden">
-          <Stat value={`≈ ${litres} l`} label={t('log.litres')} />
+          <Stat value={`≈ ${litres} l`} label={t('log.liters')} />
           <Stat value={String(summary.airings)} label={t('log.airings')} />
           <Stat
             value={String(summary.humidHours)}

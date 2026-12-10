@@ -11,7 +11,7 @@ const HEADER = [
   'verdict',
   'planned_min',
   'actual_min',
-  'litres',
+  'liters',
 ]
 
 /** RFC 4180 field: quoted when it contains a comma, quote or line break. */

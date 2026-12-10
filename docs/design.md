@@ -7,21 +7,21 @@ of component classes and Tailwind utilities for layout.
 
 ## Direction
 
-Paper and ink. The background is the grey of recycled office paper, the text a warm near-black
+Paper and ink. The background is the gray of recycled office paper, the text a warm near-black
 like iron-gall ink, and the dark theme is the same pair inverted into warm charcoal. There are no
 cards with shadows. Sections are separated by a single hairline rule, and the only raised surface
 is the readout: a lighter sheet with a 3 px rule along its top edge, used for the verdict, the
 running timer and the best hour of the plan. The rule and the headline take the verdict's tone
-(green for air now, ochre for air briefly, slate for keep closed), so the colour that carries the
-meaning is also the only strong colour on the screen.
+(green for air now, ochre for air briefly, slate for keep closed), so the color that carries the
+meaning is also the only strong color on the screen.
 
 There is one accent, a blue-black writing ink. It marks keyboard focus, links, the current screen
-in the navigation and the hour selected in the chart. Everything else that is coloured carries a
+in the navigation and the hour selected in the chart. Everything else that is colored carries a
 meaning: verdict tones, the warning red, and the chart's blue (outside air drier) and orange
 (outside air wetter).
 
 Readings are set in tabular lining figures so columns line up, with the unit a step smaller and in
-the secondary ink colour, so the number reads first. Field labels, column heads and the labels of
+the secondary ink color, so the number reads first. Field labels, column heads and the labels of
 the weekly figures are real small capitals from the font, with units and abbreviations kept in
 their own case (`g/m³` stays lowercase, `°C` stays a capital C).
 
@@ -58,9 +58,9 @@ Segoe on Windows and San Francisco on Apple devices. System fonts remain the fal
 The wordmark is the app name in small caps with 0.08em tracking, like the name plate on an
 instrument.
 
-### Colour tokens
+### Color tokens
 
-Text contrast is at least 4.5:1 for every text colour on paper, on the sheet and on each tone's
+Text contrast is at least 4.5:1 for every text color on paper, on the sheet and on each tone's
 tint; field borders (`rule`) reach 3:1 against both surfaces. The a11y E2E test checks the
 rendered screens with axe in both themes.
 
@@ -99,7 +99,7 @@ Print overrides the palette with white paper and black ink whatever the screen t
 | Class                                                                   | What it is                                                                        |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `.section`, `.section-title`, `.screen-title`                           | hairline-separated section and its headings                                       |
-| `.readout` with `.tone-open`, `.tone-short`, `.tone-shut`, `.tone-warn` | the one strong surface per screen; `.text-tone` colours text in the current tone  |
+| `.readout` with `.tone-open`, `.tone-short`, `.tone-shut`, `.tone-warn` | the one strong surface per screen; `.text-tone` colors text in the current tone   |
 | `.note` with a tone                                                     | tinted notice strip: rain, stale weather, mold, import result                     |
 | `.empty`                                                                | dashed outline for a state that has no content yet, with the action that fills it |
 | `.label`, `caps()`                                                      | small-cap label; `caps()` keeps units in their case                               |
@@ -114,15 +114,15 @@ Print overrides the palette with white paper and black ink whatever the screen t
 ## Alternative palettes
 
 Both keep the semantic tones and their meaning; only the neutrals and the accent change. Swapping
-means replacing the values in `@theme` and `.dark` in `src/index.css`, the two chevron colours in
+means replacing the values in `@theme` and `.dark` in `src/index.css`, the two chevron colors in
 the `select.field` data URIs, `theme-color` in `index.html` and `vite.config.ts`, and the icon
-colours in `assets/` (then `scripts/render-icons.sh`). All text colours below were checked at 4.5:1
+colors in `assets/` (then `scripts/render-icons.sh`). All text colors below were checked at 4.5:1
 or more against paper, sheet and their tints.
 
 ### Graphite (monochrome)
 
-Neutral grey paper without warmth, and no separate accent: focus, links and the current screen use
-the ink. The verdict tones become the only colour in the interface. Stricter and more technical.
+Neutral gray paper without warmth, and no separate accent: focus, links and the current screen use
+the ink. The verdict tones become the only color in the interface. Stricter and more technical.
 
 | Token                    | Light                  | Dark                   |
 | ------------------------ | ---------------------- | ---------------------- |
@@ -172,7 +172,7 @@ subject:
 - glass effects, backdrop blur, blur blobs, noise, waves, dot grids and blob shapes;
 - emoji or ornament as icons or bullets, and text glyphs (such as triangles) standing in for
   drawn marks;
-- a centred hero with marketing copy, testimonials, social proof;
+- a centerd hero with marketing copy, testimonials, social proof;
 - rounded pills, large radii on every surface, a drop shadow under every card;
 - the stock Tailwind look (slate background, indigo button, `shadow-sm` cards);
 - the icon, bold heading and one-line blurb repeated as a page pattern;
@@ -187,7 +187,7 @@ Slop caught in the first pass and undone before review:
 - Small capitals applied to whole labels turned `g/m³` into "G/M³" and `°C` into a small "c":
   wrong units on a measurement display. Units and abbreviations now keep their own case.
 - A small blue square in front of "outside 5.7 g/m³ drier" was meant to echo the chart bars and
-  read as a coloured bullet. Removed.
+  read as a colored bullet. Removed.
 - Mold and condensation warnings set as bold red paragraphs shouted on every screen. They are now
   tinted warning strips in ink, with the scale above them showing how far over the limit the wall
   is.
@@ -196,6 +196,6 @@ Slop caught in the first pass and undone before review:
   another typeface. They are drawn SVG marks matching the chart now.
 - Screen headings that receive focus after navigation showed a focus box around the title. The
   ring stays on every control; headings are not controls.
-- Considered and dropped: a coloured left border on notices (a generic callout), icons in the
+- Considered and dropped: a colored left border on notices (a generic callout), icons in the
   bottom navigation (four text labels are clearer), a tinted background on the whole verdict
   readout (the tone in the top rule and headline is enough).

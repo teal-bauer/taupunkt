@@ -1,7 +1,7 @@
 # Taupunkt — clean-room web reimplementation of Fensto
 
 Static, single-page web app (no backend required, `localStorage` for state) that reimplements the
-*behaviour* of the Android app **Fensto** (`de.infinityakhi.fensto` 1.1.0): a ventilation advisor
+*behavior* of the Android app **Fensto** (`de.infinityakhi.fensto` 1.1.0): a ventilation advisor
 that compares indoor air with the outdoor forecast and answers "should I air now, and for how long".
 Working directory: `~/projects/dewpoint/`.
 
@@ -23,14 +23,14 @@ Status: plan only. No code written yet.
 
 We have a reverse-engineering analysis of the original APK (`~/Downloads/fensto/REPORT.md` plus the
 APK, its extracted split set and the jadx output in `/tmp/fensto-jadx/`). Those are **dirty
-artifacts**: they may inform our *understanding of behaviour*, but no byte, string, identifier,
+artifacts**: they may inform our *understanding of behavior*, but no byte, string, identifier,
 asset or file from them may enter this repository or be copied into its code.
 
 Two-role process, kept in one person's hands by discipline rather than by team separation:
 
 | Role | Input allowed | Output |
 |---|---|---|
-| Analysis | the original app (behaviour, APK, report), public literature | `docs/spec.md` — behaviour, formulas, thresholds, flows, data model, all re-expressed in our own words with public citations |
+| Analysis | the original app (behavior, APK, report), public literature | `docs/spec.md` — behavior, formulas, thresholds, flows, data model, all re-expressed in our own words with public citations |
 | Implementation | `docs/spec.md` only | the app |
 
 Rules that make this auditable:
@@ -40,13 +40,13 @@ Rules that make this auditable:
    1990, DIN 4108-2, UBA/co2online guidance, psychrometric tables).
 2. Numeric heuristics that we only learned from the original (decision thresholds, the minutes
    table, the 0.8 correction, the water model, the wall classes) go into the spec as *derived
-   behaviour* and are attributed as such in `CREDITS.md` — they are functional facts, not
-   expression, and we reproduce them deliberately for behavioural parity.
+   behavior* and are attributed as such in `CREDITS.md` — they are functional facts, not
+   expression, and we reproduce them deliberately for behavioral parity.
 3. No code is written while the jadx tree is open. If the spec has a gap, it is filled from
-   observed behaviour or public sources, never from decompiled code.
+   observed behavior or public sources, never from decompiled code.
 4. No original UI text: all German and English strings are newly written. `scripts/banned-phrases.txt`
    holds a short list of distinctive original phrases and a CI check fails if any appears in the repo.
-5. No original assets: icon, screenshots, fonts, the town list and the colour scheme are obtained
+5. No original assets: icon, screenshots, fonts, the town list and the color scheme are obtained
    or designed independently.
 6. No brand reuse: not "Fensto", not the developer's name, no package-id-like identifiers, no
    hardcoded unlock codes, no exported broadcast names from the original. Product name: *Taupunkt*
@@ -57,8 +57,8 @@ Rules that make this auditable:
 9. The dirty artifacts stay outside the repo (`~/Downloads/fensto/`, `/tmp/fensto-jadx/`) and are
    listed in `docs/cleanroom.md` under "not in repository", with their hashes, so provenance is
    reconstructable.
-10. `docs/cleanroom.md` records a provenance log: every behavioural fact in the spec, where it came
-    from (public citation / observed behaviour / derived), and when it was written.
+10. `docs/cleanroom.md` records a provenance log: every behavioral fact in the spec, where it came
+    from (public citation / observed behavior / derived), and when it was written.
 
 ---
 
@@ -70,11 +70,11 @@ In scope (parity with the original's free + previously-Pro features):
 
 - **Now** — comfort verdict ("open / short airing / keep shut"), one-sentence explanation, indoor
   and outdoor dew point and absolute humidity, rain note, wall-condensation card, night-risk card.
-- **Calculator** — temperature + relative humidity → dew point, absolute humidity, vapour pressure,
+- **Calculator** — temperature + relative humidity → dew point, absolute humidity, vapor pressure,
   plus the "surfaces colder than the dew point get wet" and "mold limit at 80 % surface RH" lines.
 - **Plan** — 24-hour view: when airing actually dries, how much drier outside air is per hour, rain
   markers, best hours, night risk.
-- **Log** — airing and measurement entries, 24 h / all filters, weekly summary (litres aired out,
+- **Log** — airing and measurement entries, 24 h / all filters, weekly summary (liters aired out,
   number of airings, hours above a humidity threshold), JSON/CSV export and print-to-PDF via the
   browser's own print stylesheet.
 - **Rooms** — name, floor area, ceiling height (volume), coldest-wall class, optional measured
@@ -83,7 +83,7 @@ In scope (parity with the original's free + previously-Pro features):
 - **Reminders** — "good time to air" reminder while the app is open / installed (see §7 for what
   browsers actually allow).
 - **Settings** — place, units, theme, language, notification preference, data export/import,
-  attribution/licence screen.
+  attribution/license screen.
 
 Deliberately out of scope: ads, subscriptions, paywall, telemetry, accounts, native widgets,
 background push, any server-side storage.
@@ -119,10 +119,10 @@ physics is testable without a renderer.
 ```
 src/
   domain/            pure, dependency-free, fully unit-tested
-    psychro.ts       saturation vapour pressure, absolute humidity, dew point, vapour pressure
+    psychro.ts       saturation vapor pressure, absolute humidity, dew point, vapor pressure
     verdict.ts       delta-rho decision, verdict enum, message keys, rain/dehumidifier flags
     duration.ts      recommended minutes from outdoor temperature + dew-point correction
-    water.ts         litres model, per-room calibration factor and its update rule
+    water.ts         liters model, per-room calibration factor and its update rule
     wall.ts          surface temperature from fRsi, surface RH, mold/dew warnings
     plan.ts          24 h plan: candidate hours, best hours, night risk
   data/
@@ -134,7 +134,7 @@ src/
   i18n/              de.ts, en.ts (newly written strings)
   app.tsx, main.tsx
 docs/
-  spec.md            behaviour + formulas (the implementation's only allowed input)
+  spec.md            behavior + formulas (the implementation's only allowed input)
   cleanroom.md       protocol, provenance log, dirty-artifact inventory
 CREDITS.md           data and formula attribution
 scripts/
@@ -147,13 +147,13 @@ where explicitly injected, and 100 % coverage where the code is physics.
 
 ---
 
-## 4. Behaviour spec to implement (summary; full text in `docs/spec.md`)
+## 4. Behavior spec to implement (summary; full text in `docs/spec.md`)
 
 All formulas and thresholds are reproduced here as *our* specification, with public citations.
 
 **Psychrometrics** (helpers, clamped inputs T ∈ [−30, 50] °C, RH ∈ [1, 100] %):
 
-- saturation vapour pressure (hPa): `e_s(T) = 6.112 · exp(17.62·T / (243.12 + T))` over water;
+- saturation vapor pressure (hPa): `e_s(T) = 6.112 · exp(17.62·T / (243.12 + T))` over water;
   `e_s(T) = 6.112 · exp(22.46·T / (272.62 + T))` over ice for T < 0 °C
   (Sonntag 1990 over water, WMO over ice)
 - absolute humidity: `ρ = 216.7 · e / (273.15 + T)` g/m³, with `e = e_s(T) · RH/100`
@@ -177,7 +177,7 @@ with the dehumidifier hint.
 ≤ 0 °C → 5, ≤ 5 → 5, ≤ 10 → 10, ≤ 15 → 15, ≤ 20 → 20, > 20 → 25 min;
 if the outdoor dew point ≥ 5 °C, multiply by 0.8, minimum 3 min.
 
-**Water estimate** (`water.ts`): `litres ≈ max(Δρ,0) · volume · 0.8 · f / 1000`, with volume in m³
+**Water estimate** (`water.ts`): `liters ≈ max(Δρ,0) · volume · 0.8 · f / 1000`, with volume in m³
 and `f` a per-room calibration factor (default 1.0; clamp 0.2–1.2, updated as
 `f ← clamp(0.5·f + 0.5·observed/expected, 0.2, 1.2)` after a post-airing measurement). Timer
 completion prorates by `elapsed/planned` clamped to [0, 1]. Documented as a deliberately
@@ -204,7 +204,7 @@ All state lives in `localStorage`, namespaced and versioned, with an explicit mi
 |---|---|---|
 | `dp:v1:settings` | locale, theme, unit system, place, notification preference, mold threshold override | small |
 | `dp:v1:rooms` | rooms: id, name, volume (or area × height), wall class, measured surface temp, calibration factor, last measurement | |
-| `dp:v1:log` | airing and measurement entries: timestamp, room id, verdict, T/RH in/out, minutes, litres | capped (e.g. 5 000 entries, oldest rotated out) |
+| `dp:v1:log` | airing and measurement entries: timestamp, room id, verdict, T/RH in/out, minutes, liters | capped (e.g. 5 000 entries, oldest rotated out) |
 | `dp:v1:cache:forecast:<place>` | ETag/`Expires`/`fetchedAt` + normalised hourly series for offline use | one place at a time for v1 |
 
 - `storage.ts` owns read/write, JSON schema validation (zod), a `schemaVersion` per key, migrations,
@@ -269,7 +269,7 @@ Be explicit in the UI, do not promise what the platform cannot deliver:
 
 - **Physics unit tests** against independently published values, not against the original app:
   e.g. 20 °C/50 % → Td ≈ 9.25 °C and ρ ≈ 8.61 g/m³; 25 °C/60 % → Td ≈ 16.7 °C; saturation pressure at
-  0/10/20/30 °C; the ice branch below 0 °C; monotonicity and range properties; clamping behaviour.
+  0/10/20/30 °C; the ice branch below 0 °C; monotonicity and range properties; clamping behavior.
 - **Decision-table tests** for `verdict` (every threshold boundary ±ε), `duration` (each temperature
   band, the dew-point correction, the floor), `water` (prorating, calibration clamp), `wall`
   (each fRsi class, the 100 % cap, the 80 % warning), `plan` (rain filtering, daytime preference,
@@ -292,10 +292,10 @@ Be explicit in the UI, do not promise what the platform cannot deliver:
 |---|---|---|
 | M0 | Repo + docs | `git init`, `README`, `docs/spec.md`, `docs/cleanroom.md`, `CREDITS.md`, tooling (Vite/Preact/TS/ESLint/Prettier/Vitest) green on an empty app, name collision check for *Taupunkt* done |
 | M1 | Domain | all `domain/*` implemented from the spec, unit tests green (physics reference values, decision tables) |
-| M2 | Storage | versioned repositories, migrations, export/import, quota behaviour, tests |
+| M2 | Storage | versioned repositories, migrations, export/import, quota behavior, tests |
 | M3 | Weather | provider interface + Open-Meteo (default) and one alternative, cache/offline/backoff, fixture tests |
 | M4 | Now screen | verdict, numbers, rain note, wall and night cards, indoor entry (manual + sensor when available), first-run place setup |
-| M5 | Calculator | dew point / absolute humidity / vapour pressure, surface and mold lines |
+| M5 | Calculator | dew point / absolute humidity / vapor pressure, surface and mold lines |
 | M6 | Plan | 24 h plan, chart, best hours, night risk, mocked-weather E2E |
 | M7 | Log + export | entries, weekly summary, JSON/CSV export, print stylesheet |
 | M8 | Rooms + timer + reminders | multi-room, per-room calibration learning, timer with completion notification, in-app best-hour reminder |
@@ -317,7 +317,7 @@ Be explicit in the UI, do not promise what the platform cannot deliver:
 - **iOS notifications/PWA**: reminders inside a closed app are not feasible; the UI must say so.
 - **Naming/trademark**: do not use the original name. Working name *Taupunkt*; run a collision
   check (app stores, domains, existing weather apps) before publishing and keep a fallback.
-- **Legal**: behaviour/algorithm reimplementation with independent data sources and no asset or
+- **Legal**: behavior/algorithm reimplementation with independent data sources and no asset or
   string reuse is the defensible position; keep `docs/cleanroom.md` and the provenance log current.
 
 ## 11. Attribution (CREDITS.md)
@@ -325,9 +325,9 @@ Be explicit in the UI, do not promise what the platform cannot deliver:
 - Weather: chosen provider (Open-Meteo / DWD Bright Sky / MET Norway), each CC BY 4.0 with its
   required attribution string.
 - Place data: GeoNames, CC BY 4.0.
-- Formulas: Sonntag 1990 and WMO saturation-vapour-pressure formulations; DIN 4108-2 temperature
+- Formulas: Sonntag 1990 and WMO saturation-vapor-pressure formulations; DIN 4108-2 temperature
   factor concept; DWD/UBA and co2online ventilation guidance as the source of the duration ranges.
-- Behavioural parameters (thresholds, minutes table, water model, wall classes) are documented in
-  `docs/cleanroom.md` as derived from the original app's observed behaviour.
+- Behavioral parameters (thresholds, minutes table, water model, wall classes) are documented in
+  `docs/cleanroom.md` as derived from the original app's observed behavior.
 - No code, strings, assets or data from the original app; the original is not affiliated with and
   does not endorse this project.
