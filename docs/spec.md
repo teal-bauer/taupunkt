@@ -296,13 +296,18 @@ calibration and the reminder counter.
   room within 2 hours of the end is the post-airing measurement: observed litres = drop in absolute
   humidity from the start reading to this reading times the volume, and the room's factor is
   updated by section 4. The pending calibration is then cleared; later readings do not count.
-  _(Which reading counts, and the 2-hour limit, are our choice, reported for review.)_
+  _(Improvement over the original, which kept the calibration pending until the next saved reading
+  of the room however late: a reading hours after the airing measures the room's drift since then,
+  not what the airing removed.)_
 - Reminders: evaluated each minute while the app is open and reminders are on. A reminder fires
   when the current forecast hour is daytime, has verdict `open`, and is the plan's best or an
   also-good hour; at most once per hour slot and at most 3 per place-local day. It is shown in the
   app and, when notifications are enabled and permitted, as a system notification. The settings
-  state that reminders only work while the app is open. _(Best plus also-good is our choice,
-  reported for review.)_
+  state that reminders only work while the app is open. _(Web adaptation. The original set an
+  alarm for the single driest daytime hour within the next 1 to 3 hours, which fired only if the
+  verdict at that time was still `open`, at most 3 per day, between 07:00 and 22:00 and once per
+  hour. Without background execution the web app checks the current hour instead and also accepts
+  the plan's also-good hours.)_
 - Notifications: the setting `inApp` requests browser permission when switched on; a denied
   permission is shown next to the switch. System notifications go through the service worker
   registration when one exists (required on Android), otherwise through `new Notification`.
