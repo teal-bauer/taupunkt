@@ -71,7 +71,7 @@ In scope (parity with the original's free + previously-Pro features):
 - **Now** — comfort verdict ("open / short airing / keep shut"), one-sentence explanation, indoor
   and outdoor dew point and absolute humidity, rain note, wall-condensation card, night-risk card.
 - **Calculator** — temperature + relative humidity → dew point, absolute humidity, vapour pressure,
-  plus the "surfaces colder than the dew point get wet" and "mould limit at 80 % surface RH" lines.
+  plus the "surfaces colder than the dew point get wet" and "mold limit at 80 % surface RH" lines.
 - **Plan** — 24-hour view: when airing actually dries, how much drier outside air is per hour, rain
   markers, best hours, night risk.
 - **Log** — airing and measurement entries, 24 h / all filters, weekly summary (litres aired out,
@@ -89,7 +89,7 @@ Deliberately out of scope: ads, subscriptions, paywall, telemetry, accounts, nat
 background push, any server-side storage.
 
 Optional later (own design choices, clearly marked as improvements, not parity): configurable
-mould threshold, a physically better water model with air-change counts, a CO₂/other-input mode,
+mold threshold, a physically better water model with air-change counts, a CO₂/other-input mode,
 multi-language metric/imperial handling beyond what is needed.
 
 ---
@@ -123,7 +123,7 @@ src/
     verdict.ts       delta-rho decision, verdict enum, message keys, rain/dehumidifier flags
     duration.ts      recommended minutes from outdoor temperature + dew-point correction
     water.ts         litres model, per-room calibration factor and its update rule
-    wall.ts          surface temperature from fRsi, surface RH, mould/dew warnings
+    wall.ts          surface temperature from fRsi, surface RH, mold/dew warnings
     plan.ts          24 h plan: candidate hours, best hours, night risk
   data/
     storage.ts       versioned localStorage repositories (schema, migrations, quota handling)
@@ -183,7 +183,7 @@ and `f` a per-room calibration factor (default 1.0; clamp 0.2–1.2, updated as
 completion prorates by `elapsed/planned` clamped to [0, 1]. Documented as a deliberately
 conservative "one room-air exchange" estimate; the UI always says "about".
 
-**Wall / mould check** (`wall.ts`): `θsi = T_out + fRsi·(T_in − T_out)` (or a measured surface
+**Wall / mold check** (`wall.ts`): `θsi = T_out + fRsi·(T_in − T_out)` (or a measured surface
 temperature), `RH_si = 100 · e(T_in,RH_in) / e_s(θsi)` capped at 100 %, warn at ≥ 80 %.
 `fRsi`: 0.55 uninsulated corner, 0.65 old building, 0.70 standard (DIN 4108-2 minimum, default),
 0.80 insulated/new, "measured" for an IR reading (fallback 0.70).
@@ -202,7 +202,7 @@ All state lives in `localStorage`, namespaced and versioned, with an explicit mi
 
 | Key | Contents | Notes |
 |---|---|---|
-| `dp:v1:settings` | locale, theme, unit system, place, notification preference, mould threshold override | small |
+| `dp:v1:settings` | locale, theme, unit system, place, notification preference, mold threshold override | small |
 | `dp:v1:rooms` | rooms: id, name, volume (or area × height), wall class, measured surface temp, calibration factor, last measurement | |
 | `dp:v1:log` | airing and measurement entries: timestamp, room id, verdict, T/RH in/out, minutes, litres | capped (e.g. 5 000 entries, oldest rotated out) |
 | `dp:v1:cache:forecast:<place>` | ETag/`Expires`/`fetchedAt` + normalised hourly series for offline use | one place at a time for v1 |
@@ -295,7 +295,7 @@ Be explicit in the UI, do not promise what the platform cannot deliver:
 | M2 | Storage | versioned repositories, migrations, export/import, quota behaviour, tests |
 | M3 | Weather | provider interface + Open-Meteo (default) and one alternative, cache/offline/backoff, fixture tests |
 | M4 | Now screen | verdict, numbers, rain note, wall and night cards, indoor entry (manual + sensor when available), first-run place setup |
-| M5 | Calculator | dew point / absolute humidity / vapour pressure, surface and mould lines |
+| M5 | Calculator | dew point / absolute humidity / vapour pressure, surface and mold lines |
 | M6 | Plan | 24 h plan, chart, best hours, night risk, mocked-weather E2E |
 | M7 | Log + export | entries, weekly summary, JSON/CSV export, print stylesheet |
 | M8 | Rooms + timer + reminders | multi-room, per-room calibration learning, timer with completion notification, in-app best-hour reminder |

@@ -65,9 +65,9 @@ export function Calculator() {
             note={t('calc.dewPointNote')}
           />
           <Row
-            label={t('calc.mouldLimit')}
+            label={t('calc.moldLimit')}
             value={fmtT(surfaceLimitTemperature(air))}
-            note={t('calc.mouldLimitNote')}
+            note={t('calc.moldLimitNote')}
           />
           <Row label={t('air.absolute')} value={`${number(loc, absoluteHumidity(air))} g/m³`} />
           <Row label={t('calc.vapourPressure')} value={`${number(loc, vapourPressure(air))} hPa`} />

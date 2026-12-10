@@ -412,7 +412,7 @@
   }
 
   /*
-   * Surface humidity scale (0-100 %) with marks at the mould (80 %) and condensation (100 %)
+   * Surface humidity scale (0-100 %) with marks at the mold (80 %) and condensation (100 %)
    * limits. Decorative twin of the sentence next to it, so hidden from assistive technology.
    */
   .scale {
@@ -421,8 +421,8 @@
     border-radius: 1px;
     background: linear-gradient(
       to right,
-      var(--color-line) 0 var(--mould),
-      color-mix(in oklab, var(--color-warn) 35%, var(--color-line)) var(--mould) 100%
+      var(--color-line) 0 var(--mold),
+      color-mix(in oklab, var(--color-warn) 35%, var(--color-line)) var(--mold) 100%
     );
   }
   .scale-mark {

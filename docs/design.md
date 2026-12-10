@@ -29,7 +29,7 @@ Scales are the recurring instrument motif, and each one shows a quantity:
 
 - the timer is a bar with one segment per planned minute;
 - the wall and night cards and the calculator's surface check show the surface humidity on a
-  0 to 100 % scale with the mould zone from 80 % tinted;
+  0 to 100 % scale with the mold zone from 80 % tinted;
 - the plan chart is drawn like a recorder strip: hairline grid, square bars, night hours shaded.
 
 Icons are drawn with the same pen as the casement window: 2.25 px strokes on a 64 px grid, round
@@ -77,7 +77,7 @@ rendered screens with axe in both themes.
 | `open` / `open-tint`   | `#2c6636` / `#dce3d6` | `#8ccb98` / `#232a22` | verdict "air now", confirmations                 |
 | `short` / `short-tint` | `#875608` / `#e6dfcf` | `#e1b062` / `#2e281d` | verdict "air briefly", stale data, timer done    |
 | `shut` / `shut-tint`   | `#46546a` / `#dedfdc` | `#adbacb` / `#262729` | verdict "keep closed"                            |
-| `warn` / `warn-tint`   | `#a2351f` / `#ecdcd3` | `#f1947b` / `#33231e` | mould, condensation, rain, errors                |
+| `warn` / `warn-tint`   | `#a2351f` / `#ecdcd3` | `#f1947b` / `#33231e` | mold, condensation, rain, errors                 |
 | `drier`                | `#3f73ad`             | `#6f9fd8`             | chart: outside air drier                         |
 | `wetter`               | `#bf6418`             | `#df8a3f`             | chart: outside air wetter                        |
 
@@ -100,7 +100,7 @@ Print overrides the palette with white paper and black ink whatever the screen t
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `.section`, `.section-title`, `.screen-title`                           | hairline-separated section and its headings                                       |
 | `.readout` with `.tone-open`, `.tone-short`, `.tone-shut`, `.tone-warn` | the one strong surface per screen; `.text-tone` colours text in the current tone  |
-| `.note` with a tone                                                     | tinted notice strip: rain, stale weather, mould, import result                    |
+| `.note` with a tone                                                     | tinted notice strip: rain, stale weather, mold, import result                     |
 | `.empty`                                                                | dashed outline for a state that has no content yet, with the action that fills it |
 | `.label`, `caps()`                                                      | small-cap label; `caps()` keeps units in their case                               |
 | `.reading`, `.unit`, `<Reading>`                                        | tabular figures; the unit after a value                                           |
@@ -188,7 +188,7 @@ Slop caught in the first pass and undone before review:
   wrong units on a measurement display. Units and abbreviations now keep their own case.
 - A small blue square in front of "outside 5.7 g/m³ drier" was meant to echo the chart bars and
   read as a coloured bullet. Removed.
-- Mould and condensation warnings set as bold red paragraphs shouted on every screen. They are now
+- Mold and condensation warnings set as bold red paragraphs shouted on every screen. They are now
   tinted warning strips in ink, with the scale above them showing how far over the limit the wall
   is.
 - Rounded bar tops in the chart, a stock charting default. The bars are square now.

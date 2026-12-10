@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact'
 import type { NightRisk } from '../domain/plan'
-import { MOULD_RH, type WallResult } from '../domain/wall'
+import { MOLD_RH, type WallResult } from '../domain/wall'
 import { clock, splitReading, splitUnits, temperature } from './format'
 import { locale, settings, t } from './state'
 
@@ -60,22 +60,22 @@ export function Reading({ value, class: className }: { value: string; class?: st
 
 export function WallWarning({ wall }: { wall: WallResult }) {
   if (wall.condensation) return <p class="note tone-warn">{t('wall.condensation')}</p>
-  if (wall.mould) return <p class="note tone-warn">{t('wall.mould')}</p>
+  if (wall.mold) return <p class="note tone-warn">{t('wall.mold')}</p>
   return <p class="text-mute">{t('wall.ok')}</p>
 }
 
-/** Where the surface humidity sits between dry, the mould limit and condensation. */
+/** Where the surface humidity sits between dry, the mold limit and condensation. */
 export function SurfaceScale({ rh }: { rh: number }) {
   const at = Math.min(100, Math.max(0, rh))
   return (
     <div aria-hidden="true" class="reading text-mute pt-1 text-xs">
-      <div class="scale" style={{ '--mould': `${MOULD_RH}%` }}>
+      <div class="scale" style={{ '--mold': `${MOLD_RH}%` }}>
         <span class="scale-mark" style={{ left: `${at}%` }} />
       </div>
       <div class="relative mt-1.5 h-4">
         <span class="absolute left-0">0</span>
-        <span class="absolute -translate-x-1/2" style={{ left: `${MOULD_RH}%` }}>
-          {MOULD_RH}
+        <span class="absolute -translate-x-1/2" style={{ left: `${MOLD_RH}%` }}>
+          {MOLD_RH}
         </span>
         <span class="absolute right-0">100 %</span>
       </div>

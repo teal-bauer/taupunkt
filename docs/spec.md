@@ -106,7 +106,7 @@ class is `measured`.
 
 Surface relative humidity: `RH_si = min(100, 100 * e(T_in, RH_in) / es(θsi))`.
 
-Warnings: `mould` when RH_si >= 80 % (the DIN 4108-2 / DIN EN ISO 13788 mould criterion);
+Warnings: `mold` when RH_si >= 80 % (the DIN 4108-2 / DIN EN ISO 13788 mold criterion);
 `condensation` when RH_si reaches 100 % (θsi at or below the indoor dew point).
 
 Wall classes and fRsi:
@@ -222,7 +222,7 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
     water estimate (room volume and calibration) and wall check use them; the night card uses the
     plan's night risk (section 6). Rain shows the hour's precipitation probability.
   - The wall and night cards show the surface humidity on a 0 to 100 % scale with the zone from
-    the mould limit (80 %) marked, next to the sentence that states the same values (the scale is
+    the mold limit (80 %) marked, next to the sentence that states the same values (the scale is
     hidden from assistive technology). The calculator's surface check uses the same scale.
   - The forecast is refreshed on start, every 5 minutes while open, and when the tab becomes
     visible again; the weather service decides whether a request is needed (section 9). Stale or
@@ -263,14 +263,14 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
     indoor and outdoor T/RH, airing minutes and litres) and a footer saying that quantities are
     estimates and naming the weather source.
 - **Calculator**: T + RH to dew point, absolute humidity, vapour pressure, plus the surface
-  condensation and 80 % mould lines for a given surface temperature.
+  condensation and 80 % mold lines for a given surface temperature.
   - Inputs: air temperature and RH (prefilled from the active room's last reading, else 20 °C and
     50 %), optional surface temperature. Results update while typing; invalid input shows a hint.
-  - Results: dew point ("surfaces colder than this get wet"), mould limit temperature (the surface
+  - Results: dew point ("surfaces colder than this get wet"), mold limit temperature (the surface
     temperature at which the air at the surface reaches 80 % RH: es(θ80) = e / 0.8, inverted over
     water at or above 0 °C and over ice below, matching section 5), absolute humidity, vapour
     pressure and saturation vapour pressure.
-  - With a surface temperature: RH at that surface (section 5, capped at 100 %) and the mould or
+  - With a surface temperature: RH at that surface (section 5, capped at 100 %) and the mold or
     condensation warning.
 - Navigation: a bottom bar with the screens built so far; the screen is kept in the URL hash
   (`#now`, `#calculator`, `#plan`, `#log`, `#settings`) so the browser back button works.

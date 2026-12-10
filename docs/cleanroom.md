@@ -72,7 +72,7 @@ section 4), **own** (our design decision).
 | 2            | explanation variants                                                                                                                                     | derived (meaning only); wording own                       | 2026-12-10 |
 | 3            | minutes table and 0.8 correction at dew point >= 5 °C, floor 3                                                                                           | derived; banding consistent with UBA / co2online guidance | 2026-12-10 |
 | 4            | water model, 0.8 effectiveness, calibration update and clamp, prorating                                                                                  | derived                                                   | 2026-12-10 |
-| 5            | temperature factor fRsi, 0.70 minimum, 80 % mould criterion                                                                                              | public: DIN 4108-2, DIN EN ISO 13788                      | 2026-12-10 |
+| 5            | temperature factor fRsi, 0.70 minimum, 80 % mold criterion                                                                                               | public: DIN 4108-2, DIN EN ISO 13788                      | 2026-12-10 |
 | 5            | wall classes 0.55 / 0.65 / 0.80, measured mode                                                                                                           | derived                                                   | 2026-12-10 |
 | 6            | plan window, candidate rule, daytime preference, night risk                                                                                              | derived                                                   | 2026-12-10 |
 | 6            | best = driest daytime candidate (any hour only as fallback); also-good = up to 2 further daytime candidates; night risk = every night hour of the window | derived (answered by the analysis side)                   | 2026-12-10 |
@@ -98,7 +98,7 @@ section 4), **own** (our design decision).
   the artefact inventory copied in as `docs/cleanroom-artifacts.md`.
 - 2026-12-10: M4 Now screen, i18n (de/en, newly written), app state and E2E tests. UI design and
   colour scheme are our own (cool mineral palette, window-sash verdict icon).
-- 2026-12-10: M5 calculator and navigation. Mould-limit temperature is the inversion of the public
+- 2026-12-10: M5 calculator and navigation. Mold-limit temperature is the inversion of the public
   Magnus formulas (section 5 criterion); no input from the original.
 - 2026-12-10: M6 plan screen (summary, 24 h chart, hour table, night risk) on the plan API of
   `docs/spec.md` section 6. Chart design and colours are our own.

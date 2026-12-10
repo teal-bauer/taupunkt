@@ -2,7 +2,7 @@
 
 Ventilation advisor for the browser. It compares indoor air with the outdoor forecast and says
 whether airing now dries the room, for how long, and when the coming 24 hours offer better
-chances. It also checks the coldest wall for condensation and mould risk.
+chances. It also checks the coldest wall for condensation and mold risk.
 
 Live at <https://teal-bauer.github.io/taupunkt/> (installable; works offline from the last forecast).
 
@@ -25,13 +25,13 @@ English, light and dark, installable and usable offline.
 - **Now:** airing verdict (air now, air briefly, keep closed) from indoor and outdoor absolute
   humidity, recommended minutes, water removed per air change, rain note, dehumidifier hint.
 - **Wall check:** surface temperature and humidity at the coldest wall from its insulation class
-  or a measured value, with mould (80 %) and condensation (100 %) warnings, also for tonight's
+  or a measured value, with mold (80 %) and condensation (100 %) warnings, also for tonight's
   coldest hour.
 - **Plan:** the next 24 hours as a chart and table with the best and also-good daytime hours.
 - **Timer:** airing countdown with a notification when time is up; the airing is logged and the
   next reading calibrates the room's water estimate.
 - **Log:** readings and airings, a 7-day summary, JSON and CSV export, print view, JSON import.
-- **Calculator:** dew point, mould limit, absolute humidity and vapour pressures for any air.
+- **Calculator:** dew point, mold limit, absolute humidity and vapour pressures for any air.
 - **Rooms:** several rooms with their own volume, wall class and calibration.
 - **Reminders:** at most three a day, during good daytime hours, while the app is open.
 

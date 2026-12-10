@@ -16,7 +16,7 @@
   the ITS-90, and psychrometer formulae", Zeitschrift für Meteorologie 40(5).
 - Saturation vapour pressure over ice: WMO Guide to Instruments and Methods of Observation
   (WMO-No. 8), annex 4.B.
-- Temperature factor fRsi and the 80 % surface humidity mould criterion: DIN 4108-2 and
+- Temperature factor fRsi and the 80 % surface humidity mold criterion: DIN 4108-2 and
   DIN EN ISO 13788.
 - Airing duration ranges: ventilation guidance of the Umweltbundesamt and co2online.
 

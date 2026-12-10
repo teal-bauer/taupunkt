@@ -54,7 +54,7 @@ export function saturationTemperature(e: number): number {
   return overWater >= 0 ? overWater : (272.62 * g) / (22.46 - g)
 }
 
-/** Surface temperature at which the air at the surface reaches `limit` % RH (mould criterion). */
+/** Surface temperature at which the air at the surface reaches `limit` % RH (mold criterion). */
 export function surfaceLimitTemperature(air: Air, limit = 80): number {
   return saturationTemperature((vapourPressure(air) * 100) / limit)
 }

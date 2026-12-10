@@ -65,8 +65,8 @@ export const de = {
 
   'calc.title': 'Taupunktrechner',
   'calc.dewPointNote': 'Flächen, die kälter sind, werden nass.',
-  'calc.mouldLimit': 'Schimmelgrenze',
-  'calc.mouldLimitNote':
+  'calc.moldLimit': 'Schimmelgrenze',
+  'calc.moldLimitNote':
     'Unter dieser Oberflächentemperatur liegt die Feuchte an der Fläche bei 80 % oder mehr.',
   'calc.vapourPressure': 'Dampfdruck',
   'calc.saturationPressure': 'Sättigungsdampfdruck',
@@ -126,7 +126,7 @@ export const de = {
   'wall.title': 'Kälteste Wand',
   'wall.body': 'Die Oberfläche hat etwa {t}, die Luft direkt daran {rh} % relative Feuchte.',
   'wall.ok': 'Das liegt unter der Schimmelgrenze von 80 %.',
-  'wall.mould':
+  'wall.mold':
     'Ab 80 % an der Oberfläche kann Schimmel wachsen. Senk die Raumfeuchte oder halt die Wand wärmer.',
   'wall.condensation':
     'Die Wand ist kälter als der Taupunkt der Raumluft. Dort schlägt sich Wasser nieder.',

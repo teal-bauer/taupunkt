@@ -26,24 +26,24 @@ describe('surfaceTemperature', () => {
 })
 
 describe('checkWall', () => {
-  it('standard wall at 0 °C outside, 20 °C / 50 % inside stays below the mould limit', () => {
+  it('standard wall at 0 °C outside, 20 °C / 50 % inside stays below the mold limit', () => {
     const r = checkWall({ indoor, outdoorT: 0, wallClass: 'standard' })
     expect(r.surfaceT).toBeCloseTo(14, 10)
     expect(r.surfaceRh).toBeCloseTo(73, 0)
-    expect(r).toMatchObject({ mould: false, condensation: false })
+    expect(r).toMatchObject({ mold: false, condensation: false })
   })
 
-  it('warns about mould from 80 % surface RH', () => {
+  it('warns about mold from 80 % surface RH', () => {
     const r = checkWall({ indoor, outdoorT: -5, wallClass: 'oldBuilding' })
     expect(r.surfaceRh).toBeGreaterThanOrEqual(80)
     expect(r.surfaceRh).toBeLessThan(100)
-    expect(r).toMatchObject({ mould: true, condensation: false })
+    expect(r).toMatchObject({ mold: true, condensation: false })
   })
 
   it('caps surface RH at 100 % and flags condensation below the dew point', () => {
     const measuredSurfaceT = dewPoint(indoor) - 1
     const r = checkWall({ indoor, outdoorT: -10, wallClass: 'measured', measuredSurfaceT })
     expect(r.surfaceRh).toBe(100)
-    expect(r).toMatchObject({ mould: true, condensation: true })
+    expect(r).toMatchObject({ mold: true, condensation: true })
   })
 })

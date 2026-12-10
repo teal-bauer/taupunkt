@@ -64,8 +64,8 @@ export const en: Record<keyof typeof de, string> = {
 
   'calc.title': 'Dew point calculator',
   'calc.dewPointNote': 'Surfaces colder than this get wet.',
-  'calc.mouldLimit': 'Mould limit',
-  'calc.mouldLimitNote':
+  'calc.moldLimit': 'Mold limit',
+  'calc.moldLimitNote':
     'Below this surface temperature the humidity at the surface reaches 80 % or more.',
   'calc.vapourPressure': 'Vapour pressure',
   'calc.saturationPressure': 'Saturation vapour pressure',
@@ -122,9 +122,9 @@ export const en: Record<keyof typeof de, string> = {
 
   'wall.title': 'Coldest wall',
   'wall.body': 'The surface is about {t}; the air right at it has {rh} % relative humidity.',
-  'wall.ok': 'That is below the 80 % mould limit.',
-  'wall.mould':
-    'Mould can grow from 80 % at the surface. Lower the indoor humidity or keep the wall warmer.',
+  'wall.ok': 'That is below the 80 % mold limit.',
+  'wall.mold':
+    'Mold can grow from 80 % at the surface. Lower the indoor humidity or keep the wall warmer.',
   'wall.condensation':
     'The wall is colder than the dew point of the room air, so water condenses on it.',
 

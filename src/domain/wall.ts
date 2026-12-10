@@ -10,7 +10,7 @@ export const F_RSI: Record<WallClass, number> = {
   measured: 0.7,
 }
 
-export const MOULD_RH = 80
+export const MOLD_RH = 80
 
 export interface WallInput {
   indoor: Air
@@ -24,7 +24,7 @@ export interface WallResult {
   surfaceT: number
   /** Relative humidity at the surface in %, capped at 100. */
   surfaceRh: number
-  mould: boolean
+  mold: boolean
   condensation: boolean
 }
 
@@ -39,7 +39,7 @@ export function checkWall(input: WallInput): WallResult {
   return {
     surfaceT,
     surfaceRh: Math.min(100, rawRh),
-    mould: rawRh >= MOULD_RH,
+    mold: rawRh >= MOLD_RH,
     condensation: rawRh >= 100,
   }
 }

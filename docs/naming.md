@@ -23,7 +23,7 @@ and third-party trademark indexes. Nothing was filed or registered, and no one w
 ## App stores
 
 - Apple App Store, names containing "Taupunkt": "Taupunkt Einfach Easy" (building-survey dew point
-  and mould calculator, since 2018), "Luftfeuchtigkeit - Taupunkt" (mould risk on cold surfaces,
+  and mold calculator, since 2018), "Luftfeuchtigkeit - Taupunkt" (mold risk on cold surfaces,
   2026, closest in concept), "GrainPoint Taupunktrechner" (indoor/outdoor absolute humidity for
   drying buildings), and at least five further dew point calculators.
 - Google Play: "Taupunkt Einfach Easy PRO", "Taupunktrechner", "Taupunkt und Kondensation".
