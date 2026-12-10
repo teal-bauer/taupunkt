@@ -79,3 +79,5 @@ section 4), **own** (our design decision).
   Scaffold reviewed and kept from the previous implementation thread.
 - 2026-12-10: M1 domain layer (`src/domain/`) implemented from `docs/spec.md` sections 1-6 with unit
   tests against public reference values and the spec's decision tables; 100 % coverage enforced.
+- 2026-12-10: M2 storage (`src/data/model.ts`, `storage.ts`, `backup.ts`) from `docs/spec.md`
+  sections 7-8; own design, no input from the original.

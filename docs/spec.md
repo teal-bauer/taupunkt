@@ -150,17 +150,22 @@ Our own design. Every stored value is validated with a zod schema on read.
   planned and actual minutes, estimated litres.
 - `ForecastSnapshot`: place key, fetchedAt, expiresAt, provider id, normalised hourly series.
 
-## 8. Storage (M2, `src/data/storage.ts`)
+## 8. Storage (M2, `src/data/storage.ts`, `src/data/backup.ts`)
 
-- Keys: `dp:v1:settings`, `dp:v1:rooms`, `dp:v1:log`, `dp:v1:cache:forecast:<placeKey>`; each value
-  is `{ schemaVersion, data }`.
-- Reading runs migrations from the stored `schemaVersion` up to the current one, then validates.
-  Invalid data falls back to defaults and the user is told that stored data could not be read.
-- The log keeps at most 5 000 entries; the oldest are dropped. On `QuotaExceededError` the log is
-  trimmed by 10 % and the write retried once, then the user is warned.
+- Keys: `dp:v1:settings`, `dp:v1:rooms`, `dp:v1:log`, `dp:v1:cache:forecast`; each value is
+  `{ schemaVersion, data }`. The forecast cache holds one place at a time and records its place
+  key, so a different place is a cache miss and the next fetch replaces it.
+- Reading runs migrations from the stored `schemaVersion` up to the current one, then validates;
+  fields missing from stored data take their defaults. Unreadable data, a newer schema version or a
+  missing migration step fall back to defaults and are reported so the UI can tell the user.
+- The log is stored sorted by time and keeps at most 5 000 entries; the oldest are dropped. When
+  storage is full the oldest 10 % are dropped and the write is retried once; if that also fails the
+  UI warns that storage is full.
 - Other tabs are kept in sync through the `storage` event.
-- Export: one JSON document with all keys and their schema versions. Import validates and migrates,
-  then replaces the current data after confirmation.
+- Export: one JSON document `{ format: "taupunkt-export", exportedAt, settings, rooms, log }`, each
+  part an envelope with its schema version; the forecast cache is not exported. Import validates
+  and migrates every part first and writes nothing if any part is invalid; after the user confirms,
+  it replaces settings, rooms and log.
 
 ## 9. Weather (M3, `src/data/weather/`)
 
