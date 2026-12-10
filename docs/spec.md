@@ -1,0 +1,203 @@
+# Taupunkt behaviour specification
+
+This is the implementation's only behavioural input. It is written in our own words. Formulas cite
+public sources; numeric heuristics that reproduce observed behaviour of an existing app are marked
+**(derived)** and logged in `docs/cleanroom.md`. Sections are written before the code for that
+area; each section notes the milestone that implements it.
+
+Conventions: temperatures in °C, relative humidity (RH) in %, vapour pressure in hPa, absolute
+humidity in g/m³, volume in m³, water in litres. All domain functions are pure; the current time is
+always passed in.
+
+## 1. Psychrometrics (M1, `src/domain/psychro.ts`)
+
+Inputs are clamped before use: T to [-30, 50] °C, RH to [1, 100] %.
+
+Saturation vapour pressure, Magnus form with the Sonntag (1990) coefficients over water and the WMO
+(2008, CIMO Guide annex 4.B) coefficients over ice:
+
+- over water: `es(T) = 6.112 * exp(17.62 * T / (243.12 + T))`
+- over ice, used for T < 0: `es(T) = 6.112 * exp(22.46 * T / (272.62 + T))`
+
+Actual vapour pressure: `e(T, RH) = es(T) * RH / 100`.
+
+Absolute humidity from the ideal gas law for water vapour (R_v = 461.5 J/(kg K)):
+`rho(T, RH) = 216.7 * e / (273.15 + T)` g/m³.
+
+Dew point, inverse of the over-water Magnus form (used for all temperatures, matching the WMO
+convention that dew point is always quoted over water):
+`Td = 243.12 * ln(e / 6.112) / (17.62 - ln(e / 6.112))`.
+
+Reference values for tests (independently computed from the formulas above and consistent with
+published psychrometric tables): 20 °C / 50 % gives Td ≈ 9.25 °C and rho ≈ 8.6 g/m³; 25 °C / 60 %
+gives Td ≈ 16.7 °C; es(0) = 6.112 hPa, es(10) ≈ 12.28 hPa, es(20) ≈ 23.33 hPa, es(30) ≈ 42.4 hPa.
+
+## 2. Airing verdict (M1, `src/domain/verdict.ts`)
+
+Inputs: indoor T and RH, outdoor T and RH, outdoor precipitation probability (%, optional).
+
+`dRho = rho_in - rho_out`; positive means the outdoor air carries less water per cubic metre, so
+exchanging air dries the room.
+
+| Condition (evaluated top to bottom) | Verdict    |
+| ----------------------------------- | ---------- |
+| dRho < 0.3                          | `keepShut` |
+| RH_in >= 45 and dRho >= 1.0         | `open`     |
+| otherwise                           | `short`    |
+
+Flags:
+
+- `dehumidifier`: verdict is `keepShut` and RH_in >= 65.
+- `rain`: precipitation probability >= 50. The flag does not change the verdict.
+
+Explanation variants (text keys, our own wording in `src/i18n`):
+
+- `open`: outdoor air is clearly drier; air for the recommended minutes.
+- `short` with RH_in < 45: the room air is already dry; air for N minutes for fresh air only.
+- `short` otherwise: outdoor air is only slightly drier.
+- `keepShut` without the dehumidifier flag: airing would not remove moisture.
+- `keepShut` with the dehumidifier flag: airing would not help and the room is humid; suggest a
+  dehumidifier.
+
+The thresholds 0.3 / 1.0 g/m³ and 45 / 65 % are **(derived)**.
+
+## 3. Recommended airing minutes (M1, `src/domain/duration.ts`)
+
+From the outdoor temperature T_out:
+
+| T_out    | minutes |
+| -------- | ------- |
+| <= 5 °C  | 5       |
+| <= 10 °C | 10      |
+| <= 15 °C | 15      |
+| <= 20 °C | 20      |
+| > 20 °C  | 25      |
+
+If the outdoor dew point is >= 5 °C, multiply by 0.8 with a floor of 3 minutes (all table values
+times 0.8 are whole minutes). The banding follows the usual German shock-ventilation guidance (short in
+winter, longer in summer; Umweltbundesamt, co2online); the exact table and the 0.8 factor are
+**(derived)**.
+
+## 4. Water removed (M1, `src/domain/water.ts`)
+
+Estimate of the water carried out by one complete exchange of the room air:
+
+`litres = max(dRho, 0) * volume * 0.8 * f / 1000`
+
+with `volume` in m³ and `f` the room's calibration factor. The 0.8 effectiveness and the single
+exchange model are **(derived)**; the UI always presents the result as an approximation.
+
+Calibration: `f` starts at 1.0 and stays in [0.2, 1.2]. After a post-airing measurement gives an
+observed removal, `f <- clamp(0.5 * f + 0.5 * observed / expected, 0.2, 1.2)`, where `expected` is
+the uncalibrated estimate for that airing (`f = 1`). If `expected` is 0 the factor is unchanged.
+
+Timer completion: when an airing ends early or late, the logged litres are the full estimate times
+`clamp(elapsed / planned, 0, 1)`.
+
+## 5. Wall surface check (M1, `src/domain/wall.ts`)
+
+Inner surface temperature of the coldest wall from the temperature factor concept of DIN 4108-2
+(fRsi = (θsi - θe) / (θi - θe)):
+
+`θsi = T_out + fRsi * (T_in - T_out)`, or a measured surface temperature when the room has one.
+
+Surface relative humidity: `RH_si = min(100, 100 * e(T_in, RH_in) / es(θsi))`.
+
+Warnings: `mould` when RH_si >= 80 % (the DIN 4108-2 / DIN EN ISO 13788 mould criterion);
+`condensation` when RH_si reaches 100 % (θsi at or below the indoor dew point).
+
+Wall classes and fRsi:
+
+| Class                                  | fRsi                                             |
+| -------------------------------------- | ------------------------------------------------ |
+| uninsulated corner                     | 0.55                                             |
+| old building                           | 0.65                                             |
+| standard (default; DIN 4108-2 minimum) | 0.70                                             |
+| insulated / new build                  | 0.80                                             |
+| measured                               | measured θsi; 0.70 when no measurement is stored |
+
+The non-standard class values are **(derived)**; 0.70 is the DIN 4108-2 minimum requirement.
+
+## 6. 24-hour plan (M1, `src/domain/plan.ts`)
+
+Inputs: the current indoor T and RH (assumed constant over the window), the room's wall setting,
+the hourly outdoor forecast, and `now`.
+
+- Window: forecast hours with `now - 1 h <= time <= now + 24 h`.
+- For each hour compute dRho, the verdict and the minutes as in sections 2 and 3.
+- Candidate: precipitation probability < 50 % (missing probability counts as dry) and dRho >= 0.3.
+- Daytime: place-local hour 07:00-21:59; night is 22:00-06:59.
+- Best hours: up to 3 candidates, daytime before night, then by dRho descending; ties keep the
+  earlier hour. _(Count of 3 is our choice pending confirmation, see section 13.)_
+- Night risk: the lowest outdoor temperature among the night hours from `now` to the end of the
+  window, run through the wall check of section 5 with the current indoor values. No night hours
+  means no night risk card. _(Hour set is our choice pending confirmation, see section 13.)_
+- An empty forecast gives an empty plan with no best hours and no night risk.
+
+## 7. Data model (M2, `src/data/model.ts`)
+
+Our own design. Every stored value is validated with a zod schema on read.
+
+- `Settings`: locale (`de` | `en`), theme (`system` | `light` | `dark`), place (name, country,
+  latitude, longitude), notification preference (off | in-app), reminders on/off.
+- `Room`: id, name, floor area m², ceiling height m (volume = area × height), wall class, measured
+  surface temperature (optional), calibration factor f, last indoor measurement (T, RH, time).
+- `LogEntry`: id, time, room id, kind (`airing` | `measurement`), indoor and outdoor T/RH, verdict,
+  planned and actual minutes, estimated litres.
+- `ForecastSnapshot`: place key, fetchedAt, expiresAt, provider id, normalised hourly series.
+
+## 8. Storage (M2, `src/data/storage.ts`)
+
+- Keys: `dp:v1:settings`, `dp:v1:rooms`, `dp:v1:log`, `dp:v1:cache:forecast:<placeKey>`; each value
+  is `{ schemaVersion, data }`.
+- Reading runs migrations from the stored `schemaVersion` up to the current one, then validates.
+  Invalid data falls back to defaults and the user is told that stored data could not be read.
+- The log keeps at most 5 000 entries; the oldest are dropped. On `QuotaExceededError` the log is
+  trimmed by 10 % and the write retried once, then the user is warned.
+- Other tabs are kept in sync through the `storage` event.
+- Export: one JSON document with all keys and their schema versions. Import validates and migrates,
+  then replaces the current data after confirmation.
+
+## 9. Weather (M3, `src/data/weather/`)
+
+`WeatherProvider.fetchHourly(lat, lon)` returns `{ time, temperature, humidity, dewPoint,
+precipitationProbability }[]` with `time` as place-local ISO hour, plus the place's UTC offset.
+
+- Default provider Open-Meteo (`/v1/forecast`, `hourly=temperature_2m,relative_humidity_2m,
+dew_point_2m,precipitation_probability`, `timezone=auto`, `past_hours=1`, `forecast_hours=25`).
+- Coordinates are rounded to two decimals before sending. No custom request headers.
+- Cache: the last good snapshot per place in storage, fresh for 30 minutes (or the response
+  `Expires`, if readable). Stale or failed fetches show the cached snapshot with its age.
+- Backoff: on HTTP 429 or 5xx wait `Retry-After` or 10 minutes, whichever is longer, before the
+  next attempt; network errors back off exponentially from 1 minute to 30 minutes.
+- Second provider: Bright Sky (DWD), same interface, selectable in settings.
+
+## 10. Places (M3/M4, `scripts/fetch-towns.mjs`, `src/data/towns.ts`)
+
+GeoNames `cities15000` (CC BY 4.0), downloaded at build time from a pinned URL and verified by
+SHA-256, reduced to name, ASCII name, a few alternate names, country, latitude, longitude and
+population, and shipped as a static asset loaded on demand. Search is prefix and substring match on
+normalised names, ranked by population. Device geolocation is offered as an alternative.
+
+## 11. Screens (M4-M8, `src/ui/`)
+
+- **Now**: verdict, explanation, recommended minutes, indoor/outdoor dew point and absolute
+  humidity, rain note, wall card, night-risk card, indoor entry, first-run place setup.
+- **Plan**: 24 h dRho chart with rain markers, best hours, night risk.
+- **Log**: entries with 24 h / all filter, weekly summary (litres, airings, hours above a humidity
+  threshold), JSON/CSV export, print stylesheet.
+- **Calculator**: T + RH to dew point, absolute humidity, vapour pressure, plus the surface
+  condensation and 80 % mould lines for a given surface temperature.
+- **Settings**: place, rooms, theme, language, notifications, data export/import, credits.
+
+## 12. Timer and reminders (M8)
+
+The timer is prefilled with the recommended minutes and notifies on completion through the
+Notifications API when permitted, otherwise in-app. Reminders are evaluated only while the app is
+open: at most 3 per day, 07:00-21:59, only when the current hour is a best hour with verdict `open`.
+The UI states that closed-app reminders are not possible on the web.
+
+## 13. Open questions
+
+- Plan best-hour count (section 6): asked; implementing up to 3 meanwhile.
+- Night-risk hour set (section 6): asked; implementing all night hours from now meanwhile.

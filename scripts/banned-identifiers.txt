@@ -1,0 +1,9 @@
+# Structural identifiers that must never appear in shipped files of the Taupunkt app.
+# Lines are regular expressions, matched case-insensitively against src/**, index.html, public/**.
+# docs/** and CREDITS.md are out of scope: they legitimately record the clean-room provenance.
+#
+# 1. The original developer's namespace prefix (also covers the original package id and the
+#    original broadcast action names).
+de\.infinityakhi
+# 2. The original product name / brand.
+fensto
