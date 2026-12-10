@@ -73,7 +73,8 @@ export function recordIndoor(indoor: { t: number; rh: number }) {
   const room: Room = activeRoom.value ?? {
     id: newId(),
     name: t('room.defaultName'),
-    area: 20,
+    // 40 m³, the original's first-run room volume.
+    area: 16,
     height: 2.5,
     wallClass: 'standard',
     measuredSurfaceT: null,
