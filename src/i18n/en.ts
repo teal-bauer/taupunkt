@@ -47,7 +47,7 @@ export const en: Record<keyof typeof de, string> = {
   'plan.verdict.keepShut': 'Do not air',
   'plan.noneGood': 'In the next 24 hours, airing will not dry the room.',
   'plan.chartLabel': 'Moisture difference between indoor and outdoor air for each hour',
-  'plan.chartHint': 'Tap an hour to see its values.',
+  'plan.chartHint': 'Tap an hour, or pick one with the arrow keys, to see its values.',
   'plan.hourLine': 'outdoors {t}, {rh} %. {diff}. Rain {rain} %.',
   'plan.legendDrier': 'drier outdoors',
   'plan.legendWetter': 'more humid outdoors',
@@ -214,6 +214,12 @@ export const en: Record<keyof typeof de, string> = {
   'import.notJson': 'The file is not JSON.',
   'import.wrongFormat': 'The file is not a Taupunkt backup.',
   'import.invalid': 'The backup is damaged or incomplete.',
+  'install.title': 'Install as an app',
+  'install.body':
+    'Taupunkt then opens like an app and also works offline, using the last forecast it loaded.',
+  'install.action': 'Install',
+  'install.later': 'Not now',
+  'settings.appTitle': 'App',
   'settings.aboutTitle': 'About Taupunkt',
   'settings.about':
     'Taupunkt is free, with no ads, no account and no tracking. All data stays in this browser.',

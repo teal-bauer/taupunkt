@@ -47,7 +47,8 @@ export const de = {
   'plan.verdict.keepShut': 'Nicht lüften',
   'plan.noneGood': 'In den nächsten 24 Stunden trocknet Lüften den Raum nicht.',
   'plan.chartLabel': 'Feuchteunterschied zwischen innen und außen für jede Stunde',
-  'plan.chartHint': 'Tipp auf eine Stunde, um ihre Werte zu sehen.',
+  'plan.chartHint':
+    'Tipp auf eine Stunde oder wähle sie mit den Pfeiltasten, um ihre Werte zu sehen.',
   'plan.hourLine': 'draußen {t}, {rh} %. {diff}. Regen {rain} %.',
   'plan.legendDrier': 'draußen trockener',
   'plan.legendWetter': 'draußen feuchter',
@@ -217,6 +218,12 @@ export const de = {
   'import.notJson': 'Die Datei ist kein JSON.',
   'import.wrongFormat': 'Die Datei ist keine Taupunkt-Sicherung.',
   'import.invalid': 'Die Sicherung ist beschädigt oder unvollständig.',
+  'install.title': 'Als App installieren',
+  'install.body':
+    'Taupunkt öffnet sich dann wie eine App und läuft auch ohne Verbindung, mit der zuletzt geladenen Vorhersage.',
+  'install.action': 'Installieren',
+  'install.later': 'Nicht jetzt',
+  'settings.appTitle': 'App',
   'settings.aboutTitle': 'Über Taupunkt',
   'settings.about':
     'Taupunkt ist kostenlos, ohne Werbung, ohne Konto und ohne Tracking. Alle Daten bleiben in diesem Browser.',

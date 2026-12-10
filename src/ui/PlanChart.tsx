@@ -35,10 +35,13 @@ function nightRuns(hours: PlanHour[]): [number, number][] {
 }
 
 export function PlanChart({ plan }: { plan: Plan }) {
-  const [selected, setSelected] = useState<PlanHour | null>(null)
+  // By time: the plan is rebuilt on every render, so hour objects are not stable.
+  const [selectedTime, setSelectedTime] = useState<number | null>(null)
   const loc = locale.value
   const tz = settings.value.place?.timezone
   const hours = plan.hours
+  const selected = hours.find((h) => h.time === selectedTime) ?? null
+  const setSelected = (h: PlanHour | null) => setSelectedTime(h?.time ?? null)
   const deltas = hours.map((h) => h.result.deltaRho)
   const max = Math.max(1.5, ...deltas)
   const min = Math.min(-0.5, ...deltas)
@@ -47,7 +50,8 @@ export function PlanChart({ plan }: { plan: Plan }) {
   const also = new Set(plan.alsoGood)
   const step = max - min > 6 ? 2 : 1
   const ticks: number[] = []
-  for (let v = Math.ceil(min / step) * step; v <= max; v += step) ticks.push(v)
+  // `+ 0` turns -0 into 0 so the axis never reads "-0".
+  for (let v = Math.ceil(min / step) * step; v <= max; v += step) ticks.push(v + 0)
 
   return (
     <figure class="space-y-2">
@@ -56,7 +60,22 @@ export function PlanChart({ plan }: { plan: Plan }) {
         class="w-full select-none"
         role="img"
         aria-label={t('plan.chartLabel')}
+        // Lowercase: Preact sets SVG attributes verbatim and SVG attribute names are case-sensitive.
+        tabindex={0}
         onPointerLeave={() => setSelected(null)}
+        onKeyDown={(e) => {
+          const i = selected ? hours.indexOf(selected) : -1
+          const next = {
+            ArrowRight: i + 1,
+            ArrowLeft: i < 0 ? hours.length - 1 : i - 1,
+            Home: 0,
+            End: hours.length - 1,
+          }[e.key]
+          const hour = next === undefined ? undefined : hours[next]
+          if (!hour) return
+          e.preventDefault()
+          setSelected(hour)
+        }}
       >
         {nightRuns(hours).map(([from, to]) => (
           <rect
@@ -103,7 +122,7 @@ export function PlanChart({ plan }: { plan: Plan }) {
               <path
                 d={barPath(x + 1, band - 2, y(0), y(d))}
                 class={d >= 0 ? 'fill-drier' : 'fill-wetter'}
-                opacity={selected && selected !== h ? 0.5 : 1}
+                opacity={selected && selected.time !== h.time ? 0.5 : 1}
               />
               {(h === plan.best || also.has(h)) && (
                 <path

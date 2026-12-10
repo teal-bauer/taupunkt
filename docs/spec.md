@@ -147,7 +147,8 @@ the hourly outdoor forecast, and `now`.
 Our own design. Every stored value is validated with a zod schema on read.
 
 - `Settings`: locale (`de` | `en`), theme (`system` | `light` | `dark`), place (name, country,
-  latitude, longitude), notification preference (off | in-app), reminders on/off.
+  latitude, longitude), notification preference (off | in-app), reminders on/off, install offer
+  declined.
 - `Room`: id, name, floor area m², ceiling height m (volume = area × height), wall class, measured
   surface temperature (optional), calibration factor f, last indoor measurement (T, RH, time).
 - First-run room **(derived)**: 40 m³ (16 m² × 2.5 m), standard wall, calibration factor 1.0, name
@@ -312,7 +313,29 @@ calibration and the reminder counter.
   permission is shown next to the switch. System notifications go through the service worker
   registration when one exists (required on Android), otherwise through `new Notification`.
 
-## 13. Open questions
+## 13. Offline, installation and accessibility (M9)
+
+- Service worker (`src/sw.ts`, `vite-plugin-pwa` in `injectManifest` mode): precaches the app shell
+  only (HTML, JS, CSS, icons, manifest), keyed by the build's content hashes and revisions, and
+  removes outdated precaches. It does not cache weather requests or `places.json` at runtime; the
+  forecast cache and backoff of section 9 stay the only cache for weather. A new build activates at
+  once and the page reloads; session state is in `localStorage`, so a running timer survives.
+- No push, background sync or periodic sync. Reminders and the timer run only while the app is
+  open, as section 12 and the settings say.
+- Notifications go through `registration.showNotification` when a registration exists, otherwise
+  `new Notification`. Clicking one focuses an open app window, or opens one, at `#now`.
+- Manifest: name Taupunkt, German description, `start_url` `./#now`, standalone, own icon (window
+  with an open sash and a drop, `assets/icon.svg`, rendered by `scripts/render-icons.sh`).
+- Install offer: when the browser fires `beforeinstallprompt`, the Now screen shows a card with
+  "Installieren" and "Nicht jetzt". "Nicht jetzt" sets `installDismissed` and the card does not come
+  back; Settings shows an "App" section with the install button whenever the browser offers it.
+- Accessibility: after navigating between screens, focus moves to the screen's first heading. The
+  plan chart is focusable; arrow keys, Home and End select hours, and the selected hour is read from
+  a polite live region. Timer completion and reminders appear in an always-present `role="alert"`
+  region. The only transition (timer bar) is off with reduced motion. Automated axe checks run on
+  every screen in light and dark (`e2e/a11y.spec.ts`), which covers colour contrast.
+
+## 14. Open questions
 
 None. The two plan questions raised during M1 (best-hour shape, night-risk hour set) were answered
 by the analysis side and are settled in section 6; the answers are recorded as **derived** in the

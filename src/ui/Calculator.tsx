@@ -100,12 +100,10 @@ export function Calculator() {
 
 function Row({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div class="py-2">
-      <div class="flex items-baseline justify-between gap-4">
-        <dt>{label}</dt>
-        <dd class="text-lg font-semibold">{value}</dd>
-      </div>
-      {note && <p class="text-mute text-sm">{note}</p>}
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 py-2">
+      <dt>{label}</dt>
+      <dd class="text-lg font-semibold">{value}</dd>
+      {note && <dd class="text-mute w-full text-sm">{note}</dd>}
     </div>
   )
 }

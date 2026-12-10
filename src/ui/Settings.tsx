@@ -1,10 +1,11 @@
 import type { ComponentChildren } from 'preact'
-import { useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { T_MAX, T_MIN } from '../domain/psychro'
 import type { WallClass } from '../domain/wall'
 import { applyImport, ImportError, parseImport, type BackupData } from '../data/backup'
 import type { Room } from '../data/model'
 import { fromUnit, number, toUnit } from './format'
+import { install, installPrompt } from './install'
 import { Section } from './parts'
 import { PlaceSearch } from './PlaceSearch'
 import {
@@ -56,6 +57,14 @@ export function Settings() {
         </Field>
       </Section>
       <ImportSection />
+      {installPrompt.value && (
+        <Section title={t('settings.appTitle')}>
+          <p>{t('install.body')}</p>
+          <button type="button" class="button" onClick={() => void install()}>
+            {t('install.action')}
+          </button>
+        </Section>
+      )}
       <Section title={t('settings.aboutTitle')}>
         <p>{t('settings.about')}</p>
         <ul class="text-mute list-disc space-y-1 pl-5">
@@ -375,6 +384,8 @@ function ImportSection() {
   const [pending, setPending] = useState<BackupData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
+  const confirmButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => confirmButton.current?.focus(), [pending])
 
   const read = async (file: File | undefined) => {
     setError(null)
@@ -405,8 +416,13 @@ function ImportSection() {
         </p>
       )}
       {pending && (
-        <div class="border-line space-y-2 rounded-md border p-3" role="alertdialog">
-          <p>
+        <div
+          class="border-line space-y-2 rounded-md border p-3"
+          role="alertdialog"
+          aria-labelledby="import-confirm"
+          onKeyDown={(e) => e.key === 'Escape' && setPending(null)}
+        >
+          <p id="import-confirm">
             {t('settings.importConfirm', {
               rooms: pending.rooms.length,
               entries: pending.log.length,
@@ -416,6 +432,7 @@ function ImportSection() {
             <button
               type="button"
               class="button"
+              ref={confirmButton}
               onClick={() => {
                 applyImport(repos, pending)
                 reloadAll()

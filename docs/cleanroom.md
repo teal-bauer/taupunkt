@@ -76,7 +76,7 @@ section 4), **own** (our design decision).
 | 5            | wall classes 0.55 / 0.65 / 0.80, measured mode                                                                                                           | derived                                                   | 2026-12-10 |
 | 6            | plan window, candidate rule, daytime preference, night risk                                                                                              | derived                                                   | 2026-12-10 |
 | 6            | best = driest daytime candidate (any hour only as fallback); also-good = up to 2 further daytime candidates; night risk = every night hour of the window | derived (answered by the analysis side)                   | 2026-12-10 |
-| 7-12         | data model, storage, weather client, places, screens, reminders                                                                                          | own, within `PLAN.md` sections 5-7                        | 2026-12-10 |
+| 7-13         | data model, storage, weather client, places, screens, reminders, PWA and accessibility                                                                   | own, within `PLAN.md` sections 5-7                        | 2026-12-10 |
 | 7            | first-run room 40 m³ (16 m² × 2.5 m)                                                                                                                     | derived                                                   | 2026-12-10 |
 | 11           | weekly summary: 7-day inclusive window, humid hours time-weighted per room, 12 h cap, strict `>`, floored                                                | derived (answered by the analysis side)                   | 2026-12-10 |
 
@@ -108,3 +108,6 @@ section 4), **own** (our design decision).
   cap, strict comparison, floored), as specified by the analysis side.
 - 2026-12-10: M8 rooms, airing timer, post-airing calibration, in-app reminders and the settings
   screen (`src/domain/airing.ts`, `src/domain/reminder.ts`, `src/ui/`); wording and layout our own.
+- 2026-12-10: M9 service worker, manifest, install offer and accessibility fixes (`src/sw.ts`,
+  `src/ui/install.ts`, `src/ui/InstallOffer.tsx`); app icon drawn for this project
+  (`assets/icon.svg`); wording own.

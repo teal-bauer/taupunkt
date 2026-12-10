@@ -33,6 +33,8 @@ export const settingsSchema = z.object({
   /** Indoor RH above which hours count as humid in the weekly summary. */
   humidThreshold: z._default(finite().check(z.gte(1), z.lte(100)), 60),
   activeRoomId: z._default(z.nullable(z.string()), null),
+  /** The install offer on the Now screen was declined; Settings still offers it. */
+  installDismissed: z._default(z.boolean(), false),
 })
 export type Settings = z.infer<typeof settingsSchema>
 

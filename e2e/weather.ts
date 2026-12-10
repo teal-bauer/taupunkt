@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { BrowserContext, Page } from '@playwright/test'
 
 const HOUR = 3_600_000
 const berlinHour = (time: number) =>
@@ -17,7 +17,7 @@ const berlinHour = (time: number) =>
  * hour of each forecast hour.
  */
 export async function mockOpenMeteo(
-  page: Page,
+  page: Page | BrowserContext,
   hourly: (localHour: number) => { t: number; rh: number; pop?: number },
   now = Date.now(),
 ) {
@@ -38,4 +38,14 @@ export async function mockOpenMeteo(
       headers: { 'Access-Control-Allow-Origin': '*' },
     })
   })
+}
+
+/** First run: pick Leipzig and enter indoor air that gives an `open` verdict for 3 °C / 80 %. */
+export async function setUpLeipzig(page: Page) {
+  await page.getByLabel('Ort suchen').fill('Leipzig')
+  await page.getByRole('button', { name: /^Leipzig/ }).click()
+  await page.getByLabel(/Temperatur/).fill('21')
+  await page.getByLabel(/Luftfeuchte/).fill('65')
+  await page.getByRole('button', { name: 'Werte übernehmen' }).click()
+  await page.getByRole('heading', { name: 'Jetzt lüften' }).waitFor()
 }

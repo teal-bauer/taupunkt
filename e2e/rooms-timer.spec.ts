@@ -67,7 +67,7 @@ test('timer: countdown, completion notice, airing logged, calibration learned', 
   await page.clock.fastForward(5 * MIN + 2000)
   await expect(page.getByRole('heading', { name: 'Zeit um' })).toBeVisible()
   await expect(
-    page.getByRole('status').filter({ hasText: 'Schließ jetzt die Fenster' }),
+    page.getByRole('alert').filter({ hasText: 'Schließ jetzt die Fenster' }),
   ).toBeVisible()
 
   await page.getByRole('button', { name: 'Fenster geschlossen' }).click()
@@ -91,7 +91,7 @@ test('reminder appears during the best hour once enabled', async ({ page }) => {
   await page.getByRole('link', { name: 'Einstellungen' }).click()
   await page.getByLabel('An gute Zeiten zum Lüften erinnern').check()
   await page.clock.fastForward(61_000)
-  await expect(page.getByRole('status').filter({ hasText: 'Gute Zeit zum Lüften' })).toBeVisible()
+  await expect(page.getByRole('alert').filter({ hasText: 'Gute Zeit zum Lüften' })).toBeVisible()
   await page.getByRole('button', { name: 'Ausblenden' }).click()
   await page.clock.fastForward(5 * MIN)
   await expect(page.getByText('Gute Zeit zum Lüften')).toHaveCount(0)
@@ -125,5 +125,7 @@ test('import replaces data after confirmation', async ({ page }) => {
     mimeType: 'application/json',
     buffer: Buffer.from('{"format":"other"}'),
   })
-  await expect(page.getByRole('alert')).toHaveText('Die Datei ist keine Taupunkt-Sicherung.')
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'Die Datei ist keine Taupunkt-Sicherung.' }),
+  ).toBeVisible()
 })

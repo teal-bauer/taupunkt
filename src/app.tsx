@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { Calculator } from './ui/Calculator'
+import { InstallOffer } from './ui/InstallOffer'
 import { Log } from './ui/Log'
 import { Nav } from './ui/Nav'
 import { Now } from './ui/Now'
@@ -39,6 +40,21 @@ export function App() {
 
   useEffect(() => startBackgroundChecks(), [])
 
+  // After navigating, move focus to the new screen's first heading so keyboard and screen reader
+  // users land on the content instead of staying in the navigation bar.
+  const main = useRef<HTMLElement>(null)
+  const firstScreen = useRef(true)
+  useEffect(() => {
+    if (firstScreen.current) {
+      firstScreen.current = false
+      return
+    }
+    const heading = main.current?.querySelector('h2')
+    heading?.setAttribute('tabindex', '-1')
+    heading?.focus()
+    window.scrollTo(0, 0)
+  }, [screen.value])
+
   useEffect(() => {
     void refreshForecast()
     const timer = setInterval(() => void refreshForecast(), REFRESH_EVERY)
@@ -75,22 +91,27 @@ export function App() {
           </a>
         </div>
       </header>
-      <main class="space-y-8">
+      <div
+        class={
+          notice.value
+            ? 'border-open bg-pane sticky top-2 z-10 mb-6 flex items-start gap-3 rounded-md border-2 px-3 py-2 print:hidden'
+            : undefined
+        }
+      >
+        <p class="flex-1" role="alert">
+          {notice.value && t(notice.value.key, notice.value.vars)}
+        </p>
+        {notice.value && (
+          <button type="button" class="button-quiet" onClick={() => (notice.value = null)}>
+            {t('notice.dismiss')}
+          </button>
+        )}
+      </div>
+      <main ref={main} class="space-y-8">
         {storageProblem.value && (
           <p class="border-warn text-warn rounded-md border px-3 py-2" role="alert">
             {t(storageProblem.value === 'full' ? 'storage.full' : 'storage.invalid')}
           </p>
-        )}
-        {notice.value && (
-          <div
-            class="border-open flex items-start gap-3 rounded-md border-2 px-3 py-2"
-            role="status"
-          >
-            <p class="flex-1">{t(notice.value.key, notice.value.vars)}</p>
-            <button type="button" class="button-quiet" onClick={() => (notice.value = null)}>
-              {t('notice.dismiss')}
-            </button>
-          </div>
         )}
         {changingPlace ? (
           <section class="space-y-3">
@@ -109,7 +130,10 @@ export function App() {
         ) : screen.value === 'calculator' ? (
           <Calculator />
         ) : (
-          <Now />
+          <>
+            <Now />
+            <InstallOffer />
+          </>
         )}
       </main>
       <Nav />

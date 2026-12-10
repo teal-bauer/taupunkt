@@ -35,6 +35,7 @@ describe('Repository', () => {
         reminders: false,
         humidThreshold: 60,
         activeRoomId: null,
+        installDismissed: false,
       },
     })
     expect(repos.rooms.read().value).toEqual([])

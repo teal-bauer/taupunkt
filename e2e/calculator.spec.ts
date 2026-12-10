@@ -7,10 +7,10 @@ test('calculator gives dew point, mould limit and surface warnings', async ({ pa
   await page.getByRole('navigation').getByRole('link', { name: 'Rechner' }).click()
   await expect(page).toHaveURL(/#calculator$/)
 
-  const results = page.getByRole('definition')
-  await expect(results.nth(0)).toHaveText('9,3 °C')
-  await expect(results.nth(1)).toHaveText('12,6 °C')
-  await expect(results.nth(2)).toHaveText('8,6 g/m³')
+  const value = (term: string) => page.getByRole('term').filter({ hasText: term }).locator('+ dd')
+  await expect(value('Taupunkt')).toHaveText('9,3 °C')
+  await expect(value('Schimmelgrenze')).toHaveText('12,6 °C')
+  await expect(value('Wasser pro Kubikmeter')).toHaveText('8,6 g/m³')
 
   await page.getByLabel(/Oberflächentemperatur/).fill('12')
   await expect(
@@ -22,7 +22,9 @@ test('calculator gives dew point, mould limit and surface warnings', async ({ pa
   await expect(page.getByText(/Dort schlägt sich Wasser nieder/)).toBeVisible()
 
   await page.getByLabel(/Relative Luftfeuchte/).fill('120')
-  await expect(page.getByRole('alert')).toContainText('Luftfeuchte von 1 bis 100 %')
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'Luftfeuchte von 1 bis 100 %' }),
+  ).toBeVisible()
 
   await page.goBack()
   await expect(page.getByRole('heading', { name: /Für welchen Ort/ })).toBeVisible()

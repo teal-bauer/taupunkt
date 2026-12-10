@@ -20,6 +20,17 @@
   DIN EN ISO 13788.
 - Airing duration ranges: ventilation guidance of the Umweltbundesamt and co2online.
 
+## Software
+
+- UI and state: [Preact](https://preactjs.com/) and
+  [@preact/signals](https://github.com/preactjs/signals), MIT licence. Styling:
+  [Tailwind CSS](https://tailwindcss.com/), MIT licence. Validation: [Zod](https://zod.dev/), MIT
+  licence.
+- Offline support: [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) and
+  [Workbox](https://github.com/GoogleChrome/workbox), MIT licence.
+- Accessibility tests (development only): [axe-core](https://github.com/dequelabs/axe-core),
+  MPL 2.0.
+
 ## Behavioural parity
 
 Taupunkt reproduces the observable behaviour of the Android app Fensto: the airing decision
