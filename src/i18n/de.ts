@@ -2,6 +2,18 @@ export const de = {
   'app.name': 'Taupunkt',
   'nav.label': 'Bereiche',
   'nav.now': 'Jetzt',
+  'nav.calculator': 'Rechner',
+
+  'calc.title': 'Taupunktrechner',
+  'calc.dewPointNote': 'Flächen, die kälter sind, werden nass.',
+  'calc.mouldLimit': 'Schimmelgrenze',
+  'calc.mouldLimitNote':
+    'Unter dieser Oberflächentemperatur liegt die Feuchte an der Fläche bei 80 % oder mehr.',
+  'calc.vapourPressure': 'Dampfdruck',
+  'calc.saturationPressure': 'Sättigungsdampfdruck',
+  'calc.surfaceTitle': 'Oberfläche prüfen',
+  'calc.surfaceTemperature': 'Oberflächentemperatur ({unit})',
+  'calc.surfaceRh': 'An dieser Oberfläche hat die Luft {rh} % relative Feuchte.',
 
   'place.intro': 'Für welchen Ort soll die Außenluft geprüft werden?',
   'place.searchLabel': 'Ort suchen',

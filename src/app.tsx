@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'preact/hooks'
+import { Calculator } from './ui/Calculator'
+import { Nav } from './ui/Nav'
 import { Now } from './ui/Now'
 import { PlaceSearch } from './ui/PlaceSearch'
+import { screen } from './ui/router'
 import { locale, refreshForecast, settings, storageProblem, t } from './ui/state'
 
 const REFRESH_EVERY = 5 * 60_000
@@ -42,7 +45,7 @@ export function App() {
   }, [place?.lat, place?.lon, provider])
 
   return (
-    <div class="mx-auto max-w-xl px-4 pt-4 pb-12">
+    <div class="mx-auto max-w-xl px-4 pt-4 pb-24">
       <header class="mb-6 flex items-baseline justify-between gap-4">
         <h1 class="text-xl font-bold tracking-tight">{t('app.name')}</h1>
         {place && !changingPlace && (
@@ -67,10 +70,13 @@ export function App() {
             <h2 class="text-lg font-semibold">{t('place.change')}</h2>
             <PlaceSearch onDone={() => setChangingPlace(false)} />
           </section>
+        ) : screen.value === 'calculator' ? (
+          <Calculator />
         ) : (
           <Now />
         )}
       </main>
+      <Nav />
     </div>
   )
 }

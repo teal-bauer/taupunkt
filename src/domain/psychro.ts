@@ -43,3 +43,18 @@ export function relativeHumidityFromDewPoint(t: number, td: number): number {
   const e = 6.112 * Math.exp((17.62 * td) / (243.12 + td))
   return Math.min(100, (100 * e) / saturationVapourPressure(t))
 }
+
+/**
+ * Temperature at which the saturation vapour pressure equals `e` (hPa), using the same water/ice
+ * branches as `saturationVapourPressure`.
+ */
+export function saturationTemperature(e: number): number {
+  const g = Math.log(e / 6.112)
+  const overWater = (243.12 * g) / (17.62 - g)
+  return overWater >= 0 ? overWater : (272.62 * g) / (22.46 - g)
+}
+
+/** Surface temperature at which the air at the surface reaches `limit` % RH (mould criterion). */
+export function surfaceLimitTemperature(air: Air, limit = 80): number {
+  return saturationTemperature((vapourPressure(air) * 100) / limit)
+}

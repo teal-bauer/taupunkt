@@ -226,6 +226,16 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
   threshold), JSON/CSV export, print stylesheet.
 - **Calculator**: T + RH to dew point, absolute humidity, vapour pressure, plus the surface
   condensation and 80 % mould lines for a given surface temperature.
+  - Inputs: air temperature and RH (prefilled from the active room's last reading, else 20 °C and
+    50 %), optional surface temperature. Results update while typing; invalid input shows a hint.
+  - Results: dew point ("surfaces colder than this get wet"), mould limit temperature (the surface
+    temperature at which the air at the surface reaches 80 % RH: es(θ80) = e / 0.8, inverted over
+    water at or above 0 °C and over ice below, matching section 5), absolute humidity, vapour
+    pressure and saturation vapour pressure.
+  - With a surface temperature: RH at that surface (section 5, capped at 100 %) and the mould or
+    condensation warning.
+- Navigation: a bottom bar with the screens built so far; the screen is kept in the URL hash
+  (`#now`, `#calculator`, `#plan`, `#log`, `#settings`) so the browser back button works.
 - **Settings**: place, rooms, theme, language, notifications, data export/import, credits.
 
 ## 12. Timer and reminders (M8)

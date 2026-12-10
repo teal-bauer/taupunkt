@@ -3,7 +3,9 @@ import {
   absoluteHumidity,
   dewPoint,
   relativeHumidityFromDewPoint,
+  saturationTemperature,
   saturationVapourPressure,
+  surfaceLimitTemperature,
   vapourPressure,
 } from './psychro'
 
@@ -84,5 +86,21 @@ describe('relativeHumidityFromDewPoint', () => {
 
   it('caps at 100 % when the dew point exceeds the temperature', () => {
     expect(relativeHumidityFromDewPoint(5, 6)).toBe(100)
+  })
+})
+
+describe('saturationTemperature and surfaceLimitTemperature', () => {
+  it('inverts saturationVapourPressure on both branches', () => {
+    for (const t of [-25, -5, -0.5, 0, 12.3, 40]) {
+      expect(saturationTemperature(saturationVapourPressure(t))).toBeCloseTo(t, 9)
+    }
+  })
+
+  it('gives the surface temperature where surface RH reaches the limit', () => {
+    const air = { t: 20, rh: 50 }
+    const theta = surfaceLimitTemperature(air)
+    expect((100 * vapourPressure(air)) / saturationVapourPressure(theta)).toBeCloseTo(80, 9)
+    expect(theta).toBeGreaterThan(dewPoint(air))
+    expect(surfaceLimitTemperature(air, 100)).toBeCloseTo(dewPoint(air), 9)
   })
 })

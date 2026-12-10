@@ -4,6 +4,18 @@ export const en: Record<keyof typeof de, string> = {
   'app.name': 'Taupunkt',
   'nav.label': 'Sections',
   'nav.now': 'Now',
+  'nav.calculator': 'Calculator',
+
+  'calc.title': 'Dew point calculator',
+  'calc.dewPointNote': 'Surfaces colder than this get wet.',
+  'calc.mouldLimit': 'Mould limit',
+  'calc.mouldLimitNote':
+    'Below this surface temperature the humidity at the surface reaches 80 % or more.',
+  'calc.vapourPressure': 'Vapour pressure',
+  'calc.saturationPressure': 'Saturation vapour pressure',
+  'calc.surfaceTitle': 'Check a surface',
+  'calc.surfaceTemperature': 'Surface temperature ({unit})',
+  'calc.surfaceRh': 'At this surface the air has {rh} % relative humidity.',
 
   'place.intro': 'Which place should the outdoor air be checked for?',
   'place.searchLabel': 'Search for a place',

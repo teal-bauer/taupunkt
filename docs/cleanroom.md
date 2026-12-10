@@ -96,3 +96,5 @@ section 4), **own** (our design decision).
   the artefact inventory copied in as `docs/cleanroom-artifacts.md`.
 - 2026-12-10: M4 Now screen, i18n (de/en, newly written), app state and E2E tests. UI design and
   colour scheme are our own (cool mineral palette, window-sash verdict icon).
+- 2026-12-10: M5 calculator and navigation. Mould-limit temperature is the inversion of the public
+  Magnus formulas (section 5 criterion); no input from the original.
