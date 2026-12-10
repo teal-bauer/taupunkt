@@ -269,13 +269,43 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
 - Navigation: a bottom bar with the screens built so far; the screen is kept in the URL hash
   (`#now`, `#calculator`, `#plan`, `#log`, `#settings`) so the browser back button works.
 - **Settings**: place, rooms, theme, language, notifications, data export/import, credits.
+  - Reached from a gear link in the header (`#settings`), so the bottom bar keeps four entries.
+  - Rooms: list with add, edit and delete (the last room cannot be deleted). Fields: name, floor
+    area (m²), ceiling height (m), coldest-wall class (section 5), measured surface temperature
+    (shown for the `measured` class), calibration factor (shown, with a reset to 1.0). With more
+    than one room, the Now screen shows a room picker; the choice is `settings.activeRoomId`.
+  - Also: place (opens the place search), weather source, theme, language, temperature unit,
+    notifications and reminders, humidity threshold for the log summary, JSON import (validated,
+    replaces data after confirmation), credits and licences.
 
-## 12. Timer and reminders (M8)
+## 12. Timer, calibration and reminders (M8)
 
-The timer is prefilled with the recommended minutes and notifies on completion through the
-Notifications API when permitted, otherwise in-app. Reminders are evaluated only while the app is
-open: at most 3 per day, 07:00-21:59, only when the current hour is a best hour with verdict `open`.
-The UI states that closed-app reminders are not possible on the web.
+Session state that is not exported lives under `dp:v1:session`: the running timer, a pending
+calibration and the reminder counter.
+
+- Timer: started from the verdict panel when the verdict is `open` or `short`, with the
+  recommended minutes. It stores the room, start time, planned minutes and the indoor and outdoor
+  air at the start, so it survives a reload. The panel shows a countdown. At the planned time it
+  notifies once (system notification when enabled and permitted, otherwise an in-app message) and
+  asks to close the window. "Fenster geschlossen" ends it at any time and logs an `airing` entry:
+  actual minutes = elapsed time rounded to whole minutes; litres = estimate (section 4, room volume
+  and calibration factor, dRho from the stored start air) prorated by elapsed / planned; verdict
+  and both airs from the start. "Abbrechen" discards it without a log entry.
+- Calibration: ending an airing stores a pending calibration with the room, end time, indoor air at
+  the start and the uncalibrated expected litres (same proration). The next indoor reading of that
+  room within 2 hours of the end is the post-airing measurement: observed litres = drop in absolute
+  humidity from the start reading to this reading times the volume, and the room's factor is
+  updated by section 4. The pending calibration is then cleared; later readings do not count.
+  _(Which reading counts, and the 2-hour limit, are our choice, reported for review.)_
+- Reminders: evaluated each minute while the app is open and reminders are on. A reminder fires
+  when the current forecast hour is daytime, has verdict `open`, and is the plan's best or an
+  also-good hour; at most once per hour slot and at most 3 per place-local day. It is shown in the
+  app and, when notifications are enabled and permitted, as a system notification. The settings
+  state that reminders only work while the app is open. _(Best plus also-good is our choice,
+  reported for review.)_
+- Notifications: the setting `inApp` requests browser permission when switched on; a denied
+  permission is shown next to the switch. System notifications go through the service worker
+  registration when one exists (required on Android), otherwise through `new Notification`.
 
 ## 13. Open questions
 

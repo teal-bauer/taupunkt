@@ -1,5 +1,5 @@
 import { currentHour } from '../domain/forecast'
-import { buildPlan, type NightRisk } from '../domain/plan'
+import { buildPlan, type ForecastHour } from '../domain/plan'
 import { absoluteHumidity, dewPoint, type Air } from '../domain/psychro'
 import { recommendedMinutes } from '../domain/duration'
 import { decide, type VerdictResult } from '../domain/verdict'
@@ -10,6 +10,8 @@ import { dateTime, number, temperature } from './format'
 import { IndoorForm } from './IndoorForm'
 import { NightRiskCard, Section, WallWarning } from './parts'
 import { PlaceSearch } from './PlaceSearch'
+import { RoomPicker } from './RoomPicker'
+import { TimerPanel } from './TimerPanel'
 import {
   activeRoom,
   forecast,
@@ -17,7 +19,9 @@ import {
   locale,
   now,
   refreshForecast,
+  session,
   settings,
+  startTimer,
   t,
 } from './state'
 import { SOURCES } from './sources'
@@ -46,42 +50,26 @@ export function Now() {
   const outdoor = hour?.outdoor ?? null
   const fmtT = (c: number) => temperature(locale.value, c, unit)
 
-  let advice: {
-    result: VerdictResult
-    minutes: number
-    wall: WallResult
-    nightRisk: NightRisk | null
-  } | null = null
-  if (room && indoor && hour && snapshot) {
-    const wallSetting = {
-      wallClass: room.wallClass,
-      measuredSurfaceT: room.measuredSurfaceT ?? undefined,
-    }
-    advice = {
-      result: decide({
-        indoor,
-        outdoor: hour.outdoor,
-        precipitationProbability: hour.precipitationProbability,
-      }),
-      minutes: recommendedMinutes(hour.outdoor),
-      wall: checkWall({ ...wallSetting, indoor, outdoorT: hour.outdoor.t }),
-      nightRisk: buildPlan({ now: now.value, indoor, wall: wallSetting, forecast: snapshot.hours })
-        .nightRisk,
-    }
-  }
+  const advice =
+    room && indoor && hour && snapshot
+      ? adviseNow(room, indoor, hour.outdoor, hour.precipitationProbability, snapshot.hours)
+      : null
 
   return (
     <>
       <WeatherStatus />
-      {advice && room && (
+      <TimerPanel />
+      {advice && room && !session.value.timer && (
         <VerdictPanel
           result={advice.result}
           minutes={advice.minutes}
           room={room}
           rainProbability={hour?.precipitationProbability ?? 0}
+          onStart={() => startTimer(advice.start)}
         />
       )}
       <Section title={t('indoor.title')}>
+        <RoomPicker />
         <IndoorForm key={room?.id} />
       </Section>
       {outdoor && <AirTable indoor={indoor} outdoor={outdoor} />}
@@ -96,6 +84,25 @@ export function Now() {
       )}
     </>
   )
+}
+
+function adviseNow(
+  room: Room,
+  indoor: Air,
+  outdoor: Air,
+  precipitationProbability: number | undefined,
+  hours: ForecastHour[],
+) {
+  const wall = { wallClass: room.wallClass, measuredSurfaceT: room.measuredSurfaceT ?? undefined }
+  const result = decide({ indoor, outdoor, precipitationProbability })
+  const minutes = recommendedMinutes(outdoor)
+  return {
+    result,
+    minutes,
+    wall: checkWall({ ...wall, indoor, outdoorT: outdoor.t }),
+    nightRisk: buildPlan({ now: now.value, indoor, wall, forecast: hours }).nightRisk,
+    start: { indoor, outdoor, verdict: result.verdict, minutes },
+  }
 }
 
 function WeatherStatus() {
@@ -131,11 +138,13 @@ function VerdictPanel({
   minutes,
   room,
   rainProbability,
+  onStart,
 }: {
   result: VerdictResult
   minutes: number
   room: Room
   rainProbability: number
+  onStart: () => void
 }) {
   const litres = estimateLitres(result.deltaRho, room.area * room.height, room.calibration)
   return (
@@ -157,6 +166,11 @@ function VerdictPanel({
       )}
       {result.rain && (
         <p class="text-warn font-medium">{t('rain.note', { p: Math.round(rainProbability) })}</p>
+      )}
+      {result.verdict !== 'keepShut' && (
+        <button type="button" class="button" onClick={onStart}>
+          {t('timer.start', { n: minutes })}
+        </button>
       )}
     </section>
   )

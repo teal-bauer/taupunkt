@@ -90,3 +90,33 @@ export const forecastSnapshotSchema = z.object({
   hours: z.array(forecastHourSchema),
 })
 export type ForecastSnapshot = z.infer<typeof forecastSnapshotSchema>
+
+export const sessionSchema = z.object({
+  timer: z._default(
+    z.nullable(
+      z.object({
+        roomId: z.string(),
+        startedAt: finite(),
+        plannedMinutes: finite().check(z.gt(0)),
+        indoor: airSchema,
+        outdoor: airSchema,
+        verdict: z.enum(['open', 'short', 'keepShut']),
+        notified: z.boolean(),
+      }),
+    ),
+    null,
+  ),
+  calibration: z._default(
+    z.nullable(
+      z.object({ roomId: z.string(), endedAt: finite(), indoor: airSchema, expected: finite() }),
+    ),
+    null,
+  ),
+  reminders: z._default(z.object({ day: z.string(), count: z.int(), lastSlot: finite() }), () => ({
+    day: '',
+    count: 0,
+    lastSlot: 0,
+  })),
+})
+export type Session = z.infer<typeof sessionSchema>
+export type Timer = NonNullable<Session['timer']>

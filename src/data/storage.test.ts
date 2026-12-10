@@ -39,6 +39,11 @@ describe('Repository', () => {
     })
     expect(repos.rooms.read().value).toEqual([])
     expect(repos.forecast.read().value).toBeNull()
+    expect(repos.session.read().value).toEqual({
+      timer: null,
+      calibration: null,
+      reminders: { day: '', count: 0, lastSlot: 0 },
+    })
   })
 
   it('round-trips a value in a versioned envelope', () => {

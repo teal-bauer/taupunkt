@@ -6,7 +6,9 @@ import {
   settingsSchema,
   type ForecastSnapshot,
   type LogEntry,
+  sessionSchema,
   type Room,
+  type Session,
   type Settings,
 } from './model'
 
@@ -111,6 +113,7 @@ export const KEYS = {
   rooms: 'dp:v1:rooms',
   log: 'dp:v1:log',
   forecast: 'dp:v1:cache:forecast',
+  session: 'dp:v1:session',
 } as const
 
 export const LOG_CAP = 5000
@@ -140,6 +143,12 @@ export function createRepositories(store: KeyValueStore) {
       version: 1,
       schema: z.nullable(forecastSnapshotSchema),
       defaults: () => null,
+    }),
+    session: new Repository<Session>(store, {
+      key: KEYS.session,
+      version: 1,
+      schema: sessionSchema,
+      defaults: () => sessionSchema.parse({}),
     }),
   }
 }

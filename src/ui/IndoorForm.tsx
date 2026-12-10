@@ -1,7 +1,16 @@
 import { useState } from 'preact/hooks'
 import { T_MAX, T_MIN } from '../domain/psychro'
 import { clock, fromUnit, number, temperature, toUnit } from './format'
-import { activeRoom, locale, recordIndoor, settings, t } from './state'
+import {
+  activeRoom,
+  CALIBRATION_WINDOW,
+  locale,
+  now,
+  recordIndoor,
+  session,
+  settings,
+  t,
+} from './state'
 
 const parse = (s: string) => Number(s.replace(',', '.'))
 
@@ -11,6 +20,11 @@ export function IndoorForm() {
   const [temp, setTemp] = useState(last ? number(locale.value, toUnit(last.indoor.t, unit)) : '')
   const [rh, setRh] = useState(last ? String(Math.round(last.indoor.rh)) : '')
   const [invalid, setInvalid] = useState(false)
+  const pending = session.value.calibration
+  const calibrating =
+    pending?.roomId === activeRoom.value?.id &&
+    pending !== null &&
+    now.value - pending.endedAt <= CALIBRATION_WINDOW
 
   const submit = (e: Event) => {
     e.preventDefault()
@@ -24,6 +38,7 @@ export function IndoorForm() {
   return (
     <form onSubmit={submit} class="space-y-3" noValidate>
       {!last && <p>{t('indoor.prompt')}</p>}
+      {calibrating && <p class="text-sm">{t('indoor.calibrate')}</p>}
       <div class="grid grid-cols-2 gap-3">
         <label class="block">
           <span class="text-mute mb-1 block text-sm">

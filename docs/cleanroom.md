@@ -106,3 +106,5 @@ section 4), **own** (our design decision).
   share line, following the parity list from the analysis side; wording and layout are our own.
 - 2026-12-10: weekly humid-hours rule corrected to the derived time-weighted per-room rule (12 h
   cap, strict comparison, floored), as specified by the analysis side.
+- 2026-12-10: M8 rooms, airing timer, post-airing calibration, in-app reminders and the settings
+  screen (`src/domain/airing.ts`, `src/domain/reminder.ts`, `src/ui/`); wording and layout our own.

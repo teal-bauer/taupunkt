@@ -1,8 +1,8 @@
 import type { MessageKey } from '../i18n'
-import { screen, SCREENS, type Screen } from './router'
+import { screen, SCREENS } from './router'
 import { t } from './state'
 
-const LABEL: Record<Screen, MessageKey> = {
+const LABEL: Record<(typeof SCREENS)[number], MessageKey> = {
   now: 'nav.now',
   plan: 'nav.plan',
   log: 'nav.log',
