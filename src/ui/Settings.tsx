@@ -67,6 +67,7 @@ export function Settings() {
       )}
       <Section title={t('settings.aboutTitle')}>
         <p>{t('settings.about')}</p>
+        <p class="text-mute tabular-nums">{t('settings.version', { v: __APP_VERSION__ })}</p>
         <ul class="text-mute list-disc space-y-1 pl-5">
           <li>{t('settings.creditWeather')}</li>
           <li>{t('settings.creditPlaces')}</li>

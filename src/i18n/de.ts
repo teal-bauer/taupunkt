@@ -227,6 +227,7 @@ export const de = {
   'settings.aboutTitle': 'Über Taupunkt',
   'settings.about':
     'Taupunkt ist kostenlos, ohne Werbung, ohne Konto und ohne Tracking. Alle Daten bleiben in diesem Browser.',
+  'settings.version': 'Version {v}',
   'settings.creditWeather':
     'Wetterdaten: Open-Meteo.com bzw. Deutscher Wetterdienst über Bright Sky, jeweils CC BY 4.0.',
   'settings.creditPlaces': 'Orte: GeoNames (geonames.org), CC BY 4.0.',

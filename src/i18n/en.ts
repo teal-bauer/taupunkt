@@ -223,6 +223,7 @@ export const en: Record<keyof typeof de, string> = {
   'settings.aboutTitle': 'About Taupunkt',
   'settings.about':
     'Taupunkt is free, with no ads, no account and no tracking. All data stays in this browser.',
+  'settings.version': 'Version {v}',
   'settings.creditWeather':
     'Weather data: Open-Meteo.com or the German Weather Service via Bright Sky, both CC BY 4.0.',
   'settings.creditPlaces': 'Places: GeoNames (geonames.org), CC BY 4.0.',

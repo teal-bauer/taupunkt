@@ -111,3 +111,5 @@ section 4), **own** (our design decision).
 - 2026-12-10: M9 service worker, manifest, install offer and accessibility fixes (`src/sw.ts`,
   `src/ui/install.ts`, `src/ui/InstallOffer.tsx`); app icon drawn for this project
   (`assets/icon.svg`); wording own.
+- 2026-12-10: M10 release prep: version 0.1.0 in Settings, README screenshots generated from our own
+  build (`screenshots/readme.spec.ts`), CI workflow, manual test matrix, second name check.

@@ -5,7 +5,39 @@ whether airing now dries the room, for how long, and when the coming 24 hours of
 chances. It also checks the coldest wall for condensation and mould risk.
 
 Static single-page app: no account, no backend, no tracking. State stays in the browser's
-`localStorage`; the only network requests are the weather forecast and the place list.
+`localStorage`; the only network requests are the weather forecast and the place list. German and
+English, light and dark, installable and usable offline.
+
+| Now                                                | Plan                                                 | Log                                                |
+| -------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| ![Now screen](docs/screenshots/now-light.png)      | ![Plan screen](docs/screenshots/plan-light.png)      | ![Log screen](docs/screenshots/log-light.png)      |
+| ![Now screen, dark](docs/screenshots/now-dark.png) | ![Plan screen, dark](docs/screenshots/plan-dark.png) | ![Log screen, dark](docs/screenshots/log-dark.png) |
+
+## Features
+
+- **Now:** airing verdict (air now, air briefly, keep closed) from indoor and outdoor absolute
+  humidity, recommended minutes, water removed per air change, rain note, dehumidifier hint.
+- **Wall check:** surface temperature and humidity at the coldest wall from its insulation class
+  or a measured value, with mould (80 %) and condensation (100 %) warnings, also for tonight's
+  coldest hour.
+- **Plan:** the next 24 hours as a chart and table with the best and also-good daytime hours.
+- **Timer:** airing countdown with a notification when time is up; the airing is logged and the
+  next reading calibrates the room's water estimate.
+- **Log:** readings and airings, a 7-day summary, JSON and CSV export, print view, JSON import.
+- **Calculator:** dew point, mould limit, absolute humidity and vapour pressures for any air.
+- **Rooms:** several rooms with their own volume, wall class and calibration.
+- **Reminders:** at most three a day, during good daytime hours, while the app is open.
+
+## Limitations
+
+- Reminders and the timer notification work only while the app is open (in a tab or installed).
+  There is no push service; iOS does not run them in the background at all.
+- The water quantities are estimates from a simple air-exchange model, calibrated per room by your
+  own readings.
+- Updates install automatically: when a new version is deployed, the app reloads once on the next
+  load. A running timer survives this (session state is in `localStorage`), but an indoor reading
+  that is being typed and not yet saved is lost.
+- Data lives in one browser on one device. Use the JSON export to move or back it up.
 
 ## Development
 
@@ -15,8 +47,19 @@ Requires Node 24 and pnpm 10 (`corepack enable pnpm`).
 pnpm install
 pnpm dev          # development server
 pnpm check        # typecheck, lint, format check, unit tests, clean-room check
+pnpm e2e          # Playwright end-to-end tests against the production build
 pnpm build        # static build in dist/
+pnpm preview      # serve dist/ locally
+pnpm screenshots  # regenerate docs/screenshots/
 ```
+
+`dist/` is a static site with relative paths; it can be served from any directory. Serve it over
+HTTPS so the service worker and notifications work.
+
+Generated assets are committed: `public/places.json` (`node scripts/fetch-towns.mjs`, downloads
+GeoNames with pinned SHA-256 hashes) and the icons in `public/` (`scripts/render-icons.sh`, needs
+`rsvg-convert`). CI (`.github/workflows/ci.yml`) runs `pnpm check` and `pnpm e2e`. Checks that
+need a real device are listed in [docs/manual-matrix.md](docs/manual-matrix.md).
 
 ## Layout
 
@@ -24,10 +67,11 @@ pnpm build        # static build in dist/
 - `src/data/`: storage, weather providers, place data
 - `src/ui/`: Preact screens
 - `src/i18n/`: German and English strings
+- `src/sw.ts`: service worker (app shell only)
 - `docs/spec.md`: behaviour specification
 - `docs/cleanroom.md`: clean-room process and provenance log
 - `PLAN.md`: project plan and milestones
 
 ## Licences
 
-See [CREDITS.md](CREDITS.md) for data and formula attribution.
+See [CREDITS.md](CREDITS.md) for data, formula and software attribution.

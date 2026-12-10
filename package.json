@@ -1,7 +1,7 @@
 {
   "name": "taupunkt",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "packageManager": "pnpm@10.28.2",
   "engines": {
@@ -18,7 +18,8 @@
     "test": "vitest run --coverage",
     "cleanroom": "node scripts/check-cleanroom.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm cleanroom",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "screenshots": "playwright test -c playwright.screenshots.config.ts"
   },
   "dependencies": {
     "@preact/signals": "^2.12.0",

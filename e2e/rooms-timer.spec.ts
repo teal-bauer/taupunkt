@@ -38,6 +38,7 @@ test('rooms: add a room in settings and switch to it on Now', async ({ page }) =
   await setup(page)
   await page.getByRole('link', { name: 'Einstellungen' }).click()
   await expect(page.getByText('40 m³, Standard (Mindestwärmeschutz), Faktor 1,00')).toBeVisible()
+  await expect(page.getByText(/^Version \d+\.\d+\.\d+$/)).toBeVisible()
 
   await page.getByRole('button', { name: 'Raum hinzufügen' }).click()
   await page.getByLabel('Name').fill('Bad')
