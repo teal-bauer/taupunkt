@@ -15,6 +15,11 @@ English, light and dark, installable and usable offline.
 | ![Now screen](docs/screenshots/now-light.png)      | ![Plan screen](docs/screenshots/plan-light.png)      | ![Log screen](docs/screenshots/log-light.png)      |
 | ![Now screen, dark](docs/screenshots/now-dark.png) | ![Plan screen, dark](docs/screenshots/plan-dark.png) | ![Log screen, dark](docs/screenshots/log-dark.png) |
 
+| Calculator                                                       | Settings                                                     |
+| ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| ![Calculator screen](docs/screenshots/calculator-light.png)      | ![Settings screen](docs/screenshots/settings-light.png)      |
+| ![Calculator screen, dark](docs/screenshots/calculator-dark.png) | ![Settings screen, dark](docs/screenshots/settings-dark.png) |
+
 ## Features
 
 - **Now:** airing verdict (air now, air briefly, keep closed) from indoor and outdoor absolute
@@ -72,6 +77,7 @@ need a real device are listed in [docs/manual-matrix.md](docs/manual-matrix.md).
 - `src/sw.ts`: service worker (app shell only)
 - `docs/spec.md`: behaviour specification
 - `docs/cleanroom.md`: clean-room process and provenance log
+- `docs/design.md`: visual design, tokens and alternative palettes
 - `PLAN.md`: project plan and milestones
 
 ## Licence

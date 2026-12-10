@@ -221,6 +221,9 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
   - Outdoor values come from the forecast hour containing the current time. The verdict, minutes,
     water estimate (room volume and calibration) and wall check use them; the night card uses the
     plan's night risk (section 6). Rain shows the hour's precipitation probability.
+  - The wall and night cards show the surface humidity on a 0 to 100 % scale with the zone from
+    the mould limit (80 %) marked, next to the sentence that states the same values (the scale is
+    hidden from assistive technology). The calculator's surface check uses the same scale.
   - The forecast is refreshed on start, every 5 minutes while open, and when the tab becomes
     visible again; the weather service decides whether a request is needed (section 9). Stale or
     missing data shows a notice with the data age and a reload button.
@@ -236,11 +239,13 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
   - Table: all hours with time, outdoor temperature and RH, dRho, rain probability and verdict, in
     a collapsible section, so nothing depends on the chart alone.
   - Night risk card as on the Now screen.
+  - The table marks the best and also-good rows with the same triangles as the chart (with a text
+    alternative), the chart labels its axis unit (g/m³) and outlines the selected hour.
 - **Log**: entries with 24 h / all filter, weekly summary (litres, airings, hours above a humidity
   threshold), JSON/CSV export, print stylesheet.
   - Entries newest first. Measurement: time, room, indoor T and RH. Airing: time, room, actual and
     planned minutes, estimated litres, indoor and outdoor T and RH. Filter "last 24 h" (default) or
-    "all".
+    "all". Without entries in the filter, an empty state links to the Now screen.
   - Weekly summary over the window `now - 7 d <= time <= now` (an entry exactly 7 days old is
     included), computed from stored entries only (`src/domain/summary.ts`): litres aired out (sum of
     airing litres), number of airings, and hours above the humidity threshold

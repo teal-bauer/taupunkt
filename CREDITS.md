@@ -26,6 +26,9 @@
   [@preact/signals](https://github.com/preactjs/signals), MIT licence. Styling:
   [Tailwind CSS](https://tailwindcss.com/), MIT licence. Validation: [Zod](https://zod.dev/), MIT
   licence.
+- Typeface: [Fira Sans](https://github.com/mozilla/Fira) by Carrois Apostrophe and Erik
+  Spiekermann for the Mozilla Foundation and Telefonica, SIL Open Font License 1.1
+  (`src/fonts/OFL.txt`). Shipped as a Latin subset of the regular and semibold weights.
 - Offline support: [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) and
   [Workbox](https://github.com/GoogleChrome/workbox), MIT licence.
 - Accessibility tests (development only): [axe-core](https://github.com/dequelabs/axe-core),

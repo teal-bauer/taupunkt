@@ -36,7 +36,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`screenshots (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme })
     await seed(page)
-    for (const screen of ['now', 'plan', 'log']) {
+    for (const screen of ['now', 'plan', 'log', 'calculator', 'settings']) {
       await page.goto(`/#${screen}`)
       await page.locator('main h2').first().waitFor()
       await page.mouse.move(0, 0)
