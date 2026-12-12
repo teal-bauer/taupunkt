@@ -10,15 +10,19 @@ Static single-page app: no account, no backend, no tracking. State stays in the 
 `localStorage`; the only network requests are the weather forecast and the place list. German and
 English, light and dark, installable and usable offline.
 
+On first use, pick Coast, Fern, Signal or Apricot, or use the original Paper and ink.
+Change the theme in Settings under Display. Color mode follows the device unless you choose
+Light or Dark.
+
 | Now                                                | Plan                                                 | Log                                                |
 | -------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
 | ![Now screen](docs/screenshots/now-light.png)      | ![Plan screen](docs/screenshots/plan-light.png)      | ![Log screen](docs/screenshots/log-light.png)      |
 | ![Now screen, dark](docs/screenshots/now-dark.png) | ![Plan screen, dark](docs/screenshots/plan-dark.png) | ![Log screen, dark](docs/screenshots/log-dark.png) |
 
-| Calculator                                                       | Settings                                                     |
-| ---------------------------------------------------------------- | ------------------------------------------------------------ |
-| ![Calculator screen](docs/screenshots/calculator-light.png)      | ![Settings screen](docs/screenshots/settings-light.png)      |
-| ![Calculator screen, dark](docs/screenshots/calculator-dark.png) | ![Settings screen, dark](docs/screenshots/settings-dark.png) |
+| Themes                                                  | Calculator                                                       | Settings                                                     |
+| ------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| ![Theme picker](docs/screenshots/themes-light.png)      | ![Calculator screen](docs/screenshots/calculator-light.png)      | ![Settings screen](docs/screenshots/settings-light.png)      |
+| ![Theme picker, dark](docs/screenshots/themes-dark.png) | ![Calculator screen, dark](docs/screenshots/calculator-dark.png) | ![Settings screen, dark](docs/screenshots/settings-dark.png) |
 
 ## Features
 

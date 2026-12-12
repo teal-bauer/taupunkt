@@ -146,7 +146,9 @@ the hourly outdoor forecast, and `now`.
 
 Our own design. Every stored value is validated with a zod schema on read.
 
-- `Settings`: locale (`de` | `en`), theme (`system` | `light` | `dark`), place (name, country,
+- `Settings`: locale (`system` | `de` | `en`), color mode `theme` (`system` | `light` | `dark`),
+  `design` (`coast` | `fern` | `signal` | `apricot` | `paper`, null before the first choice;
+  existing v1 settings without this field use `paper`), place (name, country,
   latitude, longitude), notification preference (off | in-app), reminders on/off, install offer
   declined.
 - `Room`: id, name, floor area m², ceiling height m (volume = area × height), wall class, measured
@@ -213,7 +215,8 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
 
 - **Now**: verdict, explanation, recommended minutes, indoor/outdoor dew point and absolute
   humidity, rain note, wall card, night-risk card, indoor entry, first-run place setup.
-  - First run (no place): place search plus "use current location" (device geolocation, named
+  - First run: choose a theme from four preview tiles or use Paper and ink. Continue to place search.
+  - No place: place search plus "use current location" (device geolocation, named
     "my location", device time zone). The place can be changed from the header.
   - Indoor values are entered by hand; browsers expose no humidity sensor. Saving a reading stores
     it as the active room's last measurement and adds a `measurement` log entry. Without any room, the
@@ -280,7 +283,7 @@ precipitation_probability`, `timezone=auto`, `timeformat=unixtime`, `past_hours=
     area (m²), ceiling height (m), coldest-wall class (section 5), measured surface temperature
     (shown for the `measured` class), calibration factor (shown, with a reset to 1.0). With more
     than one room, the Now screen shows a room picker; the choice is `settings.activeRoomId`.
-  - Also: place (opens the place search), weather source, theme, language, temperature unit,
+  - Also: place (opens the place search), weather source, theme, color mode, language, temperature unit,
     notifications and reminders, humidity threshold for the log summary, JSON import (validated,
     replaces data after confirmation), credits and licenses.
 

@@ -124,7 +124,7 @@ export function createRepositories(store: KeyValueStore) {
       key: KEYS.settings,
       version: 1,
       schema: settingsSchema,
-      defaults: () => settingsSchema.parse({}),
+      defaults: () => settingsSchema.parse({ design: null }),
     }),
     rooms: new Repository<Room[]>(store, {
       key: KEYS.rooms,

@@ -22,7 +22,12 @@ export const placeSchema = z.object({
 })
 export type Place = z.infer<typeof placeSchema>
 
+export const DESIGNS = ['coast', 'fern', 'signal', 'apricot'] as const
+export type Design = (typeof DESIGNS)[number] | 'paper'
+
 export const settingsSchema = z.object({
+  // Older backups and installations keep Paper and ink. Only fresh installs start undecided.
+  design: z._default(z.nullable(z.enum([...DESIGNS, 'paper'])), 'paper'),
   locale: z._default(z.enum(['system', 'de', 'en']), 'system'),
   theme: z._default(z.enum(['system', 'light', 'dark']), 'system'),
   temperatureUnit: z._default(z.enum(['C', 'F']), 'C'),

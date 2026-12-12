@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Calculator } from './ui/Calculator'
+import { DesignPicker } from './ui/DesignPicker'
 import { InstallOffer } from './ui/InstallOffer'
 import { Log } from './ui/Log'
 import { Nav } from './ui/Nav'
@@ -15,23 +16,28 @@ import { locale, refreshForecast, settings, storageProblem, t } from './ui/state
 const REFRESH_EVERY = 5 * 60_000
 
 function useTheme() {
-  const theme = settings.value.theme
-  useEffect(() => {
+  const { theme, design } = settings.value
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.dataset.design = design ?? 'paper'
     const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const apply = () =>
-      document.documentElement.classList.toggle(
-        'dark',
-        theme === 'dark' || (theme === 'system' && media.matches),
-      )
+    const apply = () => {
+      root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && media.matches))
+      const color = getComputedStyle(root).getPropertyValue('--color-paper').trim()
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+        meta.content = color
+      })
+    }
     apply()
     media.addEventListener('change', apply)
     return () => media.removeEventListener('change', apply)
-  }, [theme])
+  }, [theme, design])
 }
 
 export function App() {
   const [changingPlace, setChangingPlace] = useState(false)
-  const { place, provider } = settings.value
+  const { place, provider, design } = settings.value
+  const firstUse = screen.value === 'now' && design === null && !place && !storageProblem.value
   useTheme()
 
   useEffect(() => {
@@ -54,7 +60,7 @@ export function App() {
     heading?.setAttribute('tabindex', '-1')
     heading?.focus()
     window.scrollTo(0, 0)
-  }, [screen.value])
+  }, [screen.value, firstUse])
 
   useEffect(() => {
     void refreshForecast()
@@ -67,8 +73,19 @@ export function App() {
     }
   }, [place?.lat, place?.lon, provider])
 
+  if (firstUse) {
+    return (
+      <main class="welcome mx-auto max-w-xl px-5" ref={main}>
+        <h1 class="text-title font-semibold tracking-wider">{t('app.name')}</h1>
+        <h2 class="screen-title">{t('design.choose')}</h2>
+        <p class="text-mute">{t('design.hint')}</p>
+        <DesignPicker onboarding />
+      </main>
+    )
+  }
+
   return (
-    <div class="mx-auto max-w-xl px-4 pt-3 pb-28 print:max-w-none print:p-0">
+    <div class="app-shell mx-auto max-w-xl px-4 pt-3 pb-28 print:max-w-none print:p-0">
       <header class="border-ink mb-5 flex items-center justify-between gap-4 border-b-[1.5px] pb-2 print:hidden">
         <h1 class="text-title font-semibold tracking-[0.08em] [font-variant-caps:all-small-caps]">
           {t('app.name')}

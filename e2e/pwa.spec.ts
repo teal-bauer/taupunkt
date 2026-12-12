@@ -9,7 +9,7 @@ test('precaches the app shell only and runs offline from the forecast cache', as
 }) => {
   await mockOpenMeteo(context, () => ({ t: 3, rh: 80 }))
   await page.goto('/')
-  await setUpLeipzig(page)
+  await setUpLeipzig(page, 'Coast')
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
   })
@@ -28,10 +28,21 @@ test('precaches the app shell only and runs offline from the forecast cache', as
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Jetzt lüften' })).toBeVisible()
   await expect(page.getByRole('navigation')).toBeVisible()
+  await page.goto('/#settings')
+  await page.getByRole('button', { name: 'Apricot' }).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Apricot' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  expect(
+    await page.evaluate(async () => (await document.fonts.load('16px Ubuntu')).length),
+  ).toBeGreaterThan(0)
 })
 
 test('install offer can be declined for good and stays available in settings', async ({ page }) => {
   await page.goto('/')
+  await page.getByRole('button', { name: 'Signal' }).click()
   const offer = () =>
     page.evaluate(() => {
       const event = new Event('beforeinstallprompt')

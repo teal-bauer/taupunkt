@@ -4,6 +4,7 @@ import { T_MAX, T_MIN } from '../domain/psychro'
 import type { WallClass } from '../domain/wall'
 import { applyImport, ImportError, parseImport, type BackupData } from '../data/backup'
 import type { Room } from '../data/model'
+import { DesignPicker } from './DesignPicker'
 import { fromUnit, number, toUnit } from './format'
 import { install, installPrompt } from './install'
 import { caps, Section } from './parts'
@@ -304,7 +305,8 @@ function DisplaySection() {
   const s = settings.value
   return (
     <Section title={t('settings.displayTitle')}>
-      <div class="grid grid-cols-2 gap-3">
+      <DesignPicker />
+      <div class="grid gap-3 min-[400px]:grid-cols-2">
         <Field label={t('settings.language')}>
           <select
             value={s.locale}

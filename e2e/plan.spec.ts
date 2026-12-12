@@ -19,6 +19,7 @@ test('plan shows best and also-good hours, skips rain, reports night risk', asyn
   await expect(page.getByText(/braucht es einen Ort/)).toBeVisible()
 
   await page.getByRole('link', { name: 'Raumluft eintragen' }).click()
+  await page.getByRole('button', { name: 'Signal' }).click()
   await page.getByLabel('Ort suchen').fill('Leipzig')
   await page.getByRole('button', { name: /^Leipzig/ }).click()
   await page.getByLabel(/Temperatur/).fill('20')

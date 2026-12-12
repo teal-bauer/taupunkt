@@ -37,7 +37,7 @@ export function IndoorForm() {
   }
 
   return (
-    <form onSubmit={submit} class="space-y-3" noValidate>
+    <form onSubmit={submit} class="indoor space-y-3" noValidate>
       {!last && <p>{t('indoor.prompt')}</p>}
       {calibrating && <p class="note tone-open">{t('indoor.calibrate')}</p>}
       <div class="grid grid-cols-2 gap-3">

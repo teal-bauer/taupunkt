@@ -14,11 +14,14 @@ const outdoor = (h: number) => ({
   pop: h === 15 ? 70 : 10,
 })
 
-async function seed(page: Page) {
+async function seed(page: Page, mode: 'light' | 'dark') {
   const start = NOW - 3 * 60 * MIN
   await page.clock.install({ time: start })
   await mockOpenMeteo(page, outdoor, start)
   await page.goto('/')
+  await page.locator('.welcome').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({ path: `docs/screenshots/themes-${mode}.png` })
   await setUpLeipzig(page)
   // One finished airing for the log, then a fresh reading at the screenshot time.
   await page.getByRole('button', { name: /Lüften starten/ }).click()
@@ -35,7 +38,7 @@ async function seed(page: Page) {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`screenshots (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme })
-    await seed(page)
+    await seed(page, colorScheme)
     for (const screen of ['now', 'plan', 'log', 'calculator', 'settings']) {
       await page.goto(`/#${screen}`)
       await page.locator('main h2').first().waitFor()

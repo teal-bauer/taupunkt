@@ -8,7 +8,9 @@ const SCREENS = ['now', 'plan', 'log', 'calculator', 'settings']
 
 async function axe(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze()
-  return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)
+  return violations.map(
+    (v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} ${n.failureSummary}`).join(', ')}`,
+  )
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -16,6 +18,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme })
     await mockOpenMeteo(page, (h) => ({ t: h < 12 ? 3 : 14, rh: 80, pop: h === 15 ? 70 : 0 }))
     await page.goto('/')
+    await page.locator('.welcome').waitFor()
+    expect(await axe(page), 'theme picker').toEqual([])
     await setUpLeipzig(page)
     await page.getByRole('button', { name: /Lüften starten/ }).click()
     for (const screen of SCREENS) {
@@ -24,6 +28,21 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(await axe(page), screen).toEqual([])
     }
   })
+
+  for (const design of ['Coast', 'Fern', 'Signal', 'Apricot']) {
+    test(`${design} readouts and settings (${colorScheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme })
+      await mockOpenMeteo(page, () => ({ t: 3, rh: 80 }))
+      await page.goto('/')
+      await setUpLeipzig(page, design)
+      for (const screen of ['now', 'plan', 'settings']) {
+        await page.goto(`/#${screen}`)
+        await page.locator('main h2').first().waitFor()
+        await page.evaluate(() => document.fonts.ready)
+        expect(await axe(page), screen).toEqual([])
+      }
+    })
+  }
 }
 
 test('keyboard: navigation moves focus to the screen heading, chart hours by arrow keys', async ({

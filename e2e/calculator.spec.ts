@@ -4,6 +4,7 @@ test.use({ locale: 'de-DE', timezoneId: 'Europe/Berlin' })
 
 test('calculator gives dew point, mold limit and surface warnings', async ({ page }) => {
   await page.goto('/')
+  await page.getByRole('button', { name: 'Coast' }).click()
   await page.getByRole('navigation').getByRole('link', { name: 'Rechner' }).click()
   await expect(page).toHaveURL(/#calculator$/)
 

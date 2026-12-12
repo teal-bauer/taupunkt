@@ -29,6 +29,10 @@
 - Typeface: [Fira Sans](https://github.com/mozilla/Fira) by Carrois Apostrophe and Erik
   Spiekermann for the Mozilla Foundation and Telefonica, SIL Open Font License 1.1
   (`src/fonts/OFL.txt`). Shipped as a Latin subset of the regular and semibold weights.
+- Theme typefaces, self-hosted Latin WOFF2 subsets from [Fontsource](https://fontsource.org/):
+  [Inter](public/licenses/inter.txt) (variable, 5.3.2), [Lora](public/licenses/lora.txt) and
+  [Lato](public/licenses/lato.txt) (5.3.1), SIL Open Font License 1.1;
+  [Ubuntu and Ubuntu Mono](public/licenses/ubuntu.txt) (5.3.1), Ubuntu Font Licence 1.0.
 - Offline support: [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) and
   [Workbox](https://github.com/GoogleChrome/workbox), MIT license.
 - Accessibility tests (development only): [axe-core](https://github.com/dequelabs/axe-core),

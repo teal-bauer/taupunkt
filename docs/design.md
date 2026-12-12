@@ -2,10 +2,26 @@
 
 Taupunkt should read like a measuring instrument for building physics: a hygrometer's dial, a
 form from a building survey, a page of a ventilation log. Calm, precise, dense with readings and
-unhurried about them. All tokens live in `src/index.css`; the screens use them through a small set
-of component classes and Tailwind utilities for layout.
+unhurried about them. Base tokens and components live in `src/index.css`. `src/designs.css`
+contains the theme overrides and the picker, with artwork in `assets/`.
 
-## Direction
+## Choosing a theme
+
+The first visit to Now shows four large buttons. Each uses the display face and illustration of
+its theme. A fifth text option keeps the original Paper and ink. A choice is saved immediately,
+before place selection. Settings offers the same choices, with a check mark and `aria-pressed` on
+the active one. Light, dark and device color modes work independently of the theme.
+
+- Coast uses Inter, cobalt readouts, a cyan start button and wind lines.
+- Fern pairs Lora headings with Lato text and a green casement illustration.
+- Signal uses Inter and Ubuntu Mono with a high-contrast timer, ruled fields and chartreuse accents.
+- Apricot uses Ubuntu, plum text, rounded controls and a view through an open window.
+
+The illustrations appear on the open verdict. Short airing and keep closed retain distinct window
+icons. The service worker precaches all theme assets, including the Latin WOFF2 fonts. Print uses
+the base layout without the illustrations.
+
+## Paper and ink
 
 Paper and ink. The background is the gray of recycled office paper, the text a warm near-black
 like iron-gall ink, and the dark theme is the same pair inverted into warm charcoal. There are no

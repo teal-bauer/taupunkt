@@ -27,6 +27,7 @@ describe('Repository', () => {
       invalid: false,
       value: {
         locale: 'system',
+        design: null,
         theme: 'system',
         temperatureUnit: 'C',
         place: null,
@@ -70,6 +71,7 @@ describe('Repository', () => {
     store.setItem(KEYS.settings, JSON.stringify({ schemaVersion: 1, data: { theme: 'dark' } }))
     const { value } = createRepositories(store).settings.read()
     expect(value.theme).toBe('dark')
+    expect(value.design).toBe('paper')
     expect(value.provider).toBe('openMeteo')
   })
 

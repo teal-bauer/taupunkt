@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 123" preserveAspectRatio="xMidYMid slice">
+<clipPath id="vista">
+<path d="M0 0h380v123H0Z"/>
+</clipPath>
+<g clip-path="url(#vista)">
+<path d="M0 0h380v123H0Z" fill="#ffd0ae"/>
+<circle cx="221" cy="63" r="46" fill="#fff2bc"/>
+<path d="M-10 56L26 40 77 63 107 49 153 68 202 84 271 53 302 64 346 36 386 52V130H-10" fill="#f49a75"/>
+<path d="M-10 65Q51 56 153 91T385 61V130H-10" fill="#d86a54"/>
+<path d="M76 111V79h54v32M140 112V88h37v24M244 114V78h52v36M292 118V63h37v55" fill="#a14550"/>
+<path fill="#7e3547" d="M66 79l25-16h30l14 16Zm171-1 24-18 17 1 23 17Zm44-15 17-11h22l14 11Z"/>
+<path fill="#ffce99" d="M85 86h6v9h-6zm15 0h6v9h-6zm156-1h6v10h-6zm17 0h6v10h-6zm27-14h7v10h-7z"/>
+<path d="M-6 101Q52 81 138 107T391 87V130H-6" fill="#873449"/>
+<g stroke="#501e38" fill="none" stroke-width="4">
+<path d="M109 -3V113H272V-3M109 4l-49-25v127l49 7M272 4l49-25v127l-49 7M60 39l49 12M321 39l-49 12M0 114H380"/>
+</g>
+<path fill="#501e38" d="M0 114h380v12H0zM0 0h20v120H0zm360 0h20v120h-20z"/>
+<path d="M156 33q6 -3 10 3 3-7 10-7m1-9q5-2 8 2 3-5 8-5" fill="none" stroke="#873449" stroke-width="2"/>
+<g fill="#501e38">
+<path d="M26 94h32l-5 21H31zM43 98Q8 80 22 68q15 0 21 30M44 97Q36 53 52 54q10 8-8 43M45 99Q55 67 71 75q1 14-26 24"/>
+</g>
+</g>
+</svg>

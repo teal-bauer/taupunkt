@@ -144,15 +144,32 @@ function VerdictPanel({
 }) {
   const litres = estimateLitres(result.deltaRho, room.area * room.height, room.calibration)
   const airing = result.verdict !== 'keepShut'
+  const design = settings.value.design ?? 'paper'
+  const themedVerdict = result.verdict === 'open' && design !== 'paper'
   return (
-    <section class={`readout ${VERDICT_TONE[result.verdict]} space-y-4`} aria-live="polite">
-      <div class="flex items-center gap-4">
-        <WindowIcon verdict={result.verdict} class="text-tone size-[4.5rem] shrink-0" />
-        <div class="space-y-1">
+    <section class={`readout verdict ${VERDICT_TONE[result.verdict]} space-y-4`} aria-live="polite">
+      <div class="verdict-heading flex items-center gap-4">
+        {themedVerdict ? (
+          design !== 'signal' && <span class="design-art" aria-hidden="true" />
+        ) : (
+          <WindowIcon verdict={result.verdict} class="text-tone size-[4.5rem] shrink-0" />
+        )}
+        <div class="verdict-title space-y-1">
           <h2 class="text-tone text-display font-semibold tracking-tight">
             {t(`verdict.${result.verdict}`)}
           </h2>
-          {airing && <p class="reading text-title">{t('verdict.minutes', { n: minutes })}</p>}
+          {airing && (
+            <p class="reading text-title">
+              {themedVerdict && design === 'signal' ? (
+                <>
+                  <span class="sr-only">{t('verdict.minutes', { n: minutes })}</span>
+                  <span aria-hidden="true">{String(minutes).padStart(2, '0')}:00</span>
+                </>
+              ) : (
+                t('verdict.minutes', { n: minutes })
+              )}
+            </p>
+          )}
         </div>
       </div>
       <p class="text-lg leading-snug">{t(`explain.${result.explanation}`, { n: minutes })}</p>
@@ -166,6 +183,11 @@ function VerdictPanel({
       )}
       {airing && (
         <button type="button" class="button w-full sm:w-auto" onClick={onStart}>
+          {design !== 'paper' && (
+            <svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true">
+              <path d="M4 2.5a1 1 0 0 1 1.5-.86l12 7.5a1 1 0 0 1 0 1.72l-12 7.5a1 1 0 0 1-1.5-.86Z" />
+            </svg>
+          )}
           {t('timer.start', { n: minutes })}
         </button>
       )}

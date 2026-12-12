@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 152">
+<path fill="#d5e7c2" d="M25 136V64a49 49 0 0 1 98 0v72Z"/>
+<circle cx="90" cy="49" r="18" fill="#f7cb56"/>
+<g stroke="#29533b" stroke-width="2.3" fill="none">
+<path d="M19 136V63a55 55 0 0 1 110 0v73M7 136h134M74 8v128M19 68h110M74 68 35 48v77l39 11M35 48l-16 20"/>
+</g>
+<g stroke="#32684b" stroke-width="2" fill="none">
+<path d="M94 150Q89 104 119 71M96 148Q114 111 136 101M94 143Q82 117 64 108"/>
+</g>
+<g transform="translate(102 105) rotate(-15) scale(0.83)">
+<path d="M0 0Q-16 -23 2 -47 Q19 -23 0 0" fill="#32684b"/>
+<path d="M0 0 1 -40 M0 -10l-6 -12 M0 -16l7 -12 M0 -22l-5 -9" stroke="#e8f1db" stroke-width="1" fill="none"/>
+</g>
+<g transform="translate(109 86) rotate(40) scale(0.98)">
+<path d="M0 0Q-16 -23 2 -47 Q19 -23 0 0" fill="#32684b"/>
+<path d="M0 0 1 -40 M0 -10l-6 -12 M0 -16l7 -12 M0 -22l-5 -9" stroke="#e8f1db" stroke-width="1" fill="none"/>
+</g>
+<g transform="translate(96 122) rotate(53) scale(0.81)">
+<path d="M0 0Q-16 -23 2 -47 Q19 -23 0 0" fill="#32684b"/>
+<path d="M0 0 1 -40 M0 -10l-6 -12 M0 -16l7 -12 M0 -22l-5 -9" stroke="#e8f1db" stroke-width="1" fill="none"/>
+</g>
+<g transform="translate(89 133) rotate(-49) scale(1)">
+<path d="M0 0Q-16 -23 2 -47 Q19 -23 0 0" fill="#32684b"/>
+<path d="M0 0 1 -40 M0 -10l-6 -12 M0 -16l7 -12 M0 -22l-5 -9" stroke="#e8f1db" stroke-width="1" fill="none"/>
+</g>
+<g transform="translate(113 123) rotate(72) scale(0.72)">
+<path d="M0 0Q-16 -23 2 -47 Q19 -23 0 0" fill="#32684b"/>
+<path d="M0 0 1 -40 M0 -10l-6 -12 M0 -16l7 -12 M0 -22l-5 -9" stroke="#e8f1db" stroke-width="1" fill="none"/>
+</g>
+<g transform="translate(102 137) rotate(86) scale(0.95)">
+<path d="M0 0Q-16 -23 2 -47 Q19 -23 0 0" fill="#32684b"/>
+<path d="M0 0 1 -40 M0 -10l-6 -12 M0 -16l7 -12 M0 -22l-5 -9" stroke="#e8f1db" stroke-width="1" fill="none"/>
+</g>
+<g transform="translate(97 147) rotate(-72) scale(0.77)">
+<path d="M0 0Q-16 -23 2 -47 Q19 -23 0 0" fill="#32684b"/>
+<path d="M0 0 1 -40 M0 -10l-6 -12 M0 -16l7 -12 M0 -22l-5 -9" stroke="#e8f1db" stroke-width="1" fill="none"/>
+</g>
+</svg>

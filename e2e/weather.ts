@@ -40,8 +40,9 @@ export async function mockOpenMeteo(
   })
 }
 
-/** First run: pick Leipzig and enter indoor air that gives an `open` verdict for 3 °C / 80 %. */
-export async function setUpLeipzig(page: Page) {
+/** First run: choose a design, then enter indoor air that gives an `open` verdict for 3 °C / 80 %. */
+export async function setUpLeipzig(page: Page, design = 'Papier und Tinte verwenden') {
+  await page.getByRole('button', { name: design }).click()
   await page.getByLabel('Ort suchen').fill('Leipzig')
   await page.getByRole('button', { name: /^Leipzig/ }).click()
   await page.getByLabel(/Temperatur/).fill('21')

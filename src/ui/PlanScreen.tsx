@@ -35,10 +35,13 @@ export function PlanScreen() {
 
   return (
     <>
-      <section class="space-y-4">
+      <section class="plan space-y-4">
         <h2 class="screen-title">{t('plan.title')}</h2>
         {plan.best ? (
           <div class={`readout ${tone} space-y-2`}>
+            {plan.best.result.verdict === 'open' && settings.value.design !== 'paper' && (
+              <span class="design-art" aria-hidden="true" />
+            )}
             <p class="label">{t('plan.bestLabel')}</p>
             <p class="flex flex-wrap items-baseline gap-x-3">
               <span class="reading text-display text-tone font-semibold">
@@ -84,7 +87,9 @@ export function PlanScreen() {
             />
           </svg>
         </summary>
-        <HourTable plan={plan} tz={tz} />
+        <div class="overflow-x-auto">
+          <HourTable plan={plan} tz={tz} />
+        </div>
       </details>
     </>
   )
